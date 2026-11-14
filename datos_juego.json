@@ -1,0 +1,69 @@
+{
+  "title": "Huancayo Una Ciudad Limpia",
+  "slug": "huancayo-una-ciudad-limpia",
+  "game_uuid": "7e7397ed-7765-4af0-8310-65f0f860349f",
+  "url": "https://play.unity.com/es/games/7e7397ed-7765-4af0-8310-65f0f860349f/huancayo-una-ciudad-limpia",
+  "creator": {
+    "username": "unity_70517687",
+    "user_id": "524fadd9-1a7a-42cc-bec1-36493d950665"
+  },
+  "timestamps": {
+    "created_at": "2026-10-06T15:03:50.195Z",
+    "updated_at": "2026-11-14T05:56:12.312Z"
+  },
+  "metrics": {
+    "views": 138,
+    "plays": 10,
+    "likes": 0,
+    "comments": 0
+  },
+  "official_description": "Corre con Piru por las vías de Huancayo, esquiva trenes y recoge la basura hasta llegar al botadero. ¡Gana estrellas y limpia tu ciudad! (ODS 11) Controles: A/D, W o Espacio, S.",
+  "theme": {
+    "protagonist": "Piru",
+    "location": "Huancayo, Junín, Perú",
+    "setting": "Líneas y vías del Ferrocarril Central",
+    "sdg_target": "ODS 11: Ciudades y Comunidades Sostenibles",
+    "goal": "Limpiar la ciudad recolectando basura y llevándola al botadero"
+  },
+  "gameplay": {
+    "genre": "3D Runner / Carril triple",
+    "controls": {
+      "move_left": "A",
+      "move_right": "D",
+      "jump": "W o Barra Espaciadora",
+      "slide_duck": "S"
+    },
+    "hazards": ["Trenes en movimiento", "Obstáculos bajos", "Obstáculos elevados"],
+    "collectibles": ["Basura acumulada", "Estrellas"]
+  },
+  "technical_details": {
+    "engine": "Unity",
+    "engine_version": "6000.6.0f1",
+    "engine_version_note": "Unity Play mostraba 2019.3.15f1; la versión real se leyó del encabezado de data.unity3d",
+    "platform": "WebGL (unity-web)",
+    "compression": "Brotli (.br)",
+    "base_resolution": "960x600",
+    "canvas": {
+      "id": "unity-canvas",
+      "width": 960,
+      "height": 600,
+      "css_size": "100vw x 100vh"
+    },
+    "mobile_controls": false,
+    "unity_project_id": "515100f1-e181-4a11-8427-dfeab7732170",
+    "build_id": "1c0a4816-f95c-45af-adf8-be197b1d8504",
+    "build_frame_url": "https://play-prod.struckd.com/api/v1/games/game/7e7397ed-7765-4af0-8310-65f0f860349f/build/latest/frame",
+    "cdn_base_url": "https://cdn.play.unity.com/games/7e7397ed-7765-4af0-8310-65f0f860349f/1c0a4816-f95c-45af-adf8-be197b1d8504/",
+    "build_files": {
+      "loader": "loader.js",
+      "framework": "framework.js.br",
+      "data": "game.data.br",
+      "wasm": "game.wasm.br"
+    }
+  },
+  "media": {
+    "thumbnail": "https://play.unity.com/api/v1/files/file/0b934221-a775-4977-aca9-66435812c1a3/content",
+    "preview_video": "https://play.unity.com/api/v1/files/file/6da25eb1-a9c1-406b-b12d-9dfeeac25635/content",
+    "video_poster": "https://play.unity.com/api/v1/files/file/3221f8d3-d4f0-45d9-9ab4-32cadb8cd710/content"
+  }
+}

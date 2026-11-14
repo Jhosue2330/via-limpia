@@ -1,0 +1,5 @@
+*.png filter=lfs diff=lfs merge=lfs -text
+*.jpg filter=lfs diff=lfs merge=lfs -text
+*.resS filter=lfs diff=lfs merge=lfs -text
+ViaLimpia/Assets/Mesh/*.asset filter=lfs diff=lfs merge=lfs -text
+ViaLimpia/Assets/AnimationClip/*.anim filter=lfs diff=lfs merge=lfs -text

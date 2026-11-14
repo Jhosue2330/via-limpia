@@ -1,0 +1,14 @@
+# Material de recuperación y herramientas (~1 GB, se puede regenerar)
+/recuperacion/
+/herramientas/
+
+# Unity (proyecto en ViaLimpia/, tiene su propio .gitignore)
+/ViaLimpia/[Ll]ibrary/
+/ViaLimpia/[Tt]emp/
+/ViaLimpia/[Ll]ogs/
+/ViaLimpia/[Uu]ser[Ss]ettings/
+/ViaLimpia/[Bb]uild*/
+
+# Sistema
+.DS_Store
+*.swp

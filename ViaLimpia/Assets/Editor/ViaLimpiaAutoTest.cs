@@ -1,0 +1,70 @@
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using ViaLimpia.Testing;
+
+/// <summary>
+/// Ejecuta la prueba automática en Play Mode.
+/// Menú: Vía Limpia > Prueba automática. En batchmode: -executeMethod ViaLimpiaAutoTest.RunBatch
+/// </summary>
+public static class ViaLimpiaAutoTest
+{
+    private static bool s_batch;
+    private static bool s_capture;
+    private static double s_start;
+
+    [MenuItem("Vía Limpia/Capturas")]
+    public static void Capture()
+    {
+        s_capture = true;
+        CaptureDriver.OutputFolder = System.IO.Path.GetFullPath("../referencias/reconstruido");
+        Run();
+    }
+
+    public static void CaptureBatch()
+    {
+        s_batch = true;
+        Capture();
+    }
+
+    [MenuItem("Vía Limpia/Prueba automática")]
+    public static void Run()
+    {
+        EditorSettings.enterPlayModeOptionsEnabled = true;
+        EditorSettings.enterPlayModeOptions = EnterPlayModeOptions.DisableDomainReload;
+        EditorSceneManager.OpenScene("Assets/Scenes/MainScene.unity", OpenSceneMode.Single);
+        EditorApplication.playModeStateChanged -= OnPlayModeChanged;
+        EditorApplication.playModeStateChanged += OnPlayModeChanged;
+        EditorApplication.update -= Poll;
+        EditorApplication.update += Poll;
+        s_start = EditorApplication.timeSinceStartup;
+        AutoTestDriver.Done = false;
+        EditorApplication.EnterPlaymode();
+    }
+
+    public static void RunBatch()
+    {
+        s_batch = true;
+        Run();
+    }
+
+    private static void OnPlayModeChanged(PlayModeStateChange state)
+    {
+        if (state != PlayModeStateChange.EnteredPlayMode) return;
+        if (s_capture) new GameObject("Capturas").AddComponent<CaptureDriver>();
+        else new GameObject("AutoTest").AddComponent<AutoTestDriver>();
+    }
+
+    private static void Poll()
+    {
+        bool timeout = EditorApplication.timeSinceStartup - s_start > 600;
+        if (!AutoTestDriver.Done && !timeout) return;
+        EditorApplication.update -= Poll;
+        EditorApplication.playModeStateChanged -= OnPlayModeChanged;
+        int code = (AutoTestDriver.Errors > 0 || AutoTestDriver.Failures > 0 || timeout) ? 1 : 0;
+        Debug.Log("[AUTOTEST] FIN codigo=" + code + (timeout ? " (tiempo agotado)" : ""));
+        EditorApplication.ExitPlaymode();
+        EditorSettings.enterPlayModeOptionsEnabled = false;
+        if (s_batch) EditorApplication.Exit(code);
+    }
+}

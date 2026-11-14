@@ -1,0 +1,528 @@
+=====================================================================
+ OBJETIVO: RECONSTRUIR EL JUEGO "VÍA LIMPIA - HUANCAYO UNA CIUDAD LIMPIA"
+=====================================================================
+Documento de trabajo compartido entre:
+  - Alejandro (autor del juego)
+  - Claude (Claude Code)
+  - Antigravity (agente de Google)
+Cualquier agente que trabaje en este proyecto DEBE leer este archivo
+completo antes de empezar y actualizar la sección 11 (BITÁCORA) al terminar.
+
+---------------------------------------------------------------------
+0. CONTEXTO: POR QUÉ ESTAMOS HACIENDO ESTO
+---------------------------------------------------------------------
+- Autor: Meza Miranda Jhosue Alejandro, Universidad Continental,
+  curso de Desarrollo de Videojuegos, 2026. Así figura en los créditos del
+  video del juego.
+- Alejandro hizo el juego para el Consolidado 1 y lo publicó en Unity Play
+  (usuario unity_70517687).
+- Al formatear la laptop se perdió el proyecto de Unity. No había copia en
+  GitHub ni en ningún otro lugar. Solo queda la versión publicada:
+  https://play.unity.com/es/games/7e7397ed-7765-4af0-8310-65f0f860349f/huancayo-una-ciudad-limpia
+- Para el EXAMEN FINAL el profesor pide el mismo juego. Hay que volver a
+  tener el proyecto completo, editable y funcionando.
+- Fecha de entrega del examen final: (POR CONFIRMAR CON ALEJANDRO)
+- Meta: recrear el juego lo más fiel posible al original y entregarlo con su
+  proyecto fuente respaldado en GitHub.
+
+---------------------------------------------------------------------
+1. EL PROBLEMA SOCIAL QUE ATIENDE EL JUEGO
+---------------------------------------------------------------------
+En Huancayo (Junín, Perú) se acumulan residuos sólidos en la vía pública,
+incluso a lo largo de las vías del Ferrocarril Central. Muchos ciudadanos
+son espectadores pasivos y no tienen el hábito de llevar la basura a donde
+corresponde.
+
+Objetivo general del juego:
+  Concientizar sobre el manejo responsable de los residuos en espacios
+  públicos con un videojuego educativo alineado con el ODS 11: Ciudades y
+  Comunidades Sostenibles (Agenda 2030).
+
+Objetivos específicos:
+  a) Representar el problema de la basura en las vías de Huancayo de forma
+     lúdica.
+  b) Crear el hábito de recoger la basura y llevarla al botadero.
+  c) Presentar a Piru como modelo de ciudadano activo.
+  d) Premiar la limpieza con estrellas y monedas.
+  e) Fortalecer la identidad regional (catedral, letras HUANCAYO, tren).
+  f) Ser material educativo accesible desde el navegador.
+
+---------------------------------------------------------------------
+2. LO QUE SABEMOS DEL JUEGO ORIGINAL (FICHA DE RECONSTRUCCIÓN)
+---------------------------------------------------------------------
+Fuentes: página de Unity Play, portada, video de 30 s e iframe del juego.
+Las capturas están en la carpeta referencias/.
+
+2.1 Identidad
+  - Nombre dentro del juego: "VÍA LIMPIA" - subtítulo "¡HUANCAYO SIN BASURA!"
+  - Nombre en Unity Play: "Huancayo Una Ciudad Limpia"
+  - Lema del video: "Corre · Esquiva · Recoge · ¡Limpia tu ciudad!"
+  - Descripción oficial: "Corre con Piru por las vías de Huancayo, esquiva
+    trenes y recoge la basura hasta llegar al botadero. ¡Gana estrellas y
+    limpia tu ciudad! (ODS 11) Controles: A/D, W o Espacio, S."
+
+2.2 Protagonista: PIRU (ver referencias/02, 05 y 08)
+  - "El héroe de la ciudad" / "El guardián de las vías".
+  - Perrito caricaturesco tipo beagle: pelaje marrón y blanco, orejas largas
+    y caídas, ojos grandes, hocico blanco con nariz negra.
+  - Ropa de trabajador de limpieza municipal:
+      * gorra azul marino;
+      * chaleco de alta visibilidad amarillo/naranja con franjas reflectivas;
+      * camisa naranja; pantalón azul marino con bandas reflectivas;
+      * guantes azul oscuro; botas negras.
+  - En las ilustraciones lleva una escoba al hombro.
+  - Animaciones que se ven: correr, saltar, rodar/agacharse, volar con
+    jetpack, posar o saludar. Alejandro menciona además "bailes" (por
+    ejemplo, un baile de celebración al llegar a la meta).
+
+2.3 Escenario
+  - Vías de tren con durmientes de madera y tres carriles.
+  - A los lados: muros de concreto y casas de ladrillo en hilera (techos de
+    teja oscura, chimeneas), cielo celeste.
+  - Menú principal: Plaza/Catedral de Huancayo, edificios de la ciudad,
+    letras gigantes "HUANCAYO" con diseño colorido de bordado andino, cofre
+    de tesoro y arco dorado.
+  - Meta: arco "¡META! BOTADERO DE HUANCAYO" con banderines de colores, un
+    camión recolector verde y montones de basura (referencias/07).
+
+2.4 Obstáculos
+  - Trenes de pasajeros blancos/azules con franja amarilla, quietos o en
+    movimiento por los carriles.
+  - Rampas amarillas/naranjas para subir encima de los vagones ("SALTA sobre
+    los vagones").
+  - Barreras a rayas negro/amarillo (hay que saltar o rodar).
+
+2.5 Recolectables y power-ups
+  - Basura flotando en filas: bolsas, repollo/verduras, manzanas, botellas,
+    restos de comida, etc. ("RECOGE toda la basura").
+  - Monedas (contador en el menú; la portada muestra 15,021).
+  - Estrellas como calificación por nivel.
+  - Jetpack: Piru vuela sobre las casas recogiendo basura en el aire
+    (referencias/06).
+  - Tabla (tecla E): una tabla tipo skate o hoverboard.
+
+2.6 Controles (PC, solo teclado, sin controles móviles)
+  - A / D ............ cambiar de carril
+  - W / Espacio ...... saltar
+  - S ................ rodar / agacharse
+  - E ................ usar la tabla
+  - Esc / P .......... pausa
+
+2.7 Estructura de pantallas
+  - Menú principal: VÍA LIMPIA, [CONTINUAR · NIVEL N], [NUEVO JUEGO],
+    [#1 RÉCORD], [P PIRU] (personaje/skins), [$ TIENDA], botones de
+    configuración y sonido, contador de monedas, saludo "¡Hola, <nombre>!".
+  - Juego por NIVELES con meta al final (el botadero), no un runner
+    infinito. Había al menos 3 niveles.
+  - HUD: basura recogida, monedas, estrellas, pausa.
+  - Pantalla de fin de nivel: estrellas obtenidas y continuar.
+  - Video promocional de 30 s con textos: "PIRU", "Una sola misión...",
+    "SALTA sobre los vagones", "RECOGE toda la basura", "¡LLEGA! al
+    botadero de Huancayo" y créditos.
+
+2.8 Datos técnicos del original
+  - Motor REAL: Unity 6000.6.0f1 (Unity 6.6), según el encabezado de
+    data.unity3d. Unity Play mostraba 2019.3.15f1, pero ese dato era
+    incorrecto. Build WebGL con compresión Brotli, lienzo de 960x600.
+  - Todo el código del juego estaba en Assembly-CSharp. La arquitectura
+    completa (clases, métodos y variables) está en
+    recuperacion/scripts_originales.txt.
+  - Project ID 515100f1-e181-4a11-8427-dfeab7732170
+  - Build ID 1c0a4816-f95c-45af-adf8-be197b1d8504
+  - Archivos del build en el CDN: loader.js, framework.js.br, game.data.br,
+    game.wasm.br. Ruta base:
+    https://cdn.play.unity.com/games/7e7397ed-7765-4af0-8310-65f0f860349f/1c0a4816-f95c-45af-adf8-be197b1d8504/
+    (las URLs reales llevan una firma temporal: se obtienen desde el iframe
+    del juego).
+
+---------------------------------------------------------------------
+3. ESTRATEGIA GENERAL
+---------------------------------------------------------------------
+Hay dos caminos. Se intenta primero el A, porque podría ahorrar la mayor
+parte del trabajo artístico.
+
+CAMINO A - Recuperar los recursos del build publicado (es obra de Alejandro)
+  - El archivo game.data.br contiene los modelos, texturas, animaciones,
+    audio, escenas y prefabs del juego original.
+  - Pasos:
+      1. Descargar loader.js, framework.js.br, game.data.br y game.wasm.br
+         desde el iframe del juego (requiere la autorización de Alejandro).
+      2. Descomprimir los .br (Brotli) -> game.data / game.wasm.
+      3. Abrir game.data con AssetRipper (herramienta libre de extracción de
+         recursos de Unity) y exportar como proyecto de Unity.
+      4. Rescatar: modelo y animaciones de Piru, trenes, rampas, barreras,
+         basura, casas, menú, UI, sonidos y música.
+  - Límite importante: el build WebGL usa IL2CPP, así que el CÓDIGO C# NO
+    se recupera; queda compilado dentro de game.wasm. Con Il2CppDumper y el
+    global-metadata.dat se pueden obtener los NOMBRES de clases, métodos y
+    variables, que sirven como guía para reescribir los scripts.
+  - Resultado esperado: arte casi idéntico, pero los scripts se reescriben.
+
+CAMINO B - Rehacer todo desde cero (si A falla o como complemento)
+  - Piru en Blender (o generado en 3D con IA a partir de la ilustración y
+    retocado en Blender) + animaciones de Mixamo.
+  - Escenario, trenes y basura con recursos gratuitos de licencia libre
+    (CC0 o CC-BY) + modelado propio en Blender.
+  - Scripts nuevos en C#.
+
+En ambos casos el código se escribe de nuevo, así que esa parte es segura.
+
+---------------------------------------------------------------------
+4. HERRAMIENTAS Y ENTORNO
+---------------------------------------------------------------------
+  - Sistema: Linux (Arch). Unity Hub y Blender funcionan en Linux.
+  - Motor: Unity 6 (6000.x), idealmente la misma 6000.6.0f1 del original o
+    la versión 6.x más cercana disponible en Unity Hub, con el módulo WebGL
+    Build Support. Así los recursos recuperados se abren sin conversión.
+  - Render: URP (el original usaba URP: se ven pases de URP en el build).
+  - Blender (última versión estable): personaje, props y ajustes.
+  - Mixamo: rig automático y animaciones (correr, saltar, rodar, volar,
+    caer, celebrar/bailar, idle).
+  - AssetRipper + Brotli + Il2CppDumper: solo para el Camino A.
+  - Git + GitHub (repositorio privado) + Git LFS para .fbx, .png y .wav.
+    OBLIGATORIO desde el primer día, para que no vuelva a perderse.
+  - Editor de código: Antigravity / VS Code con extensión de C#.
+  - Imágenes de UI: ilustraciones propias o generadas con IA, en el estilo
+    de la portada.
+
+Estructura de carpetas propuesta:
+  /home/alejandro/Documentos/Piru_Ciudad_Limpia/
+    objetivo.txt          <- este documento (fuente de verdad)
+    README.md             <- ficha del juego original
+    datos_juego.json      <- metadatos del original
+    referencias/          <- capturas del juego original
+    recuperacion/         <- build descargado y salida de AssetRipper (Camino A)
+    blender/              <- archivos .blend de Piru y props
+    ViaLimpia/            <- PROYECTO DE UNITY (va a GitHub)
+
+---------------------------------------------------------------------
+5. PLAN POR FASES
+---------------------------------------------------------------------
+FASE 0 - Preparación y respaldo
+  [ ] Instalar Unity Hub + Unity 6 (6000.6.x o la 6.x más cercana) con el
+      módulo WebGL Build Support.
+  [ ] Instalar Blender y Git (+ Git LFS).
+  [ ] Crear cuenta o iniciar sesión en Mixamo (la cuenta la hace Alejandro).
+  [ ] Crear el repositorio privado en GitHub "via-limpia" con .gitignore de
+      Unity y .gitattributes de LFS.
+  [ ] Confirmar la fecha de entrega del examen final.
+
+FASE 1 - Recuperación (Camino A)
+  [x] Descargar los 4 archivos del build -> recuperacion/build_original/
+  [x] Descomprimir Brotli y desempaquetar game.data -> recuperacion/extraido/
+      (data.unity3d 96 MB, resources.resource, global-metadata.dat, etc.)
+  [x] Sacar nombres de clases, métodos y campos -> recuperacion/scripts_originales.txt
+  [x] Pasar data.unity3d por AssetRipper 2.0.0 -> PROYECTO DE UNITY
+      RECUPERADO en recuperacion/proyecto_recuperado/ExportedProject/
+      (truco necesario: el formato 23 de Unity 6.6 se marcó como 22 en
+      una copia, recuperacion/parcheado/, porque AssetRipper 2.0 no
+      reconoce el 23).
+  [x] Modelos en .glb para Blender -> recuperacion/contenido_primario/
+  [x] Música en .m4a -> recuperacion/musica/
+  [x] Inventario (ver la sección 12).
+  [ ] Abrir el proyecto recuperado en Unity 6 y revisar errores.
+  [ ] Reescribir los 20 scripts (hoy son "Dummy class" vacíos) siguiendo
+      recuperacion/scripts_originales.txt.
+  [ ] Decidir qué se reutiliza y qué se rehace (anotarlo en la BITÁCORA).
+
+FASE 2 - Personaje Piru (si no se recuperó, o para mejorarlo)
+  [ ] Modelar en Blender: cuerpo de perrito, cabeza grande, orejas caídas,
+      ropa de trabajador (gorra, chaleco reflectivo, pantalón con bandas,
+      guantes, botas). Modelo low-poly o mid-poly, de menos de 15k
+      triángulos para WebGL.
+  [ ] Texturizar: colores del punto 2.2.
+  [ ] Modelar accesorios: escoba, jetpack (2 tanques), tabla.
+  [ ] Exportar en T-pose a FBX -> Mixamo -> autorig.
+  [ ] Descargar animaciones de Mixamo (FBX for Unity, In Place):
+      Idle, Run, Jump, Roll/Slide, Fall, Flying, Victory/Dance (2 o 3
+      bailes), Hit/Stumble, Death o caída.
+  [ ] Importar a Unity como Humanoid y crear el Animator Controller.
+
+FASE 3 - Escenario y recursos 3D
+  [ ] Tramo de vía modular (3 carriles con rieles y durmientes) de longitud
+      fija, para encadenarlo.
+  [ ] Muros laterales y casas de ladrillo en hilera.
+  [ ] Trenes: vagón de pasajeros blanco/azul con franja amarilla (quieto y
+      en movimiento); opcional una variante con colores del Ferrocarril
+      Central.
+  [ ] Rampa amarilla para subir a los vagones.
+  [ ] Barreras: baja (saltar) y alta (rodar), con rayas negro/amarillo.
+  [ ] Basura: bolsas, botellas, latas, cáscaras, repollo, manzana, cajas.
+  [ ] Moneda y estrella.
+  [ ] Meta: arco "¡META! BOTADERO DE HUANCAYO" con banderines, camión
+      recolector verde y montículos de basura.
+  [ ] Menú: fondo con la catedral de Huancayo y las letras HUANCAYO.
+  Fuentes permitidas: recursos gratuitos con licencia libre (CC0 o CC-BY,
+  con la atribución anotada en CREDITOS.txt) o modelado propio. No usar
+  modelos o personajes de otros juegos comerciales.
+
+FASE 4 - Programación (C#) - scripts principales
+  [ ] GameManager ........ estados (Menú, Jugando, Pausa, Victoria, Derrota).
+  [ ] PlayerController ... 3 carriles (A/D), salto (W/Espacio), rodar (S),
+                           gravedad, colisiones, velocidad progresiva.
+  [ ] PlayerAnimator ..... conecta los estados con el Animator.
+  [ ] LevelBuilder ....... arma el nivel con tramos modulares y lo termina
+                           en la META (el botadero).
+  [ ] ObstacleSpawner .... trenes, rampas y barreras con patrones por nivel.
+  [ ] TrainMover ......... trenes que avanzan hacia el jugador.
+  [ ] Collectible ........ basura (suma al contador), moneda.
+  [ ] PowerUp: Jetpack ... vuelo temporal con basura en el aire.
+  [ ] PowerUp: Tabla (E) . escudo de un golpe o velocidad, con duración.
+  [ ] LevelManager ....... niveles 1..N (mínimo 3), dificultad creciente,
+                           estrellas según el % de basura recogida
+                           (1 estrella: llegar; 2: >=60 %; 3: >=90 %).
+  [ ] SaveSystem ......... PlayerPrefs: nivel desbloqueado, monedas, récord,
+                           estrellas por nivel, nombre del jugador, skin.
+  [ ] UIManager .......... menú principal, HUD, pausa (Esc/P), fin de
+                           nivel, configuración, sonido.
+  [ ] Shop ............... tienda: comprar skins o mejoras con monedas.
+  [ ] CharacterSelect .... botón "P PIRU": ver y elegir la apariencia de Piru.
+  [ ] RecordScreen ....... "#1 RÉCORD": mejor puntaje.
+  [ ] AudioManager ....... música, efectos (recoger, saltar, choque, meta).
+  [ ] CameraFollow ....... cámara detrás y arriba del jugador, suave.
+
+FASE 5 - UI y arte 2D
+  [ ] Logo "VÍA LIMPIA" con letras doradas y subtítulo verde
+      "¡HUANCAYO SIN BASURA!".
+  [ ] Botones: amarillo (Continuar), verde (Nuevo juego), cafés con
+      textura de madera (Récord, Piru, Tienda), azul (configuración),
+      rojo (sonido).
+  [ ] Ilustración de Piru con escoba (portada) e íconos.
+  [ ] Línea de ayuda de controles en la parte inferior del menú:
+      "PC: A/D carril · W/Espacio saltar · S rodar · E tabla · Esc/P pausa"
+
+FASE 6 - Pulido
+  [ ] Partículas al recoger basura, polvo al correr, confeti en la meta.
+  [ ] Baile o celebración de Piru en la meta + pantalla de estrellas.
+  [ ] Mensajes educativos breves entre niveles (ODS 11, reciclaje).
+  [ ] Balance de dificultad y prueba de los 3 niveles completos.
+
+FASE 7 - Build y entrega
+  [ ] Build WebGL (960x600, compresión Brotli o Gzip).
+  [ ] Publicar en Unity Play (actualizar el juego existente o subir uno
+      nuevo, según decida Alejandro).
+  [ ] Video promocional de 30 s similar al original (opcional).
+  [ ] Repositorio en GitHub con README, capturas y créditos.
+  [ ] Revisar con la lista del profesor lo que se pide para el final.
+
+---------------------------------------------------------------------
+6. REPARTO DE TRABAJO SUGERIDO
+---------------------------------------------------------------------
+  Claude (Claude Code, en esta carpeta):
+    - Camino A: descarga (con permiso), descompresión, AssetRipper e
+      inventario.
+    - Escribir y revisar los scripts C# principales.
+    - Scripts de Blender (Python) para generar o ajustar props simples.
+    - Mantener actualizados objetivo.txt, README.md y la BITÁCORA.
+  Antigravity:
+    - Trabajo dentro del editor del proyecto de Unity: crear y ajustar
+      scripts, prefabs y escenas, probar en el navegador, depurar errores
+      de consola.
+    - Buscar y descargar recursos libres (basura, trenes, casas, música,
+      efectos), anotando la licencia en CREDITOS.txt.
+  Alejandro:
+    - Instalar programas, crear cuentas (Mixamo, GitHub), aprobar
+      descargas.
+    - Trabajo manual en Blender y en el editor de Unity (arrastrar, probar,
+      jugar).
+    - Validar que el resultado se parezca al original.
+
+Regla para ambos agentes: un agente por archivo a la vez. Antes de editar un
+script, revisar la BITÁCORA para ver si el otro lo está tocando.
+
+---------------------------------------------------------------------
+7. REGLAS DEL PROYECTO
+---------------------------------------------------------------------
+  1. Hacer commit y push a GitHub al final de CADA sesión de trabajo. No
+     volver a depender de una sola laptop.
+  2. Solo recursos propios, recuperados del juego original de Alejandro o
+     con licencia libre. Anotar la fuente y la licencia en CREDITOS.txt.
+  3. Mantener la identidad: Piru, Huancayo, vías del tren, botadero, ODS 11.
+  4. Optimizar para WebGL: pocos polígonos, texturas de 1024 px como máximo,
+     audio comprimido.
+  5. Todo en español (textos, UI, comentarios de código).
+
+---------------------------------------------------------------------
+8. CRITERIOS DE "LISTO"
+---------------------------------------------------------------------
+  - Menú principal como el original (referencias/01).
+  - Piru se mueve, salta, rueda, usa la tabla y el jetpack, con animaciones.
+  - Al menos 3 niveles jugables que terminan en el botadero.
+  - Basura, monedas, estrellas, récord, tienda y guardado funcionando.
+  - Build WebGL publicado y jugable en el navegador.
+  - Proyecto fuente completo en GitHub.
+
+---------------------------------------------------------------------
+9. PREGUNTAS ABIERTAS PARA ALEJANDRO
+---------------------------------------------------------------------
+  - ¿Fecha exacta de entrega del examen final?
+  - ¿Qué pide exactamente el profesor (rúbrica, informe, video, GDD)?
+  - ¿Autorizas descargar el build de Unity Play para intentar el Camino A?
+  - ¿Recuerdas qué hacía exactamente la tabla (E) y qué vendía la tienda?
+  - ¿Cuántos niveles tenía el original?
+  - ¿Qué bailes tenía Piru y en qué momento bailaba?
+  - ¿Tienes todavía alguna imagen, video o modelo de Piru en el celular,
+    Drive o WhatsApp?
+
+---------------------------------------------------------------------
+10. REFERENCIAS VISUALES (carpeta referencias/)
+---------------------------------------------------------------------
+  01_menu_principal.jpg ...... menú, botones, contador, controles
+  02_piru_primer_plano.jpg ... cara y chaleco de Piru en 3D
+  03_rampa_y_basura.jpg ...... Piru sube una rampa, basura flotando
+  04_salta_vagones.jpg ....... rampas sobre trenes, vista de juego
+  05_piru_tren.jpg ........... Piru de cuerpo entero y tren
+  06_jetpack.jpg ............. jetpack y basura en el aire
+  07_meta_botadero.jpg ....... arco de meta y camión recolector
+  08_portada_piru_escoba.jpg . ilustración oficial de Piru
+  09_creditos.jpg ............ créditos del autor
+
+---------------------------------------------------------------------
+11. BITÁCORA (agregar una línea por sesión: fecha - quién - qué se hizo)
+---------------------------------------------------------------------
+  2026-11-14 - Claude - Se revisaron la página de Unity Play, la portada,
+               el video y el iframe; se guardaron las referencias y se
+               redactó este plan.
+  2026-11-14 - Claude - FASE 1 (parte 1): con permiso de Alejandro se
+               descargó el build de Unity Play, se descomprimió y se
+               desempaquetó. Hallazgos:
+               * El motor real es Unity 6000.6.0f1 (no 2019.3.15f1).
+               * Se recuperó la arquitectura completa del código
+                 (recuperacion/scripts_originales.txt): GameManager,
+                 PlayerController, PowerUpManager (imán, jetpack,
+                 zapatillas, multiplicador, tabla = escudo), LevelSpawner
+                 (el mundo se mueve, nivel finito con meta y frenado,
+                 tutorial), ObjectPooler, UIManager (toda la UI por código,
+                 con mapa de niveles), AudioManager (efectos sintetizados)
+                 y MusicManager.
+               * El namespace original era "SubwaySurfers.*": en la
+                 reconstrucción se cambia a "ViaLimpia.*".
+               PENDIENTE: extraer los recursos de data.unity3d con
+               AssetRipper (falta el permiso para descargar la herramienta).
+  2026-11-14 - Claude - FASE 1 (parte 2): con permiso se descargó
+               AssetRipper 2.0.0 (herramientas/AssetRipper, checksum
+               verificado). Se recuperó casi TODO el arte original: Piru
+               (malla, textura, avatar, 2 animators, 8 animaciones con 3
+               bailes), trenes, basura, casas, prefabs, la escena
+               MainScene, el fondo del menú, el mapa de niveles y las 2
+               músicas. NO se recuperó el código: los 20 scripts son
+               plantillas vacías con el mismo nombre y namespace. Ver la
+               sección 12.
+
+---------------------------------------------------------------------
+12. INVENTARIO DE LO RECUPERADO (2026-11-14)
+---------------------------------------------------------------------
+Proyecto de Unity: recuperacion/proyecto_recuperado/ExportedProject/
+  (abrir con Unity 6000.6.0f1 o la 6.x más cercana; URP)
+
+  Escena ........ Assets/Scenes/MainScene.unity (la única escena del juego)
+  Piru .......... Mesh/tripo_node_f6c184ba-....asset (modelo generado con
+                  Tripo; 622 052 vértices y ~981 000 triángulos, MUY pesado:
+                  conviene reducirlo en Blender), Texture2D/Piru_Color.png
+                  (2048x2048), Avatar/Piru_RunAvatar.asset
+  Animaciones ... AnimationClip/Piru_Idle, Piru_Run, Piru_Jump, Piru_Roll,
+                  Piru_Flying, Piru_Dance1, Piru_Dance2, Piru_Dance3
+  Animators ..... AnimatorController/PiruAnimator.controller (juego),
+                  PiruMenuAnimator.controller (menú)
+  Prefabs ....... GameObject/: Coin, HighBarrier, LowBarrier, LevelChunk,
+                  MovingTrain, StaticTrain, TrainWagon, PU_Jetpack,
+                  PU_Magnet, PU_Multiplier, PU_Sneakers, Trash_apple,
+                  Trash_Applecore, Trash_Cabbage, Trash_cabbage_leaf,
+                  Trash_Cabbage_quarter, Trash_carrot, Trash_carrot_chipped,
+                  Trash_egg_cracked, Trash_Pizza, Trash_toast (+ variantes)
+  Mallas ........ trenes (Front car / Intermediate car Type A y B, Bogie,
+                  Wheel, axel), basura (bolsas, manzana, repollo, zanahoria,
+                  pizza, tostada, huevo, caja de hamburguesa, vaso),
+                  tachos y carrito de basura, montón de basura, cuerdas,
+                  clavos
+  Texturas ...... 107 PNG: casas en hilera (terraced*), comida, bolsas,
+                  papel, periódico, manchas, tachos, ventanas, etc.
+  UI ............ Resources/ui/MenuFondo.png, MenuFondoBlur.png,
+                  MapaNiveles.png (mapa con camino de vías y 20 puestos de
+                  nivel)
+  Música ........ Resources/audio/SonidoMenu (66 s) y SonidoJuego (108 s),
+                  copias en recuperacion/musica/*.m4a
+  Scripts ....... Assets/Scripts/Assembly-CSharp/SubwaySurfers/... :
+                  20 archivos con el nombre correcto pero VACÍOS ("Dummy
+                  class"). Hay que reescribirlos.
+  Paquetes ...... URP, Input System, TextMeshPro, Timeline, AI Navigation,
+                  Visual Scripting (ver Packages/ y Assets/Scripts/Unity.*)
+
+Modelos en .glb (para abrir en Blender): recuperacion/contenido_primario/Assets/Mesh/
+  (89 modelos, incluido Piru: tripo_node_f6c184ba-....glb)
+
+Otros archivos intermedios (se pueden borrar cuando todo funcione):
+  recuperacion/build_original/, extraido/, serializados/, parcheado/
+  NO subir recuperacion/ ni herramientas/ a GitHub (son ~1 GB).
+
+CONSECUENCIAS PARA EL PLAN:
+  - La FASE 2 (Piru en Blender) ya NO es modelar desde cero: Piru ya existe.
+    Lo que toca en Blender es REDUCIR polígonos (decimate) para WebGL,
+    mantener el rig y, si se quiere, mejorar detalles.
+  - La FASE 3 (escenario y recursos) está casi completa: solo falta lo que
+    no aparezca al abrir la escena.
+  - El TRABAJO PRINCIPAL ahora es la FASE 4: reescribir los 20 scripts en C#
+    con los nombres, campos y métodos de recuperacion/scripts_originales.txt.
+    Conviene mantener los MISMOS nombres de clase y namespace al principio,
+    porque los prefabs y la escena ya apuntan a esos scripts por su GUID.
+    Cambiar el namespace a ViaLimpia.* es opcional y se haría al final.
+
+---------------------------------------------------------------------
+13. PROYECTO RECONSTRUIDO: ViaLimpia/ (2026-11-14)
+---------------------------------------------------------------------
+Carpeta del proyecto de Unity: /home/alejandro/Documentos/Piru_Ciudad_Limpia/ViaLimpia
+Abrir con Unity 6000.6.8f1 (instalada en esta laptop).
+
+Qué se hizo:
+  - Se copió el arte recuperado y se quitaron los restos internos de Unity
+    (shaders falsos, stubs de paquetes, ajustes de URP rotos).
+  - Los 64 materiales se reconectaron al shader real "URP/Lit" (y Decal).
+  - Paquetes: URP 17.6.0 y uGUI 2.6.0 (incluidos en Unity, sin descargas).
+  - Se REESCRIBIERON los 19 scripts del juego con los mismos nombres y
+    namespaces (SubwaySurfers.*), así la escena y los prefabs se reconectan
+    solos:
+      Core ....... GameManager, AudioManager, MusicManager, ObjectPooler, PooledObject
+      Player ..... PlayerController, CameraFollow, PlayerVisualFX
+      PowerUps ... PowerUpManager (imán, jetpack, zapatillas, x2, tabla = escudo)
+      Level ...... LevelSpawner (tutorial, filas con carril seguro, trenes con
+                   rampa, trenes en movimiento, meta y frenado), Obstacle,
+                   MovingObstacle, LevelChunk, FinishZone, TrackObject
+      Pickups .... Coin (basura y moneda), PowerUpPickup
+      UI ......... UIManager (menú, mapa de 19 niveles, HUD, tutorial, pausa,
+                   fin, victoria con estrellas y confeti, configuración,
+                   récord, Piru, tienda), MenuStage (Piru bailando en el menú)
+  - Assets/Editor/ViaLimpiaSetup.cs: menú "Vía Limpia > Configurar proyecto"
+    que crea el URP, llena los pools con los prefabs, quita scripts faltantes
+    y configura WebGL (960x600, Brotli).
+
+Reglas de juego elegidas (ajustables en GameManager):
+  - 19 niveles (los puestos del mapa). Nivel 1 = tutorial.
+  - Estrellas: 1 por llegar, 2 con >= 60 % de basura, 3 con >= 90 %.
+  - Se necesitan 2 estrellas para desbloquear el siguiente nivel.
+  - Tabla: cuesta 300 monedas, dura 30 s y salva de un choque.
+  - Multiplicador: mejora en la tienda (500 x nivel actual), máximo x10.
+
+PENDIENTES IMPORTANTES:
+  [ ] Instalar el módulo "WebGL Build Support" para Unity 6000.6.8f1 en
+      Unity Hub (sin él no se puede compilar para Unity Play).
+  [ ] Instalar git-lfs: el modelo de Piru pesa 123 MB y GitHub no acepta
+      archivos de más de 100 MB sin LFS (o reducir el modelo en Blender).
+  [ ] Probar el juego en el editor (Play) y ajustar dificultad y velocidades.
+  [ ] Reducir los polígonos de Piru en Blender (hoy ~981 000 triángulos).
+
+Verificación (2026-11-14, Claude):
+  - Compila sin errores en Unity 6000.6.8f1.
+  - Prueba automática (menú "Vía Limpia > Prueba automática"): 23/23
+    comprobaciones OK y 0 errores del juego. Juega el tutorial completo
+    (3 pausas: carril, salto, rodar), llega al botadero, calcula estrellas,
+    prueba imán, x2, zapatillas, jetpack (vuela a 9 m) y tabla, verifica que
+    un choque termina la partida, el mapa, la pausa y el menú.
+  - Capturas del juego reconstruido (menú "Vía Limpia > Capturas"):
+    referencias/reconstruido/ (menú, juego, jetpack, baile en la meta,
+    victoria, mapa).
+  - Ajustes hechos tras ver las capturas: se quitó el logo duplicado del menú,
+    se reubicó "Repetir" en la victoria y la cámara de celebración quedó
+    detrás de Piru (él se voltea y baila mirando a la cámara).
+
+Cómo abrirlo: Unity Hub > Add > carpeta ViaLimpia > abrir con 6000.6.8f1 >
+abrir Assets/Scenes/MainScene.unity > Play.
