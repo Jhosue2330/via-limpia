@@ -103,6 +103,14 @@ namespace SubwaySurfers.UI
         private GameState _lastAppliedState = (GameState)(-1);
         private bool _subscribed;
 
+        // Respaldo de clics: si el EventSystem no procesa el clic (pasa en algunos navegadores),
+        // la propia UI busca el botón bajo el mouse y lo activa.
+        private int _lastButtonInvokeFrame = -1;
+        private GraphicRaycaster _raycaster;
+        private PointerEventData _fallbackPointer;
+        private readonly List<RaycastResult> _fallbackHits = new List<RaycastResult>();
+        private int _mouseDownLogs;
+
         public bool IsModalOpen { get; private set; }
 
         private class MapButton
@@ -190,6 +198,50 @@ namespace SubwaySurfers.UI
             UpdateHud();
             UpdateToast();
             UpdateConfetti();
+        }
+
+        private void LateUpdate() => HandleClickFallback();
+
+        private void OnApplicationFocus(bool focus)
+        {
+            // En WebGL a veces el EventSystem queda "sin foco" y deja de recibir clics.
+            var es = EventSystem.current;
+            if (focus && es != null && !es.isFocused) es.SendMessage("OnApplicationFocus", true, SendMessageOptions.DontRequireReceiver);
+        }
+
+        private void HandleClickFallback()
+        {
+            if (Input.GetMouseButtonDown(0))
+            {
+                var es = EventSystem.current;
+                if (es != null && !es.isFocused) es.SendMessage("OnApplicationFocus", true, SendMessageOptions.DontRequireReceiver);
+                if (_mouseDownLogs < 5)
+                {
+                    _mouseDownLogs++;
+                    Debug.Log("[UI] clic en " + Input.mousePosition + " · EventSystem=" + (es != null) +
+                              " foco=" + (es != null && es.isFocused) +
+                              " módulo=" + (es != null && es.currentInputModule != null ? es.currentInputModule.GetType().Name : "ninguno"));
+                }
+            }
+
+            if (!Input.GetMouseButtonUp(0)) return;
+            // Si un botón ya respondió en este frame o en el anterior, no repetir.
+            if (Time.frameCount - _lastButtonInvokeFrame <= 1) return;
+            if (_raycaster == null) _raycaster = _canvas != null ? _canvas.GetComponent<GraphicRaycaster>() : null;
+            var system = EventSystem.current;
+            if (_raycaster == null || system == null) return;
+
+            if (_fallbackPointer == null) _fallbackPointer = new PointerEventData(system);
+            _fallbackPointer.position = Input.mousePosition;
+            _fallbackHits.Clear();
+            _raycaster.Raycast(_fallbackPointer, _fallbackHits);
+            if (_fallbackHits.Count == 0) return;
+
+            var target = _fallbackHits[0].gameObject;
+            var button = target.GetComponentInParent<Button>();
+            if (button == null || !button.IsInteractable()) return;
+            Debug.Log("[UI] clic de respaldo en " + button.name);
+            button.onClick.Invoke();
         }
 
         // =====================================================================
@@ -361,6 +413,7 @@ namespace SubwaySurfers.UI
             btn.colors = colors;
             btn.onClick.AddListener(() =>
             {
+                _lastButtonInvokeFrame = Time.frameCount;
                 AudioManager.Instance?.Play(SfxType.Button, 0.6f);
                 onClick?.Invoke();
             });
@@ -589,6 +642,7 @@ namespace SubwaySurfers.UI
             mb.Button = rt.gameObject.AddComponent<Button>();
             mb.Button.onClick.AddListener(() =>
             {
+                _lastButtonInvokeFrame = Time.frameCount;
                 AudioManager.Instance?.Play(SfxType.Button, 0.6f);
                 PlayLevel(level);
             });

@@ -144,6 +144,12 @@ namespace ViaLimpia.Testing
             UIManager.Instance.OpenMap();
             yield return null;
             UIManager.Instance.CloseMap();
+            // Dejar el avance en un estado conocido: solo hasta el nivel 2 desbloqueado.
+            gm.ResetProgress();
+            PlayerPrefs.SetInt("VL_MaxLevel", 2);
+            gm.PlayLevelFromMenu(3);
+            yield return null;
+            Check(gm.CurrentState == GameState.MainMenu, "Nivel bloqueado (3) no se puede jugar");
             gm.PlayLevelFromMenu(2);
             yield return null;
             Check(gm.CurrentState == GameState.Playing && gm.CurrentLevel == 2, "Nivel 2 desde el mapa (desbloqueado)");

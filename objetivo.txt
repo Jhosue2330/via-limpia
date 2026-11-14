@@ -408,6 +408,7 @@ script, revisar la BITÁCORA para ver si el otro lo está tocando.
                músicas. NO se recuperó el código: los 20 scripts son
                plantillas vacías con el mismo nombre y namespace. Ver la
                sección 12.
+  2026-11-14 - Antigravity - Instalado WebGL Build Support para 6000.6.8f1.
 
 ---------------------------------------------------------------------
 12. INVENTARIO DE LO RECUPERADO (2026-11-14)
@@ -503,7 +504,7 @@ Reglas de juego elegidas (ajustables en GameManager):
   - Multiplicador: mejora en la tienda (500 x nivel actual), máximo x10.
 
 PENDIENTES IMPORTANTES:
-  [ ] Instalar el módulo "WebGL Build Support" para Unity 6000.6.8f1 en
+  [x] Instalar el módulo "WebGL Build Support" para Unity 6000.6.8f1 en
       Unity Hub (sin él no se puede compilar para Unity Play).
   [ ] Instalar git-lfs: el modelo de Piru pesa 123 MB y GitHub no acepta
       archivos de más de 100 MB sin LFS (o reducir el modelo en Blender).
@@ -526,3 +527,18 @@ Verificación (2026-11-14, Claude):
 
 Cómo abrirlo: Unity Hub > Add > carpeta ViaLimpia > abrir con 6000.6.8f1 >
 abrir Assets/Scenes/MainScene.unity > Play.
+
+2026-11-14 - Antigravity - Instalado WebGL Build Support para 6000.6.8f1.
+2026-11-14 - Claude - BUILD WEBGL listo y probado en el navegador:
+               * Menú "Vía Limpia > Build WebGL" (Assets/Editor/ViaLimpiaBuild.cs):
+                 960x600, Brotli, como el original. Salida: ViaLimpia/Build/WebGL
+                 (~79 MB). ZIP para subir: ViaLimpia/Build/ViaLimpia_WebGL.zip
+               * Probar en local: python3 ViaLimpia/Tools/servir_webgl.py y abrir
+                 http://localhost:8080 (sirve los .br con las cabeceras correctas).
+               * Arreglado: la música no cargaba en WebGL (formato .audioclip
+                 recuperado). Ahora son Resources/audio/SonidoMenu.ogg y SonidoJuego.ogg.
+               * UIManager: respaldo de clics y reactivación del foco del
+                 EventSystem para navegadores.
+               * Prueba automática: 25/25 OK, 0 errores.
+               PENDIENTE: subir el ZIP a Unity Play (actualizar el juego existente
+               o publicar uno nuevo; lo decide Alejandro).

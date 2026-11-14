@@ -12,3 +12,4 @@
 # Sistema
 .DS_Store
 *.swp
+/ViaLimpia/Data/
