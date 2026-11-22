@@ -51,6 +51,7 @@ namespace SubwaySurfers.UI
         [SerializeField] private string _mapImagePath = "ui/MapaNiveles";
 
         private Font _font;
+        private bool _customFont;
         private Sprite _roundSprite, _circleSprite, _starSprite, _lockSprite, _gearSprite, _speakerSprite, _muteSprite, _bagSprite, _arrowSprite;
 
         private Canvas _canvas;
@@ -140,6 +141,7 @@ namespace SubwaySurfers.UI
             Instance = this;
             // Enchufe para Antigravity: si existe Resources/fonts/Titulo (.ttf/.otf), se usa esa fuente.
             _font = Resources.Load<Font>("fonts/Titulo");
+            _customFont = _font != null;
             if (_font == null) _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             CreateSprites();
             EnsureEventSystem();
@@ -388,7 +390,8 @@ namespace SubwaySurfers.UI
             t.fontSize = size;
             t.color = color;
             t.alignment = align;
-            t.fontStyle = bold ? FontStyle.Bold : FontStyle.Normal;
+            // La fuente Baloo 2 ya es ExtraBold: sin negrita artificial se lee más limpia.
+            t.fontStyle = bold && !_customFont ? FontStyle.Bold : FontStyle.Normal;
             t.horizontalOverflow = HorizontalWrapMode.Wrap;
             t.verticalOverflow = VerticalWrapMode.Overflow;
             t.raycastTarget = false;
@@ -396,7 +399,9 @@ namespace SubwaySurfers.UI
             {
                 var o = rt.gameObject.AddComponent<Outline>();
                 o.effectColor = new Color(0f, 0f, 0f, 0.6f);
-                o.effectDistance = new Vector2(2f, -2f);
+                float d = size < 24 ? 1.2f : 2f;
+                o.effectDistance = new Vector2(d, -d);
+                if (size < 24) o.effectColor = new Color(0f, 0f, 0f, 0.45f);
             }
             return t;
         }

@@ -409,6 +409,7 @@ script, revisar la BITÁCORA para ver si el otro lo está tocando.
                plantillas vacías con el mismo nombre y namespace. Ver la
                sección 12.
   2026-11-14 - Antigravity - Instalado WebGL Build Support para 6000.6.8f1.
+  2026-11-22 - Antigravity - Recursos agregados: fuente Baloo 2 ExtraBold (OFL) + 17 SFX CC0 (Kenney y Wikimedia) + licencias en CREDITOS.txt
 
 ---------------------------------------------------------------------
 12. INVENTARIO DE LO RECUPERADO (2026-11-14)
@@ -597,3 +598,9 @@ ENCHUFES PARA ANTIGRAVITY (si existen, el juego los usa solo):
                Probado en el navegador: menú, tutorial, cielo de amanecer, montañas
                y partículas sin errores en consola. ZIP actualizado en
                ViaLimpia/Build/ViaLimpia_WebGL.zip. Pendiente: commit y subir a Unity Play.
+2026-11-22 - Antigravity - Recursos agregados: fuente Baloo 2 ExtraBold (OFL) + 17 SFX CC0 (Kenney y Wikimedia) + licencias en CREDITOS.txt
+2026-11-22 - Claude - Verificados los recursos de Antigravity (Baloo 2 OFL + 17 SFX CC0,
+               créditos completos). Integrados: prueba automática 25/25, 0 errores.
+               Ajuste: sin negrita artificial con Baloo 2 y borde fino en textos chicos.
+               Build WebGL regenerado (79.1 MB, 0 errores) y probado en el navegador.
+               ZIP actualizado: ViaLimpia/Build/ViaLimpia_WebGL.zip

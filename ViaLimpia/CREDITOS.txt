@@ -1,0 +1,66 @@
+=====================================================================
+  CRÉDITOS Y LICENCIAS DE RECURSOS EXTERNOS - VÍA LIMPIA
+=====================================================================
+Juego: "Vía Limpia - Huancayo Una Ciudad Limpia"
+Autor principal: Meza Miranda Jhosue Alejandro
+Curso: Desarrollo de Videojuegos, Universidad Continental (2026)
+
+Todos los recursos externos añadidos al proyecto cuentan con licencias
+libres y abiertas (CC0 / Dominio Público o SIL Open Font License 1.1).
+
+---------------------------------------------------------------------
+1. TIPOGRAFÍA / FUENTE
+---------------------------------------------------------------------
+Recurso: Baloo 2 (ExtraBold estática)
+Archivo en proyecto: ViaLimpia/Assets/Resources/fonts/Titulo.ttf
+Uso: Títulos, botones e interfaz de usuario del juego.
+Autor: Ek Type (Girish Dalvi, Sulekha Rajkumar)
+Licencia: SIL Open Font License, Version 1.1 (OFL-1.1)
+Enlaces:
+  - Repositorio oficial: https://github.com/EkType/Baloo2
+  - Google Fonts: https://fonts.google.com/specimen/Baloo+2
+
+---------------------------------------------------------------------
+2. EFECTOS DE SONIDO (KENNEY)
+---------------------------------------------------------------------
+Autor: Kenney (Kenney Vleugels - https://kenney.nl)
+Licencia: Creative Commons Zero 1.0 Universal (CC0 1.0 - Dominio Público)
+          Libre para uso personal, educativo y comercial sin restricciones.
+Enlaces: https://kenney.nl/assets
+
+Archivos en ViaLimpia/Assets/Resources/audio/sfx/:
+  - Button.ogg       <- Kenney UI Audio (click1)
+  - Coin.ogg         <- Kenney Casino Audio (chip-lay-1)
+  - Trash.ogg        <- Kenney Interface Sounds (drop_002)
+  - Jump.ogg         <- Kenney Digital Audio (phaseJump1)
+  - Roll.ogg         <- Kenney Digital Audio (phaserDown1)
+  - LaneChange.ogg   <- Kenney UI Audio (switch1)
+  - Crash.ogg        <- Kenney Impact Sounds (impactMetal_heavy_000)
+  - Stumble.ogg      <- Kenney Impact Sounds (impactWood_light_000)
+  - PowerUp.ogg      <- Kenney Digital Audio (powerUp7)
+  - Smash.ogg        <- Kenney Impact Sounds (impactWood_heavy_000)
+  - Victory.ogg      <- Kenney Music Jingles (jingles_STEEL13)
+  - Star.ogg         <- Kenney Music Jingles (jingles_PIZZI00)
+  - Combo.ogg        <- Kenney Digital Audio (pepSound1)
+  - Firework.ogg     <- Kenney Sci-Fi Sounds (explosionCrunch_000)
+  - Whoosh.ogg       <- Kenney Casino Audio (card-fan-1)
+  - Land.ogg         <- Kenney Impact Sounds (footstep_wood_000)
+
+---------------------------------------------------------------------
+3. BOCINA DE TREN (HORN)
+---------------------------------------------------------------------
+Recurso: The horn of a Bluebird railcar
+Archivo en proyecto: ViaLimpia/Assets/Resources/audio/sfx/Horn.ogg
+Autor: NIRVAAN222222 (Wikimedia Commons)
+Licencia: Creative Commons Zero 1.0 Universal (CC0 1.0 - Dominio Público)
+Enlace: https://commons.wikimedia.org/wiki/File:The_horn_of_a_Bluebird_railcar.ogg
+
+---------------------------------------------------------------------
+4. MÚSICA ORIGINAL DEL JUEGO
+---------------------------------------------------------------------
+Archivos:
+  - ViaLimpia/Assets/Resources/audio/SonidoMenu.ogg
+  - ViaLimpia/Assets/Resources/audio/SonidoJuego.ogg
+Origen: Pistas originales del videojuego publicadas en Unity Play por
+Alejandro (recuperadas de game.data / build original). Se mantuvieron
+como la banda sonora oficial para preservar fielmente la experiencia.
