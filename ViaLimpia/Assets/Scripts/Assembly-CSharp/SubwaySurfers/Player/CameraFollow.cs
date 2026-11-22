@@ -41,6 +41,7 @@ namespace SubwaySurfers.Player
 
         public void ResetCamera()
         {
+            _orbitTime = 0f;
             _cinematic = false;
             _victoryFraming = false;
             _shakeTimer = 0f;
@@ -94,10 +95,15 @@ namespace SubwaySurfers.Player
             ApplyTransform(shake);
         }
 
+        private float _orbitTime;
+
         private void UpdateCinematic(float dt)
         {
             Vector3 t = _target.position;
-            _cinematicTarget = t + _celebrationOffset;
+            // Órbita suave alrededor de Piru mientras baila.
+            _orbitTime += Time.unscaledDeltaTime;
+            float angle = Mathf.Sin(_orbitTime * 0.4f) * 32f;
+            _cinematicTarget = t + Quaternion.Euler(0f, angle, 0f) * _celebrationOffset;
             _basePos = Vector3.Lerp(_basePos, _cinematicTarget, 1f - Mathf.Exp(-_cinematicSharpness * dt));
         }
 

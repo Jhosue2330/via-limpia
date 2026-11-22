@@ -17,7 +17,11 @@ namespace SubwaySurfers.Core
         Horn,
         Button,
         Victory,
-        Star
+        Star,
+        Combo,
+        Firework,
+        Whoosh,
+        Land
     }
 
     /// <summary>
@@ -51,11 +55,41 @@ namespace SubwaySurfers.Core
         {
             if (MusicManager.Instance != null && !MusicManager.Instance.SoundOn) return;
             if (!_clips.TryGetValue(type, out var clip) || clip == null) return;
-            _source.pitch = pitch;
-            _source.PlayOneShot(clip, volume * _masterVolume);
+            // Un AudioSource por tono: así el cambio de pitch no afecta a sonidos que aún suenan.
+            var src = GetSource(pitch);
+            src.PlayOneShot(clip, volume * _masterVolume * ViaLimpia.GameSettings.SfxVolume);
+        }
+
+        private readonly List<AudioSource> _pitchSources = new List<AudioSource>();
+
+        private AudioSource GetSource(float pitch)
+        {
+            if (Mathf.Approximately(pitch, 1f)) { _source.pitch = 1f; return _source; }
+            foreach (var s in _pitchSources)
+                if (!s.isPlaying) { s.pitch = pitch; return s; }
+            if (_pitchSources.Count >= 8) { _pitchSources[0].pitch = pitch; return _pitchSources[0]; }
+            var extra = gameObject.AddComponent<AudioSource>();
+            extra.playOnAwake = false;
+            extra.spatialBlend = 0f;
+            extra.pitch = pitch;
+            _pitchSources.Add(extra);
+            return extra;
         }
 
         private void BuildClips()
+        {
+            BuildSynthClips();
+            // Enchufe para Antigravity: si existe Resources/audio/sfx/<Nombre>.ogg (o .wav),
+            // reemplaza al sonido sintetizado. Nombres: Coin, Trash, Jump, Roll, LaneChange,
+            // Crash, Stumble, PowerUp, Smash, Horn, Button, Victory, Star, Combo, Firework, Whoosh.
+            foreach (SfxType t in System.Enum.GetValues(typeof(SfxType)))
+            {
+                var custom = Resources.Load<AudioClip>("audio/sfx/" + t);
+                if (custom != null) _clips[t] = custom;
+            }
+        }
+
+        private void BuildSynthClips()
         {
             _clips[SfxType.Coin] = Notes("coin", new[] { 988f, 1319f }, new[] { 0.05f, 0.12f }, 0.35f);
             _clips[SfxType.Trash] = Notes("trash", new[] { 660f, 880f, 1175f }, new[] { 0.04f, 0.04f, 0.1f }, 0.3f);
@@ -70,6 +104,10 @@ namespace SubwaySurfers.Core
             _clips[SfxType.Button] = Notes("button", new[] { 880f }, new[] { 0.05f }, 0.25f);
             _clips[SfxType.Victory] = Notes("victory", new[] { 523f, 659f, 784f, 659f, 784f, 1047f }, new[] { 0.12f, 0.12f, 0.12f, 0.1f, 0.1f, 0.4f }, 0.4f);
             _clips[SfxType.Star] = Notes("star", new[] { 1175f, 1568f }, new[] { 0.06f, 0.2f }, 0.35f);
+            _clips[SfxType.Combo] = Notes("combo", new[] { 784f, 1047f, 1319f }, new[] { 0.05f, 0.05f, 0.14f }, 0.3f);
+            _clips[SfxType.Firework] = Sweep("firework", 900f, 120f, 0.7f, 0.5f, 0.85f);
+            _clips[SfxType.Whoosh] = Sweep("whoosh", 200f, 900f, 0.35f, 0.25f, 0.95f);
+            _clips[SfxType.Land] = Sweep("land", 140f, 60f, 0.12f, 0.35f, 0.7f);
         }
 
         // ---------------- Síntesis ----------------

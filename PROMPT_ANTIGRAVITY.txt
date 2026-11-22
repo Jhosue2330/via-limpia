@@ -1,0 +1,50 @@
+Hola, Antigravity. Seguimos trabajando en equipo con Claude (Claude Code) en el juego
+"Vía Limpia - Huancayo Una Ciudad Limpia" de Alejandro (examen final).
+Carpeta: /home/alejandro/Documentos/Piru_Ciudad_Limpia
+
+1) PRIMERO lee completo objetivo.txt, sobre todo la sección 14 ("MEJORAS FACTOR WOW").
+   Claude ya programó: cielo con degradado y 5 horas del día, cordillera con el nevado
+   Huaytapallana, banderines y faroles, partículas, fuegos artificiales, combos,
+   cámara dinámica, mejor salto, presentación de cada nivel con lugares de Huancayo,
+   volumen de música/efectos y calidad gráfica. NO repitas ni toques ese código.
+
+2) TU TAREA: conseguir recursos LIBRES (CC0 u OFL) para que el juego se vea y suene
+   profesional, y dejarlos EXACTAMENTE en estas carpetas (el juego los usa solo):
+
+   a) FUENTE PARA TÍTULOS Y BOTONES
+      - Busca en Google Fonts una fuente redondeada y gruesa, estilo videojuego,
+        que tenga tildes, ñ, ¿ y ¡ (por ejemplo "Baloo 2" ExtraBold o "Luckiest Guy").
+      - Descarga el archivo .ttf ESTÁTICO (no el "variable").
+      - Guárdalo como: ViaLimpia/Assets/Resources/fonts/Titulo.ttf
+
+   b) EFECTOS DE SONIDO (formato .ogg, cortos, CC0, por ejemplo los packs de kenney.nl:
+      "Interface Sounds", "Impact Sounds", "Digital Audio", "Casino Audio")
+      Guárdalos en ViaLimpia/Assets/Resources/audio/sfx/ con ESTOS nombres exactos:
+        Coin.ogg       (moneda)                Trash.ogg      (recoger basura, alegre)
+        Jump.ogg       (salto)                 Roll.ogg       (rodar, "fiuu")
+        LaneChange.ogg (cambio de carril)      Crash.ogg      (choque fuerte)
+        Stumble.ogg    (tropiezo)              PowerUp.ogg    (agarrar power-up)
+        Smash.ogg      (romper obstáculo)      Horn.ogg       (bocina de tren)
+        Button.ogg     (clic de botón)         Victory.ogg    (fanfarria corta)
+        Star.ogg       (estrella)              Combo.ogg      (combo, brillante)
+        Firework.ogg   (fuego artificial)      Whoosh.ogg     (transición)
+        Land.ogg       (aterrizaje suave)
+      No hace falta conseguir todos: los que falten siguen sonando como ahora.
+
+   c) (OPCIONAL) MÚSICA con sabor andino / huayno instrumental, CC0 o CC-BY:
+        ViaLimpia/Assets/Resources/audio/musica/SonidoMenu.ogg
+        ViaLimpia/Assets/Resources/audio/musica/SonidoJuego.ogg
+      Si no encuentras algo bueno y libre, NO pongas nada: se queda la música original.
+
+3) Crea o actualiza CREDITOS.txt en la carpeta del proyecto con cada recurso:
+   nombre del archivo, autor, licencia y enlace de descarga.
+
+4) REGLAS
+   - Solo recursos con licencia libre (CC0, CC-BY u OFL). Nada con copyright.
+   - NO edites scripts (.cs), la escena ni los prefabs. Eso lo lleva Claude.
+   - NO hagas commit ni push sin que Alejandro lo pida.
+   - Si conviertes audio a .ogg puedes usar ffmpeg (ya está instalado):
+       ffmpeg -i entrada.wav -c:a libvorbis -q:a 5 salida.ogg
+   - Al terminar, agrega UNA línea al final de objetivo.txt:
+       2026-11-22 - Antigravity - Recursos agregados: (lista corta) + licencias en CREDITOS.txt
+   - Dime en pocas palabras qué agregaste y qué no encontraste.

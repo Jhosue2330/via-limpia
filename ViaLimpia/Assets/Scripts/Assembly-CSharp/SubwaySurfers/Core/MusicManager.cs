@@ -68,7 +68,9 @@ namespace SubwaySurfers.Core
             var go = new GameObject(name);
             go.transform.SetParent(transform, false);
             var src = go.AddComponent<AudioSource>();
-            src.clip = Resources.Load<AudioClip>(path);
+            // Enchufe: si Antigravity deja una pista nueva en Resources/audio/musica/<Nombre>, se usa esa.
+            var custom = Resources.Load<AudioClip>("audio/musica/" + System.IO.Path.GetFileName(path));
+            src.clip = custom != null ? custom : Resources.Load<AudioClip>(path);
             src.loop = true;
             src.playOnAwake = false;
             src.volume = 0f;
@@ -77,13 +79,38 @@ namespace SubwaySurfers.Core
             return src;
         }
 
+        private GameState _state = GameState.MainMenu;
+
+        private float Vol => _musicVolume * 1.43f * ViaLimpia.GameSettings.MusicVolume;
+
         private void OnStateChanged(GameState state)
         {
+            _state = state;
             bool menu = state == GameState.MainMenu;
-            if (menu) FadeTo(_musicVolume, 0f);
-            else if (state == GameState.Playing) FadeTo(0f, _musicVolume);
-            else if (state == GameState.Paused) FadeTo(0f, _musicVolume * 0.35f);
-            else FadeTo(0f, _musicVolume * 0.6f);
+            if (menu) FadeTo(Vol, 0f);
+            else if (state == GameState.Playing) FadeTo(0f, Vol);
+            else if (state == GameState.Paused) FadeTo(0f, Vol * 0.35f);
+            else FadeTo(0f, Vol * 0.6f);
+        }
+
+        /// <summary>Vuelve a aplicar el volumen (lo llama el deslizador de música).</summary>
+        public void RefreshVolume() => OnStateChanged(_state);
+
+        /// <summary>Baja la música un momento (por ejemplo, durante los fuegos artificiales).</summary>
+        public void Duck(float factor, float seconds)
+        {
+            if (_fade != null) StopCoroutine(_fade);
+            _fade = StartCoroutine(DuckRoutine(factor, seconds));
+        }
+
+        private IEnumerator DuckRoutine(float factor, float seconds)
+        {
+            float m = _menuSource.volume, g = _gameSource.volume;
+            _menuSource.volume = m * factor;
+            _gameSource.volume = g * factor;
+            yield return new WaitForSecondsRealtime(seconds);
+            _fade = null;
+            OnStateChanged(_state);
         }
 
         public void FadeTo(float mainVolume, float otherVolume)

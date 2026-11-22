@@ -11,6 +11,9 @@ namespace SubwaySurfers.Pickups
     /// </summary>
     public class Coin : TrackObject, IPooledObject
     {
+        /// <summary>Se dispara al recoger (moneda o basura). bool = cuenta como basura.</summary>
+        public static event System.Action<Coin, bool> Collected;
+
         [SerializeField] private Transform _visual;
         [SerializeField] private float _rotationSpeed = 120f;
         [SerializeField] private float _collectDistance = 1.15f;
@@ -84,8 +87,11 @@ namespace SubwaySurfers.Pickups
             var gm = GameManager.Instance;
             if (gm == null || gm.CurrentState != GameState.Playing) return;
             _collected = true;
-            gm.AddCoins(1, CountsForStars && IsTrash);
-            AudioManager.Instance?.Play(IsTrash ? SfxType.Trash : SfxType.Coin, 0.5f, Random.Range(0.95f, 1.1f));
+            bool trash = CountsForStars && IsTrash;
+            gm.AddCoins(1, trash);
+            // El sonido (con tono que sube en los combos) lo pone ViaLimpia.ComboSystem.
+            if (Collected != null) Collected.Invoke(this, trash);
+            else AudioManager.Instance?.Play(IsTrash ? SfxType.Trash : SfxType.Coin, 0.5f, Random.Range(0.95f, 1.1f));
             LevelSpawner.Instance?.Despawn(this);
         }
     }

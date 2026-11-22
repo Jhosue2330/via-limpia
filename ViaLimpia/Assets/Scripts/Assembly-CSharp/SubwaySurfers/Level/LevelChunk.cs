@@ -65,6 +65,12 @@ namespace SubwaySurfers.Level
             }
         }
 
-        public void RandomizeDecoration() { }
+        /// <summary>Banderines y faroles (ViaLimpia.TrackDecor).</summary>
+        public void RandomizeDecoration()
+        {
+            var decor = GetComponent<ViaLimpia.TrackDecor>();
+            if (decor == null) decor = gameObject.AddComponent<ViaLimpia.TrackDecor>();
+            decor.Randomize();
+        }
     }
 }

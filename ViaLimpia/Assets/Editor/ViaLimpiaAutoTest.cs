@@ -11,13 +11,23 @@ public static class ViaLimpiaAutoTest
 {
     private static bool s_batch;
     private static bool s_capture;
+    private static bool s_quick;
     private static double s_start;
+
+    public static void QuickBatch()
+    {
+        s_batch = true;
+        s_quick = true;
+        CaptureDriver.OutputFolder = System.IO.Path.GetFullPath("../referencias/diagnostico");
+        System.IO.Directory.CreateDirectory(CaptureDriver.OutputFolder);
+        Run();
+    }
 
     [MenuItem("Vía Limpia/Capturas")]
     public static void Capture()
     {
         s_capture = true;
-        CaptureDriver.OutputFolder = System.IO.Path.GetFullPath("../referencias/reconstruido");
+        CaptureDriver.OutputFolder = System.IO.Path.GetFullPath("../referencias/mejorado");
         Run();
     }
 
@@ -51,7 +61,8 @@ public static class ViaLimpiaAutoTest
     private static void OnPlayModeChanged(PlayModeStateChange state)
     {
         if (state != PlayModeStateChange.EnteredPlayMode) return;
-        if (s_capture) new GameObject("Capturas").AddComponent<CaptureDriver>();
+        if (s_quick) new GameObject("Diagnostico").AddComponent<QuickCaptureDriver>();
+        else if (s_capture) new GameObject("Capturas").AddComponent<CaptureDriver>();
         else new GameObject("AutoTest").AddComponent<AutoTestDriver>();
     }
 

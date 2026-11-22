@@ -542,3 +542,58 @@ abrir Assets/Scenes/MainScene.unity > Play.
                * Prueba automática: 25/25 OK, 0 errores.
                PENDIENTE: subir el ZIP a Unity Play (actualizar el juego existente
                o publicar uno nuevo; lo decide Alejandro).
+
+---------------------------------------------------------------------
+14. MEJORAS "FACTOR WOW" (2026-11-22, Claude)
+---------------------------------------------------------------------
+Todo por código, en ViaLimpia/Assets/Scripts/Assembly-CSharp/ViaLimpia/ (namespace ViaLimpia)
+y se instala solo al abrir la escena (WowBootstrap). No hace falta tocar la escena.
+
+  AMBIENTE (Atmosphere.cs + Shaders/CieloGradiente.shader + Shaders/FondoUnlit.shader)
+    - Cielo propio con degradado, sol con halo y luna de noche.
+    - Cordillera andina con el nevado Huaytapallana, cerros y colinas del valle.
+    - Nubes, estrellas de noche, niebla según la hora, luz ambiental.
+    - Post-procesado: bloom (brillo), viñeta, saturación, tonemapping.
+    - 5 horas del día: amanecer, mañana, tarde, atardecer, noche.
+  NIVELES CON IDENTIDAD (LevelThemes.cs)
+    - Cada nivel es un lugar del valle del Mantaro: Estación de Chilca, Calle
+      Real, Plaza Constitución, Feria Dominical, ... hasta Nevado Huaytapallana.
+    - Cada nivel trae un "¿Sabías que...?" sobre reciclaje y el ODS 11.
+  DECORACIÓN (TrackDecor.cs): banderines de colores cruzando la vía y faroles
+    que se encienden de noche.
+  EFECTOS (FXManager.cs): brillos al recoger basura, polvo al correr,
+    aterrizajes, llamas del jetpack, aura del imán, escudo de la tabla,
+    líneas de velocidad, choque, confeti 3D, fuegos artificiales,
+    motas de luz de día y luciérnagas de noche.
+  SENSACIÓN DEL SALTO (PlayerController / PlayerVisualFX)
+    - Coyote time, buffer de salto, salto variable (toque corto = bajo),
+      caída más rápida, cambio de carril suavizado, squash & stretch.
+  CÁMARA (CameraJuice.cs): campo de visión que se abre con la velocidad y el
+    jetpack, golpe al saltar, inclinación al cambiar de carril, órbita en la meta.
+  COMBOS (ComboSystem.cs): basura seguida = combo, puntos extra, tono que
+    sube, "¡SÚPER! COMBO x10", textos flotantes "+31".
+  META (VictoryShow.cs): cámara lenta, fuegos artificiales, confeti, música baja.
+  INTERFAZ (UIManager.Wow.cs + ButtonFX.cs)
+    - Tarjeta de presentación de cada nivel (lugar + hora + dato).
+    - Fundidos entre pantallas, botones que reaccionan al mouse.
+    - Deslizadores de volumen Música / Efectos (menú y pausa) y CALIDAD
+      ALTA / RÁPIDA (para PCs lentas).
+    - Medidor "Huancayo limpia: X %" en el menú.
+    - Victoria con conteo animado, mejor combo y dato educativo.
+    - HUD con "Faltan X m" y contador de basura que late al recoger.
+  Menú "Vía Limpia > Regenerar efectos (FX)" crea los materiales en Resources/FX.
+  Prueba automática: 25/25 OK, 0 errores. Capturas en referencias/mejorado/.
+
+ENCHUFES PARA ANTIGRAVITY (si existen, el juego los usa solo):
+  - Fuente de títulos ......... ViaLimpia/Assets/Resources/fonts/Titulo.ttf
+  - Efectos de sonido ......... ViaLimpia/Assets/Resources/audio/sfx/<Nombre>.ogg
+      Nombres: Coin, Trash, Jump, Roll, LaneChange, Crash, Stumble, PowerUp,
+      Smash, Horn, Button, Victory, Star, Combo, Firework, Whoosh, Land
+  - Música nueva (opcional) ... ViaLimpia/Assets/Resources/audio/musica/SonidoMenu.ogg
+                                ViaLimpia/Assets/Resources/audio/musica/SonidoJuego.ogg
+  - Todo recurso descargado debe ser CC0 o con licencia libre y quedar anotado
+    en CREDITOS.txt (nombre, autor, licencia, enlace).
+2026-11-22 - Claude - Build WebGL con todas las mejoras "wow": OK (78.7 MB, 0 errores).
+               Probado en el navegador: menú, tutorial, cielo de amanecer, montañas
+               y partículas sin errores en consola. ZIP actualizado en
+               ViaLimpia/Build/ViaLimpia_WebGL.zip. Pendiente: commit y subir a Unity Play.

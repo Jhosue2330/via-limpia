@@ -14,7 +14,7 @@ namespace SubwaySurfers.UI
     /// Toda la interfaz se construye por código (como en el original):
     /// menú, mapa de niveles, HUD, tutorial, pausa, fin de partida, victoria y ventanas.
     /// </summary>
-    public class UIManager : MonoBehaviour
+    public partial class UIManager : MonoBehaviour
     {
         public static UIManager Instance { get; private set; }
 
@@ -138,7 +138,9 @@ namespace SubwaySurfers.UI
         {
             if (Instance != null && Instance != this) { Destroy(this); return; }
             Instance = this;
-            _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            // Enchufe para Antigravity: si existe Resources/fonts/Titulo (.ttf/.otf), se usa esa fuente.
+            _font = Resources.Load<Font>("fonts/Titulo");
+            if (_font == null) _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             CreateSprites();
             EnsureEventSystem();
             BuildCanvas();
@@ -147,6 +149,7 @@ namespace SubwaySurfers.UI
             BuildHud();
             BuildTutorialUI();
             BuildToast();
+            BuildWow();
             BuildPause();
             BuildGameOver();
             BuildVictory();
@@ -249,6 +252,7 @@ namespace SubwaySurfers.UI
         // =====================================================================
         private void ApplyState(GameState state)
         {
+            var previous = _lastAppliedState;
             _lastAppliedState = state;
             bool menu = state == GameState.MainMenu;
             _menuPanel.gameObject.SetActive(menu);
@@ -271,6 +275,7 @@ namespace SubwaySurfers.UI
 
             if (state == GameState.GameOver) StartCoroutine(ShowGameOverDelayed());
             if (state == GameState.Playing) UpdateLevelUI();
+            OnStateWow(state, previous);
         }
 
         private void HandleMenuKeys()
@@ -407,6 +412,7 @@ namespace SubwaySurfers.UI
             shadow.effectColor = new Color(0f, 0f, 0f, 0.45f);
             shadow.effectDistance = new Vector2(0f, -5f);
             var btn = rt.gameObject.AddComponent<Button>();
+            rt.gameObject.AddComponent<ViaLimpia.ButtonFX>();
             var colors = btn.colors;
             colors.highlightedColor = new Color(1.08f, 1.08f, 1.08f);
             colors.pressedColor = new Color(0.8f, 0.8f, 0.8f);
@@ -555,6 +561,7 @@ namespace SubwaySurfers.UI
             string nick = string.IsNullOrEmpty(gm.Nickname) ? "guardián" : gm.Nickname;
             _menuHello.text = "¡Hola, " + nick + "!";
             _menuStarsText.text = "★ " + gm.TotalStars + " / " + (GameManager.LevelCount * 3);
+            RefreshCityMeter(gm);
             _continueText.text = gm.HasProgress ? "CONTINUAR · NIVEL " + gm.MaxUnlockedLevel : "JUGAR · NIVEL 1";
             if (MenuStage.Instance != null)
             {
@@ -600,6 +607,7 @@ namespace SubwaySurfers.UI
             bool on = MusicManager.Instance == null || MusicManager.Instance.SoundOn;
             if (_soundIcon != null) _soundIcon.sprite = on ? _speakerSprite : _muteSprite;
             if (_soundValue != null) _soundValue.text = on ? "SONIDO: SÍ" : "SONIDO: NO";
+            RefreshQualityUI();
         }
 
         // =====================================================================
@@ -731,10 +739,10 @@ namespace SubwaySurfers.UI
             _trashText = CreateText("Valor", trashBox, "0", 30, Color.white, TextAnchor.MiddleRight);
             _trashText.rectTransform.offsetMax = new Vector2(-12f, 0f);
 
-            var coinBox = CreateRect("Monedas", _hudPanel, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-104f, -80f), new Vector2(210f, 46f));
+            var coinBox = CreateRect("Monedas", _hudPanel, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-104f, -80f), new Vector2(270f, 46f));
             var cbg = coinBox.gameObject.AddComponent<Image>();
             cbg.sprite = _roundSprite; cbg.type = Image.Type.Sliced; cbg.color = new Color(0f, 0f, 0f, 0.35f);
-            _coinsText = CreateText("Valor", coinBox, "+0", 26, Yellow, TextAnchor.MiddleRight);
+            _coinsText = CreateText("Valor", coinBox, "+0", 23, Yellow, TextAnchor.MiddleRight);
             _coinsText.rectTransform.offsetMax = new Vector2(-12f, 0f);
 
             var boardBox = CreateRect("Tablas", _hudPanel, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-104f, -132f), new Vector2(210f, 40f));
@@ -789,6 +797,7 @@ namespace SubwaySurfers.UI
             UpdateScore(gm);
             UpdateCoins(gm);
             UpdateLevelUI();
+            WowHud(gm);
 
             var power = PowerUpManager.Instance;
             foreach (var kv in _barFills)
@@ -937,12 +946,13 @@ namespace SubwaySurfers.UI
 
         private void BuildPause()
         {
-            _pausePanel = CreateWindow("Pausa", "PAUSA", new Vector2(460f, 420f), false);
+            _pausePanel = CreateWindow("Pausa", "PAUSA", new Vector2(480f, 560f), false);
             var card = Card(_pausePanel);
             AddCardButton(card, "CONTINUAR", Green, () => GameManager.Instance?.ResumeGame(), 0);
             AddCardButton(card, "REINICIAR NIVEL", Yellow, () => GameManager.Instance?.RestartRun(), 1, Navy);
             AddCardButton(card, "MAPA", Blue, () => GameManager.Instance?.GoToMap(), 2);
             AddCardButton(card, "MENÚ", Red, () => GameManager.Instance?.GoToMainMenu(), 3);
+            AddVolumeSliders(card, -410f);
         }
 
         private Button AddCardButton(RectTransform card, string label, Color color, Action action, int row, Color? textColor = null, float top = -100f)
@@ -986,7 +996,7 @@ namespace SubwaySurfers.UI
 
         private void BuildVictory()
         {
-            _victoryPanel = CreateWindow("Victoria", "¡LLEGASTE AL BOTADERO!", new Vector2(640f, 600f), false);
+            _victoryPanel = CreateWindow("Victoria", "¡LLEGASTE AL BOTADERO!", new Vector2(680f, 700f), false);
             _victoryCard = Card(_victoryPanel);
             var lvl = CreateRect("Nivel", _victoryCard, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -78f), new Vector2(0f, 40f));
             _vTitle = CreateText("Texto", lvl, "", 28, Color.white);
@@ -1003,11 +1013,11 @@ namespace SubwaySurfers.UI
 
             var trash = CreateRect("Basura", _victoryCard, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -280f), new Vector2(0f, 40f));
             _vTrash = CreateText("Texto", trash, "", 30, Color.white);
-            var hint = CreateRect("Pista", _victoryCard, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -322f), new Vector2(-40f, 60f));
-            _vHint = CreateText("Texto", hint, "", 22, Yellow);
+            var hint = CreateRect("Pista", _victoryCard, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -318f), new Vector2(-40f, 56f));
+            _vHint = CreateText("Texto", hint, "", 20, Yellow);
 
-            _vNext = AddCardButton(_victoryCard, "SIGUIENTE NIVEL", Green, () => GameManager.Instance?.StartNextLevel(), 0, null, -392f);
-            _vRetry = AddCardButton(_victoryCard, "REPETIR", Yellow, () => GameManager.Instance?.RestartRun(), 1, Navy, -392f);
+            _vNext = AddCardButton(_victoryCard, "SIGUIENTE NIVEL", Green, () => GameManager.Instance?.StartNextLevel(), 0, null, -506f);
+            _vRetry = AddCardButton(_victoryCard, "REPETIR", Yellow, () => GameManager.Instance?.RestartRun(), 1, Navy, -506f);
             var map = CreateButton("Mapa", _victoryCard, "MAPA", Blue, () => GameManager.Instance?.GoToMap(), 24);
             SetAnchor((RectTransform)map.transform, new Vector2(1f, 0f), new Vector2(-20f, 20f), new Vector2(130f, 52f));
             _vRetry.transform.SetAsLastSibling();
@@ -1031,12 +1041,13 @@ namespace SubwaySurfers.UI
             else _vHint.text = "¡Sigue limpiando tu ciudad!";
 
             _vNext.gameObject.SetActive(gm.CanAdvance);
-            ((RectTransform)_vRetry.transform).anchoredPosition = new Vector2(0f, gm.CanAdvance ? -392f - 74f : -392f);
+            ((RectTransform)_vRetry.transform).anchoredPosition = new Vector2(0f, gm.CanAdvance ? -506f - 74f : -506f);
             foreach (var s in _vStars) { s.color = StarEmpty; s.rectTransform.localScale = Vector3.one; }
             _victoryPanel.gameObject.SetActive(true);
             _victoryPanel.SetAsLastSibling();
             StartCoroutine(PopIn(_victoryCard, 0.3f));
             StartCoroutine(RevealStars(gm.LastStars));
+            VictoryExtras(gm);
         }
 
         private IEnumerator RevealStars(int stars)
@@ -1107,14 +1118,21 @@ namespace SubwaySurfers.UI
         // =====================================================================
         private void BuildSettingsWindow()
         {
-            _settingsPanel = CreateWindow("Configuracion", "CONFIGURACIÓN", new Vector2(560f, 470f));
+            _settingsPanel = CreateWindow("Configuracion", "CONFIGURACIÓN", new Vector2(600f, 640f));
             var card = Card(_settingsPanel);
-            var sound = AddCardButton(card, "SONIDO", Blue, ToggleSound, 0);
+            var sound = AddCardButton(card, "SONIDO", Blue, ToggleSound, 0, null, -84f);
+            ((RectTransform)sound.transform).sizeDelta = new Vector2(250f, 54f);
+            ((RectTransform)sound.transform).anchoredPosition = new Vector2(-135f, -84f);
             _soundValue = sound.GetComponentInChildren<Text>();
+            var quality = AddCardButton(card, "CALIDAD", Purple, ToggleQuality, 0, null, -84f);
+            ((RectTransform)quality.transform).sizeDelta = new Vector2(250f, 54f);
+            ((RectTransform)quality.transform).anchoredPosition = new Vector2(135f, -84f);
+            _qualityValue = quality.GetComponentInChildren<Text>();
+            AddVolumeSliders(card, -156f);
 
-            var nameLabel = CreateRect("NombreEtiqueta", card, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -180f), new Vector2(0f, 34f));
+            var nameLabel = CreateRect("NombreEtiqueta", card, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -330f), new Vector2(0f, 34f));
             CreateText("Texto", nameLabel, "Tu nombre:", 24, Color.white);
-            var field = CreateRect("Nombre", card, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -218f), new Vector2(320f, 56f));
+            var field = CreateRect("Nombre", card, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -368f), new Vector2(320f, 56f));
             var fieldBg = field.gameObject.AddComponent<Image>();
             fieldBg.sprite = _roundSprite; fieldBg.type = Image.Type.Sliced; fieldBg.color = Color.white;
             _nameInput = field.gameObject.AddComponent<InputField>();
@@ -1127,7 +1145,7 @@ namespace SubwaySurfers.UI
             _nameInput.characterLimit = 16;
             _nameInput.onEndEdit.AddListener(v => { if (GameManager.Instance != null) GameManager.Instance.Nickname = v; RefreshMenu(); });
 
-            AddCardButton(card, "BORRAR AVANCE", Red, () => ShowConfirm("¿Borrar el avance de niveles y estrellas?", () => GameManager.Instance?.ResetProgress()), 0, null, -300f);
+            AddCardButton(card, "BORRAR AVANCE", Red, () => ShowConfirm("¿Borrar el avance de niveles y estrellas?", () => GameManager.Instance?.ResetProgress()), 0, null, -450f);
         }
 
         private void BuildRecordsWindow()

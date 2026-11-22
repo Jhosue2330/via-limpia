@@ -23,6 +23,22 @@ namespace SubwaySurfers.Player
     {
         public static PlayerController Instance { get; private set; }
 
+        // Eventos para efectos visuales y de sonido (ViaLimpia.FXManager, CameraJuice).
+        public static event System.Action<Vector3> Jumped;
+        public static event System.Action<Vector3> Landed;
+        public static event System.Action<int> LaneChanged;
+        public static event System.Action<Vector3> Crashed;
+
+        [Header("Sensación del salto")]
+        [SerializeField] private float _coyoteTime = 0.12f;
+        [SerializeField] private float _jumpBufferTime = 0.16f;
+        [SerializeField] private float _shortJumpGravity = 1.7f;
+        [SerializeField] private float _laneSmoothTime = 0.065f;
+        private float _coyoteTimer;
+        private float _jumpBufferTimer;
+        private bool _jumpFromKey;
+        private float _laneVelocity;
+
         [Header("Carriles")]
         [SerializeField] private float[] _lanes = { -3f, 0f, 3f };
         [SerializeField] private float _laneChangeSpeed = 22f;
@@ -167,6 +183,10 @@ namespace SubwaySurfers.Player
             _stumbleTimer = 0f;
             _celebrating = false;
             HasLanded = false;
+            _laneVelocity = 0f;
+            _jumpBufferTimer = 0f;
+            _coyoteTimer = 0f;
+            _jumpFromKey = false;
             transform.position = new Vector3(_lanes[1], 0f, 0f);
             _prevX = transform.position.x;
             SetColliderRolling(false);
@@ -217,7 +237,13 @@ namespace SubwaySurfers.Player
         {
             if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow)) ChangeLane(-1);
             if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow)) ChangeLane(1);
-            if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.UpArrow)) Jump();
+            if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.UpArrow))
+            {
+                // Buffer: si aún está en el aire, el salto se hace al tocar el suelo.
+                _jumpBufferTimer = _jumpBufferTime;
+                _jumpFromKey = true;
+                TryBufferedJump();
+            }
             if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow)) Roll();
             if (Input.GetKeyDown(KeyCode.E)) PowerUpManager.Instance?.TryActivateHoverboard();
         }
@@ -280,19 +306,37 @@ namespace SubwaySurfers.Player
             _currentLaneIndex = target;
             AudioManager.Instance?.Play(SfxType.LaneChange, 0.6f);
             if (_visualFX != null) _visualFX.PlayLean(direction);
+            LaneChanged?.Invoke(direction);
             LevelSpawner.Instance?.NotifyPlayerAction(TutorialStep.Lane);
         }
 
+        /// <summary>Salto inmediato (táctil, tutorial y pruebas). Cuenta como salto completo.</summary>
         public void Jump()
         {
+            _jumpFromKey = false;
+            DoJump();
+        }
+
+        private void TryBufferedJump()
+        {
+            if (_jumpBufferTimer > 0f && (_grounded || _coyoteTimer > 0f) && _jetpackPhase == JetpackPhase.None)
+                DoJump();
+        }
+
+        private void DoJump()
+        {
             if (_jetpackPhase != JetpackPhase.None) return;
-            if (!_grounded) return;
+            if (!_grounded && _coyoteTimer <= 0f) return;
             bool super = PowerUpManager.Instance != null && PowerUpManager.Instance.IsSneakersActive;
             _verticalVelocity = super ? _superJumpForce : _jumpForce;
             _grounded = false;
+            _coyoteTimer = 0f;
+            _jumpBufferTimer = 0f;
             if (_isRolling) EndRoll();
             if (_animator != null) _animator.SetTrigger(HashJump);
-            AudioManager.Instance?.Play(SfxType.Jump, 0.6f);
+            AudioManager.Instance?.Play(SfxType.Jump, 0.6f, super ? 1.25f : 1f);
+            if (_visualFX != null) _visualFX.Squash(-1f);
+            Jumped?.Invoke(transform.position);
             LevelSpawner.Instance?.NotifyPlayerAction(TutorialStep.Jump);
         }
 
@@ -363,10 +407,23 @@ namespace SubwaySurfers.Player
             Vector3 pos = transform.position;
             _prevX = pos.x;
             float targetX = _lanes[_currentLaneIndex];
-            pos.x = Mathf.MoveTowards(pos.x, targetX, _laneChangeSpeed * dt);
+            // Cambio de carril con suavizado (arranca rápido y frena suave al llegar).
+            pos.x = dt > 0f ? Mathf.SmoothDamp(pos.x, targetX, ref _laneVelocity, _laneSmoothTime, _laneChangeSpeed * 2f, dt) : pos.x;
+            if (Mathf.Abs(pos.x - targetX) < 0.01f) { pos.x = targetX; _laneVelocity = 0f; }
             pos.z = 0f;
+            bool wasGrounded = _grounded;
             pos.y = HandleVerticalMovement(pos.x, pos.y, dt);
             transform.position = pos;
+
+            // Coyote time: un instante para saltar después de salir del borde de un tren.
+            if (_grounded) _coyoteTimer = _coyoteTime;
+            else if (wasGrounded && _verticalVelocity <= 0f) _coyoteTimer = _coyoteTime;
+            else _coyoteTimer -= dt;
+            if (_jumpBufferTimer > 0f)
+            {
+                _jumpBufferTimer -= dt;
+                TryBufferedJump();
+            }
         }
 
         private float HandleVerticalMovement(float x, float currentY, float dt)
@@ -397,7 +454,12 @@ namespace SubwaySurfers.Player
             if (_grounded && ground > currentY && ground - currentY <= _rampSnapLimit)
                 return ground;
 
-            _verticalVelocity -= _gravity * dt;
+            // Salto variable: si suelta la tecla mientras sube, el salto es más corto.
+            bool held = Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.UpArrow);
+            float g = _gravity;
+            if (_verticalVelocity > 0f && _jumpFromKey && !held) g *= _shortJumpGravity;
+            if (_verticalVelocity < 0f) g *= 1.15f; // caída un poco más rápida = salto más "jugoso"
+            _verticalVelocity -= g * dt;
             float newY = currentY + _verticalVelocity * dt;
 
             if (newY <= ground)
@@ -409,6 +471,9 @@ namespace SubwaySurfers.Player
                 if (wasAirborne)
                 {
                     HasLanded = true;
+                    _jumpFromKey = false;
+                    if (_visualFX != null) _visualFX.Squash(1f);
+                    Landed?.Invoke(new Vector3(transform.position.x, newY, 0f));
                     if (_rollOnLanding)
                     {
                         _rollOnLanding = false;
@@ -541,6 +606,7 @@ namespace SubwaySurfers.Player
             if (_animator != null) _animator.SetBool(HashIsDead, true);
             if (_visualFX != null) _visualFX.PlayCrash();
             _cameraFollow?.Shake(0.4f, 0.35f);
+            Crashed?.Invoke(transform.position);
             AudioManager.Instance?.Play(SfxType.Crash);
             SetModelVisible(true);
             GameManager.Instance?.TriggerGameOver();

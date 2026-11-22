@@ -393,6 +393,14 @@ namespace SubwaySurfers.Core
             OnCoinsUpdated?.Invoke(_coinsCollected);
         }
 
+        /// <summary>Puntos extra (combos).</summary>
+        public void AddBonusScore(int points)
+        {
+            if (_currentGameState != GameState.Playing || points <= 0) return;
+            _currentScore += points * CurrentMultiplier;
+            OnScoreUpdated?.Invoke(CurrentScore);
+        }
+
         public void SetScoreBoost(float boost)
         {
             _scoreBoost = Mathf.Max(1f, boost);
