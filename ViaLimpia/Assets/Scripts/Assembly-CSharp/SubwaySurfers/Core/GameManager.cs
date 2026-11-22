@@ -60,9 +60,6 @@ namespace SubwaySurfers.Core
         [SerializeField] private int _hoverboardCost = 300;
         [SerializeField] private int _pointsPerTrash = 25;
 
-        [Header("Estrellas")]
-        [SerializeField, Range(0f, 1f)] private float _twoStarRatio = 0.6f;
-        [SerializeField, Range(0f, 1f)] private float _threeStarRatio = 0.9f;
 
         [Header("Depuración")]
         public bool DebugForceTutorial;
@@ -115,8 +112,20 @@ namespace SubwaySurfers.Core
         public bool CanAdvance => _lastStars >= StarsToAdvance && _currentLevel < LevelCount;
         public int MaxUnlockedLevel => Mathf.Clamp(PlayerPrefs.GetInt(KeyMaxLevel, 1), 1, LevelCount);
         public bool HasProgress => MaxUnlockedLevel > 1 || GetLevelStars(1) > 0;
-        public float TwoStarRatio => _twoStarRatio;
-        public float ThreeStarRatio => _threeStarRatio;
+        /// <summary>% de basura para 2 estrellas en el nivel actual (sube de a poco: 30 % en el nivel 1, 55 % en el 19).</summary>
+        public float TwoStarRatio => StarRatioForLevel(_currentLevel, false);
+        /// <summary>% de basura para 3 estrellas en el nivel actual (65 % en el nivel 1, 85 % en el 19).</summary>
+        public float ThreeStarRatio => StarRatioForLevel(_currentLevel, true);
+
+        /// <summary>
+        /// Curva de dificultad gradual: los primeros niveles piden poca basura y el porcentaje
+        /// sube poco a poco hasta el último nivel.
+        /// </summary>
+        public static float StarRatioForLevel(int level, bool threeStars)
+        {
+            float d = Mathf.Clamp01((level - 1) / (float)(LevelCount - 1));
+            return threeStars ? Mathf.Lerp(0.65f, 0.85f, d) : Mathf.Lerp(0.30f, 0.55f, d);
+        }
 
         public string Nickname
         {
@@ -333,8 +342,8 @@ namespace SubwaySurfers.Core
         {
             if (total <= 0) return 1;
             float ratio = collected / (float)total;
-            if (ratio >= _threeStarRatio) return 3;
-            if (ratio >= _twoStarRatio) return 2;
+            if (ratio >= ThreeStarRatio) return 3;
+            if (ratio >= TwoStarRatio) return 2;
             return 1;
         }
 
@@ -426,6 +435,26 @@ namespace SubwaySurfers.Core
             SavePlayerProfile();
             OnProfileChanged?.Invoke();
             return true;
+        }
+
+        /// <summary>Gasta monedas guardadas (vivero del parque). Devuelve false si no alcanzan.</summary>
+        public bool TrySpendCoins(int amount)
+        {
+            if (amount <= 0) return true;
+            if (_totalCoins < amount) return false;
+            _totalCoins -= amount;
+            SavePlayerProfile();
+            OnProfileChanged?.Invoke();
+            return true;
+        }
+
+        /// <summary>Suma monedas guardadas (recompensas del parque).</summary>
+        public void AddTotalCoins(int amount)
+        {
+            if (amount <= 0) return;
+            _totalCoins += amount;
+            SavePlayerProfile();
+            OnProfileChanged?.Invoke();
         }
 
         public bool TryBuyHoverboard()

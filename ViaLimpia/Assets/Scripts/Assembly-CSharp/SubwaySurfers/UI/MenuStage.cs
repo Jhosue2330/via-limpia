@@ -18,7 +18,7 @@ namespace SubwaySurfers.UI
         [SerializeField] private Transform _content;
         [SerializeField] private Renderer _floor;
         [SerializeField] private Light[] _lights;
-        [SerializeField] private int _textureSize = 768;
+        [SerializeField] private int _textureSize = 512;
 
         private RenderTexture _texture;
         private MaterialPropertyBlock _mpb;
@@ -36,7 +36,7 @@ namespace SubwaySurfers.UI
             _texture = new RenderTexture(_textureSize, _textureSize, 24, RenderTextureFormat.ARGB32)
             {
                 name = "PiruMenuRT",
-                antiAliasing = 2
+                antiAliasing = 1
             };
             _texture.Create();
 

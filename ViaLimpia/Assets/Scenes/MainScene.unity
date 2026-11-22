@@ -36179,7 +36179,7 @@ MonoBehaviour:
   _content: {fileID: 0}
   _floor: {fileID: 0}
   _lights: []
-  _textureSize: 768
+  _textureSize: 512
 --- !u!114 &1207
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -22,7 +22,7 @@ namespace ViaLimpia.Testing
                 var fz = FindFirstObjectByType<FinishZone>(FindObjectsInactive.Include);
                 Debug.Log("[AUTOTEST] t=" + t + " meta=" + (fz != null ? fz.gameObject.activeInHierarchy + " z=" + fz.transform.position.z : "null") +
                           " fog=" + RenderSettings.fogColor + " amb=" + RenderSettings.ambientSkyColor);
-                var cast = typeof(CaptureDriver).GetMethod("Capture", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+                var cast = typeof(CaptureDriver).GetMethod("Capture", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static, null, new[] { typeof(string) }, null);
                 cast.Invoke(null, new object[] { "diag_" + t.ToString("F1") });
             }
             AutoTestDriver.Done = true;

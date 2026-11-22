@@ -203,6 +203,7 @@ namespace SubwaySurfers.UI
             UpdateHud();
             UpdateToast();
             UpdateConfetti();
+            UpdatePark();
         }
 
         private void LateUpdate() => HandleClickFallback();
@@ -297,6 +298,7 @@ namespace SubwaySurfers.UI
             }
 
             if (gm.CurrentState != GameState.MainMenu) return;
+            if (HandleParkKeys()) return;
             if (Input.GetKeyDown(KeyCode.Escape))
             {
                 if (IsModalOpen) CloseAllWindows();
@@ -309,6 +311,7 @@ namespace SubwaySurfers.UI
             else if (Input.GetKeyDown(KeyCode.R)) OpenWindow(_recordsPanel);
             else if (Input.GetKeyDown(KeyCode.P)) OpenWindow(_piruPanel);
             else if (Input.GetKeyDown(KeyCode.T)) OpenWindow(_shopPanel);
+            else if (Input.GetKeyDown(KeyCode.M)) OpenMap();
         }
 
         // =====================================================================
@@ -530,12 +533,12 @@ namespace SubwaySurfers.UI
             SetAnchor((RectTransform)nuevo.transform, new Vector2(1f, 0.5f), new Vector2(-60f, -60f), new Vector2(430f, 80f));
 
             // Botones de madera inferiores.
-            string[] labels = { "#1\nRÉCORD", "P\nPIRU", "$\nTIENDA" };
-            Action[] actions = { () => OpenWindow(_recordsPanel), () => OpenWindow(_piruPanel), () => OpenWindow(_shopPanel) };
-            for (int i = 0; i < 3; i++)
+            string[] labels = { "M\nMAPA", "#1\nRÉCORD", "P\nPIRU", "$\nTIENDA" };
+            Action[] actions = { OpenMap, () => OpenWindow(_recordsPanel), () => OpenWindow(_piruPanel), () => OpenWindow(_shopPanel) };
+            for (int i = 0; i < labels.Length; i++)
             {
                 var b = CreateButton("Boton" + i, _menuPanel, labels[i], Copper, actions[i], 24);
-                SetAnchor((RectTransform)b.transform, new Vector2(1f, 0f), new Vector2(-60f - (2 - i) * 150f, 48f), new Vector2(136f, 96f));
+                SetAnchor((RectTransform)b.transform, new Vector2(1f, 0f), new Vector2(-60f - (labels.Length - 1 - i) * 150f, 48f), new Vector2(136f, 96f));
                 var outline = b.gameObject.AddComponent<Outline>();
                 outline.effectColor = CopperDark;
                 outline.effectDistance = new Vector2(3f, -3f);
@@ -825,6 +828,9 @@ namespace SubwaySurfers.UI
             var spawner = LevelSpawner.Instance;
             int total = spawner != null ? spawner.TrashSpawned : 0;
             _trashText.text = gm.TrashCollected + (total > 0 ? " / " + total : "");
+            // Verde cuando ya alcanzó la meta para pasar de nivel.
+            bool goalReached = total > 0 && gm.TrashCollected >= Mathf.CeilToInt(total * gm.TwoStarRatio);
+            _trashText.color = goalReached ? new Color(0.55f, 1f, 0.55f) : Color.white;
             _coinsText.text = "+" + gm.CoinsCollected + " monedas";
             _boardText.text = "Tablas: " + gm.Hoverboards + "  (E)";
         }
@@ -1285,7 +1291,7 @@ namespace SubwaySurfers.UI
 
         public void CloseAllWindows()
         {
-            foreach (var w in new[] { _settingsPanel, _recordsPanel, _piruPanel, _shopPanel, _confirmPanel })
+            foreach (var w in new[] { _settingsPanel, _recordsPanel, _piruPanel, _shopPanel, _confirmPanel, _viveroPanel })
                 if (w != null) w.gameObject.SetActive(false);
             IsModalOpen = false;
         }

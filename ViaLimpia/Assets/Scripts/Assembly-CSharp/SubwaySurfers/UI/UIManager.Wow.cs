@@ -50,6 +50,7 @@ namespace SubwaySurfers.UI
             BuildComboUI();
             BuildCityMeter();
             BuildHudExtras();
+            BuildPark();
             BuildFader();
             StartCoroutine(MenuIdle());
         }
@@ -109,6 +110,8 @@ namespace SubwaySurfers.UI
             _introPlace.text = theme.Place.ToUpperInvariant();
             _introTime.text = LevelThemes.TimeLabel(theme.Time) + " en Huancayo";
             if (theme.Time == TimeOfDay.Noche) _introTime.text = "Noche en Huancayo";
+            int goal = Mathf.RoundToInt(GameManager.StarRatioForLevel(level, false) * 100f);
+            _introTime.text += "   ·   Meta: recoge el " + goal + "% de la basura";
             _introFact.text = "¿Sabías que...? " + theme.Fact;
             if (_introRoutine != null) StopCoroutine(_introRoutine);
             _introRoutine = StartCoroutine(IntroRoutine());
@@ -215,8 +218,38 @@ namespace SubwaySurfers.UI
             _fadeRoutine = null;
         }
 
+        private int _savedCullingMask = -1;
+
+        /// <summary>
+        /// En el menú la imagen de fondo tapa toda la pantalla: la cámara del juego deja de dibujar
+        /// el mundo 3D (y el post-procesado) para que el menú vaya fluido.
+        /// </summary>
+        private void SetWorldRendering(bool on)
+        {
+            var cam = Camera.main;
+            if (cam == null) return;
+            var data = cam.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
+            if (!on)
+            {
+                if (_savedCullingMask == -1) _savedCullingMask = cam.cullingMask;
+                cam.cullingMask = 0;
+                cam.clearFlags = CameraClearFlags.SolidColor;
+                cam.backgroundColor = Color.black;
+                if (data != null) data.renderPostProcessing = false;
+            }
+            else
+            {
+                if (_savedCullingMask != -1) cam.cullingMask = _savedCullingMask;
+                _savedCullingMask = -1;
+                cam.clearFlags = CameraClearFlags.Skybox;
+                if (Atmosphere.Instance != null) Atmosphere.Instance.ApplyQuality();
+                else if (data != null) data.renderPostProcessing = GameSettings.HighQuality;
+            }
+        }
+
         private void OnStateWow(GameState state, GameState previous)
         {
+            SetWorldRendering(state != GameState.MainMenu);
             var gm = GameManager.Instance;
             if (state == GameState.Playing && previous != GameState.Paused && gm != null)
             {
@@ -258,7 +291,7 @@ namespace SubwaySurfers.UI
             if (_cityFill == null || gm == null) return;
             float k = gm.TotalStars / (float)(GameManager.LevelCount * 3);
             _cityFill.fillAmount = k;
-            _cityText.text = "Huancayo limpia: " + Mathf.RoundToInt(k * 100f) + "%";
+            _cityText.text = "Limpia " + Mathf.RoundToInt(k * 100f) + "%   ·   Verde " + ViaLimpia.Park.ParkSave.AdultCount + "/" + ViaLimpia.Park.ParkSave.PlotCount + " árboles";
         }
 
         // ------------------------------------------------------------------

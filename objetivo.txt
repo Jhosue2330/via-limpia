@@ -604,3 +604,53 @@ ENCHUFES PARA ANTIGRAVITY (si existen, el juego los usa solo):
                Ajuste: sin negrita artificial con Baloo 2 y borde fino en textos chicos.
                Build WebGL regenerado (79.1 MB, 0 errores) y probado en el navegador.
                ZIP actualizado: ViaLimpia/Build/ViaLimpia_WebGL.zip
+2026-11-22 - Claude - Arreglos pedidos por Alejandro tras jugar:
+               * DIFICULTAD GRADUAL: la meta para pasar de nivel (2 estrellas) ya no es
+                 60 % fijo. Sube de a poco: 30 % en el nivel 1 hasta 55 % en el 19.
+                 3 estrellas: 65 % -> 85 %. (GameManager.StarRatioForLevel)
+                 La tarjeta de cada nivel muestra la meta y el contador de basura
+                 se pone verde al alcanzarla.
+               * BOTONES: la animación ya no se descontrola (crecían o desaparecían
+                 cuando el juego se trababa). ButtonFX usa SmoothDamp limitado.
+               * FLUIDEZ DEL MENÚ: la cámara del juego no dibuja el mundo 3D detrás
+                 del menú; Piru del menú en 512 px.
+               * Botón MAPA fijo en el menú (y tecla M).
+               * El Play del editor siempre arranca MainScene (ViaLimpiaPlayStart.cs).
+               Prueba automática 25/25, 0 errores. Pendiente: regenerar build WebGL.
+
+---------------------------------------------------------------------
+15. MI PARQUE WANKA (idea de Alejandro, 2026-11-22, programado por Claude)
+---------------------------------------------------------------------
+Botón "MI PARQUE WANKA" en el menú. Un parque 3D aparte donde se plantan
+árboles nativos del Perú con las monedas ganadas recogiendo basura.
+  - Crecen con el TIEMPO REAL (reloj de la PC), aunque no se juegue.
+    5 etapas: semilla, brote, arbolito, árbol joven, adulto con flores.
+  - 8 especies (Park/PlantSpecies.cs), cada una con forma 3D propia:
+      Cantuta (60, 1 h) · Molle (120, 3 h) · Aliso (160, 4 h) · Quishuar (220, 6 h)
+      Chachacomo (260, 6 h) · Tara (320, 8 h) · Queñua (450, 12 h) · Puya Raimondii (800, 24 h)
+  - 12 parcelas. Regar adelanta el 12 % (una vez por hora por árbol).
+    Árbol adulto = recompensa de monedas (mitad de su precio).
+  - El cielo del parque sigue la hora real (amanecer, mañana, tarde,
+    atardecer, noche). Botón "VER" para mostrar día/atardecer/noche en
+    la presentación.
+  - Parque: plaza con pileta, caminos, bancas, faroles con luz real de noche,
+    banderines, flores, rocas, bosque de fondo, montañas, estrellas,
+    mariposas de día y luciérnagas de noche. Cámara orbital (arrastrar,
+    rueda, A/D) que vuela hacia cada parcela.
+  - Ficha de cada árbol: nombre científico, etapa, barra de crecimiento,
+    tiempo para ser adulto y dato educativo.
+  - Menú: el medidor muestra "Limpia X % · Verde N/12 árboles".
+  - Atajo de presentación: F8 adelanta 1 hora el crecimiento.
+  Código: Assets/Scripts/Assembly-CSharp/ViaLimpia/Park/ (PlantSpecies,
+  ParkSave, TreeBuilder, ParkManager) y SubwaySurfers/UI/UIManager.Park.cs.
+  Guardado: PlayerPrefs "VL_Parque".
+  Verificado: capturas 14-19 en referencias/mejorado/, prueba 25/25.
+  Las pruebas automáticas ahora respaldan y restauran el progreso guardado
+  del editor. Pendiente: regenerar build WebGL y commit.
+2026-11-22 - Claude - CIUDAD alrededor de Mi Parque Wanka (pedido de Alejandro), solo de fondo:
+               avenida circular con veredas y farolas, 4 avenidas radiales,
+               anillo 1 mezclado (casas de ladrillo del juego + casas andinas de
+               colores con techo de tejas), anillo 2 de casas andinas, anillo 3 de
+               edificios, y la Catedral de Huancayo (2 torres con cúpulas y cruces)
+               al final de la avenida principal. De noche se encienden ventanas al
+               azar. Código: ViaLimpia/Park/ParkCity.cs. Prueba 25/25.
