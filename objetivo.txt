@@ -654,3 +654,26 @@ Botón "MI PARQUE WANKA" en el menú. Un parque 3D aparte donde se plantan
                edificios, y la Catedral de Huancayo (2 torres con cúpulas y cruces)
                al final de la avenida principal. De noche se encienden ventanas al
                azar. Código: ViaLimpia/Park/ParkCity.cs. Prueba 25/25.
+2026-11-28 - Claude - ÁRBOLES MODELADOS EN BLENDER (pedido de Alejandro):
+               Alejandro generó en Gemini 2 imágenes por árbol (vista 360° y 5 etapas),
+               guardadas en referencias/arboles/<n>_<especie>/<especie>_360.jpg y
+               <especie>_etapas.jpg (prompts en PROMPTS_ARBOLES.txt).
+               Con esas referencias se hicieron las 8 especies × 5 etapas en Blender 5.3,
+               estilo low-poly como el juego:
+                 Cantuta (tallos arqueados, campanas rojas colgantes) · Molle (tronco
+                 nudoso, copa llorona, racimos de bayas rosadas) · Aliso (tronco claro,
+                 copa alta y ovalada, amentos) · Quishuar (copa redonda gris verdosa con
+                 flores naranjas) · Chachacomo (tronco rojizo, flores blancas) · Tara
+                 (copa de paraguas, vainas rojas, espigas amarillas) · Queñua (troncos
+                 retorcidos con corteza que se descascara) · Puya Raimondii (roseta de
+                 hojas espinosas, falda seca y la espiga gigante de 8 m).
+               - Generador: ViaLimpia/Tools/arboles_blender.py (se vuelve a correr para
+                 cambiar algo; ver instrucciones al inicio del archivo).
+               - Archivo de Blender: blender/arboles_parque.blend (una fila por especie).
+               - Modelos del juego: Assets/Resources/Arboles/<especie>.fbx (hijos
+                 <especie>_0 ... _4). El color de cada parte va en el nombre del
+                 material (Parte_RRGGBB). Ajustes de importación: Editor/ViaLimpiaArbolesImport.cs.
+               - TreeBuilder.Build usa los modelos; si falta un FBX vuelve al árbol procedural.
+               - Vistas previas: referencias/arboles/modelos_blender/<especie>.png.
+               - Capturas del parque: menú "Vía Limpia > Capturas del parque"
+                 (o -executeMethod ViaLimpiaAutoTest.ParqueBatch) -> referencias/parque/.

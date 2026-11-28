@@ -20,6 +20,9 @@ namespace ViaLimpia.Park
         // ------------------------------------------------------------------
         public static GameObject Build(PlantSpecies sp, int stage, int seed)
         {
+            var model = BuildFromModel(sp, stage, seed);
+            if (model != null) return model;
+
             var root = new GameObject(sp.Name + "_etapa" + stage);
             var rnd = new System.Random(seed * 31 + stage);
             if (stage == 0)
@@ -45,6 +48,68 @@ namespace ViaLimpia.Park
             }
             SetLayer(root, Layer);
             return root;
+        }
+
+        // ------------------------------------------------------------------
+        // Modelos hechos en Blender (Resources/Arboles/<id>.fbx con hijos <id>_0 ... <id>_4).
+        // Si falta el modelo, se usa el árbol procedural de abajo.
+        private static readonly Dictionary<string, GameObject> s_models = new Dictionary<string, GameObject>();
+        private static readonly Dictionary<Material, Material> s_remap = new Dictionary<Material, Material>();
+
+        private static GameObject BuildFromModel(PlantSpecies sp, int stage, int seed)
+        {
+            if (!s_models.TryGetValue(sp.Id, out var prefab))
+            {
+                prefab = Resources.Load<GameObject>("Arboles/" + sp.Id);
+                s_models[sp.Id] = prefab;
+            }
+            if (prefab == null) return null;
+            var part = prefab.transform.Find(sp.Id + "_" + stage);
+            if (part == null) return null;
+
+            var rnd = new System.Random(seed * 31 + stage);
+            var root = new GameObject(sp.Name + "_etapa" + stage);
+            var tree = new GameObject("Arbol").transform;
+            tree.SetParent(root.transform, false);
+            var inst = Object.Instantiate(part.gameObject, tree, false);
+            inst.name = part.name;
+            inst.transform.localPosition = Vector3.zero;
+
+            foreach (var r in inst.GetComponentsInChildren<MeshRenderer>(true))
+            {
+                var mats = r.sharedMaterials;
+                for (int i = 0; i < mats.Length; i++) mats[i] = Remap(mats[i]);
+                r.sharedMaterials = mats;
+                r.shadowCastingMode = ShadowCastingMode.On;
+            }
+            // Pequeña variación para que dos árboles de la misma especie no sean idénticos.
+            float s = 0.92f + (float)rnd.NextDouble() * 0.16f;
+            tree.localScale = new Vector3(s, s * (0.95f + (float)rnd.NextDouble() * 0.1f), s);
+
+            if (stage >= 2)
+            {
+                var sway = root.AddComponent<TreeSway>();
+                sway.Target = tree;
+                sway.Amount = sp.Shape == TreeShape.Roseta ? 0.5f : 1.3f;
+                sway.Phase = (float)rnd.NextDouble() * 6f;
+            }
+            SetLayer(root, Layer);
+            return root;
+        }
+
+        /// <summary>Los materiales del FBX se llaman Parte_RRGGBB: se cambian por el material Lit del juego con ese color.</summary>
+        private static Material Remap(Material src)
+        {
+            if (src == null) return Mat(Color.gray);
+            if (s_remap.TryGetValue(src, out var m) && m != null) return m;
+            Color c = src.HasProperty("_BaseColor") ? src.GetColor("_BaseColor") : Color.gray;
+            string n = src.name.Replace(" (Instance)", "");
+            int u = n.LastIndexOf('_');
+            if (u >= 0 && n.Length - u - 1 >= 6 && ColorUtility.TryParseHtmlString("#" + n.Substring(u + 1, 6), out var parsed))
+                c = parsed;
+            m = Mat(c);
+            s_remap[src] = m;
+            return m;
         }
 
         private static void SetLayer(GameObject go, int layer)

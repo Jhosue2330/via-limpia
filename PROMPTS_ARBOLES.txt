@@ -1,0 +1,97 @@
+PROMPTS PARA GEMINI - ÁRBOLES DE "MI PARQUE WANKA"
+=================================================
+Para cada árbol hay 2 prompts:
+  A) Vista 360° del árbol adulto (4 vistas: frente, costado, espalda, arriba).
+  B) Sus 5 etapas de crecimiento (semilla, brote, arbolito, árbol joven, adulto).
+Guarda cada imagen en la carpeta de su árbol (ya están creadas):
+  referencias/arboles/1_cantuta/          cantuta_360.jpg          cantuta_etapas.jpg
+  referencias/arboles/2_molle/            molle_360.jpg            molle_etapas.jpg
+  referencias/arboles/3_aliso/            aliso_360.jpg            aliso_etapas.jpg
+  referencias/arboles/4_quishuar/         quishuar_360.jpg         quishuar_etapas.jpg
+  referencias/arboles/5_chachacomo/       chachacomo_360.jpg       chachacomo_etapas.jpg
+  referencias/arboles/6_tara/             tara_360.jpg             tara_etapas.jpg
+  referencias/arboles/7_quenua/           quenua_360.jpg           quenua_etapas.jpg
+  referencias/arboles/8_puya_raimondii/   puya_360.jpg             puya_etapas.jpg
+Nombres en minúsculas, sin tildes ni ñ ni espacios (queñua -> quenua).
+Consejo: formato horizontal 16:9. Si Gemini dibuja árboles distintos en cada vista,
+agrega al final: "Debe ser exactamente el mismo árbol, solo girado / creciendo".
+
+
+=====================================================================
+1. CANTUTA (Cantua buxifolia) - flor nacional del Perú
+=====================================================================
+A) 360°
+Hoja de referencia 360° (turnaround) de una planta de CANTUTA (Cantua buxifolia), flor nacional del Perú, para modelar en 3D en Blender. Mostrar la MISMA planta desde 4 vistas alineadas en una fila: frente (0°), lateral derecho (90°), espalda (180°) y vista desde arriba. Arbusto adulto de unos 2 metros, ramas delgadas y arqueadas, hojas pequeñas ovaladas verde intenso, muchas flores tubulares colgantes en forma de campana alargada color rojo-magenta intenso, agrupadas en las puntas de las ramas. Estilo 3D low-poly estilizado de videojuego, facetas planas, colores vivos. Fondo blanco liso, iluminación neutra y suave, sin sombras proyectadas, sin suelo, sin texto ni letras, cámara ortográfica a media altura, la planta completa visible en cada vista.
+
+B) ETAPAS
+Hoja de etapas de crecimiento de una CANTUTA (Cantua buxifolia) para modelar en 3D en Blender. Mostrar 5 etapas en una sola fila de izquierda a derecha, todas vistas de frente, apoyadas sobre la misma línea de suelo y a la misma escala: 1) SEMILLA: pequeño montículo de tierra marrón con una semilla diminuta y un brotecito de 2 hojitas verdes. 2) BROTE: tallito delgado de unos 20 cm con 4 a 6 hojitas ovaladas. 3) ARBOLITO: arbusto pequeño de unos 60 cm con varias ramitas y hojas verdes, sin flores. 4) ARBUSTO JOVEN: arbusto de 1.2 metros con ramas arqueadas y los primeros capullos rojos. 5) ADULTO: arbusto de 2 metros cubierto de flores tubulares colgantes rojo-magenta. Estilo 3D low-poly estilizado de videojuego, facetas planas, colores vivos, el mismo estilo en las 5 etapas. Fondo blanco liso, iluminación neutra, sin sombras proyectadas, sin texto ni letras.
+
+
+=====================================================================
+2. MOLLE (Schinus molle) - árbol de la pimienta peruana
+=====================================================================
+A) 360°
+Hoja de referencia 360° (turnaround) de un árbol de MOLLE (Schinus molle), árbol de la pimienta peruana, para modelar en 3D en Blender. Mostrar el MISMO árbol desde 4 vistas alineadas en una fila: frente (0°), lateral derecho (90°), espalda (180°) y vista desde arriba. Árbol adulto de copa amplia y redondeada con ramas colgantes tipo llorón, hojas compuestas muy finas verde claro, racimos colgantes de pequeños frutos rosados y rojos, tronco grueso y nudoso con corteza gris-marrón agrietada. Estilo 3D low-poly estilizado de videojuego, facetas planas, colores vivos. Fondo blanco liso, iluminación neutra y suave, sin sombras proyectadas, sin suelo, sin texto ni letras, cámara ortográfica, el árbol completo visible en cada vista.
+
+B) ETAPAS
+Hoja de etapas de crecimiento de un árbol de MOLLE (Schinus molle) para modelar en 3D en Blender. Mostrar 5 etapas en una sola fila de izquierda a derecha, todas vistas de frente, apoyadas sobre la misma línea de suelo y a la misma escala: 1) SEMILLA: pequeño montículo de tierra marrón con una semillita rosada redonda y un brotecito de 2 hojitas. 2) BROTE: tallito de unos 30 cm con algunas hojas compuestas muy finas verde claro. 3) ARBOLITO: árbol pequeño de 1 metro con tronco delgado y una copa pequeña de hojas finas. 4) ÁRBOL JOVEN: árbol de 3 metros con copa redondeada y las ramas que empiezan a colgar. 5) ADULTO: árbol grande de copa amplia, ramas colgantes tipo llorón y racimos de frutitos rosados. Estilo 3D low-poly estilizado de videojuego, facetas planas, colores vivos, el mismo estilo en las 5 etapas. Fondo blanco liso, iluminación neutra, sin sombras proyectadas, sin texto ni letras.
+
+
+=====================================================================
+3. ALISO (Alnus acuminata)
+=====================================================================
+A) 360°
+Hoja de referencia 360° (turnaround) de un árbol de ALISO andino (Alnus acuminata) para modelar en 3D en Blender. Mostrar el MISMO árbol desde 4 vistas alineadas en una fila: frente (0°), lateral derecho (90°), espalda (180°) y vista desde arriba. Árbol adulto alto y esbelto, copa ovalada y piramidal, tronco recto con corteza gris plateada lisa, hojas ovaladas de borde aserrado verde oscuro, inflorescencias colgantes alargadas de color marrón y pequeños conos leñosos. Estilo 3D low-poly estilizado de videojuego, facetas planas, colores vivos. Fondo blanco liso, iluminación neutra y suave, sin sombras proyectadas, sin suelo, sin texto ni letras, cámara ortográfica, el árbol completo visible en cada vista.
+
+B) ETAPAS
+Hoja de etapas de crecimiento de un árbol de ALISO andino (Alnus acuminata) para modelar en 3D en Blender. Mostrar 5 etapas en una sola fila de izquierda a derecha, todas vistas de frente, apoyadas sobre la misma línea de suelo y a la misma escala: 1) SEMILLA: pequeño montículo de tierra marrón con una semillita alada diminuta y un brotecito de 2 hojitas. 2) BROTE: tallito recto de unos 30 cm con 3 o 4 hojas ovaladas aserradas. 3) ARBOLITO: árbol joven delgado de 1.5 metros con tronco recto gris y copa angosta. 4) ÁRBOL JOVEN: árbol de 5 metros, esbelto, con copa piramidal verde oscuro. 5) ADULTO: árbol alto y esbelto con copa ovalada, tronco gris plateado, amentos colgantes marrones y pequeños conos. Estilo 3D low-poly estilizado de videojuego, facetas planas, colores vivos, el mismo estilo en las 5 etapas. Fondo blanco liso, iluminación neutra, sin sombras proyectadas, sin texto ni letras.
+
+
+=====================================================================
+4. QUISHUAR (Buddleja incana) - árbol sagrado de los incas
+=====================================================================
+A) 360°
+Hoja de referencia 360° (turnaround) de un árbol de QUISHUAR (Buddleja incana), árbol sagrado de los incas, para modelar en 3D en Blender. Mostrar el MISMO árbol desde 4 vistas alineadas en una fila: frente (0°), lateral derecho (90°), espalda (180°) y vista desde arriba. Árbol adulto mediano de copa redondeada y densa, hojas lanceoladas verde grisáceo con el reverso blanquecino, muchas flores pequeñas agrupadas en bolitas o racimos de color naranja-amarillo, tronco algo retorcido con corteza marrón fisurada. Estilo 3D low-poly estilizado de videojuego, facetas planas, colores vivos. Fondo blanco liso, iluminación neutra y suave, sin sombras proyectadas, sin suelo, sin texto ni letras, cámara ortográfica, el árbol completo visible en cada vista.
+
+B) ETAPAS
+Hoja de etapas de crecimiento de un árbol de QUISHUAR (Buddleja incana) para modelar en 3D en Blender. Mostrar 5 etapas en una sola fila de izquierda a derecha, todas vistas de frente, apoyadas sobre la misma línea de suelo y a la misma escala: 1) SEMILLA: pequeño montículo de tierra marrón con una semillita diminuta y un brotecito de 2 hojitas grisáceas. 2) BROTE: tallito de unos 30 cm con hojas lanceoladas verde grisáceo. 3) ARBOLITO: árbol pequeño de 1 metro con copa redonda y pequeña. 4) ÁRBOL JOVEN: árbol de 3 metros con copa redondeada y densa, aún sin flores. 5) ADULTO: árbol de copa redonda y densa cubierto de bolitas de flores naranja-amarillo, tronco algo retorcido. Estilo 3D low-poly estilizado de videojuego, facetas planas, colores vivos, el mismo estilo en las 5 etapas. Fondo blanco liso, iluminación neutra, sin sombras proyectadas, sin texto ni letras.
+
+
+=====================================================================
+5. CHACHACOMO (Escallonia resinosa)
+=====================================================================
+A) 360°
+Hoja de referencia 360° (turnaround) de un árbol de CHACHACOMO (Escallonia resinosa), árbol andino, para modelar en 3D en Blender. Mostrar el MISMO árbol desde 4 vistas alineadas en una fila: frente (0°), lateral derecho (90°), espalda (180°) y vista desde arriba. Árbol adulto de copa densa, redondeada e irregular, hojas pequeñas oblongas verde oscuro brillante, racimos de pequeñas flores blancas en las puntas de las ramas, tronco corto con corteza marrón rojiza. Estilo 3D low-poly estilizado de videojuego, facetas planas, colores vivos. Fondo blanco liso, iluminación neutra y suave, sin sombras proyectadas, sin suelo, sin texto ni letras, cámara ortográfica, el árbol completo visible en cada vista.
+
+B) ETAPAS
+Hoja de etapas de crecimiento de un árbol de CHACHACOMO (Escallonia resinosa) para modelar en 3D en Blender. Mostrar 5 etapas en una sola fila de izquierda a derecha, todas vistas de frente, apoyadas sobre la misma línea de suelo y a la misma escala: 1) SEMILLA: pequeño montículo de tierra marrón con una semillita diminuta y un brotecito de 2 hojitas brillantes. 2) BROTE: tallito de unos 25 cm con hojitas oblongas verde oscuro brillante. 3) ARBOLITO: arbolito de 1 metro, tronco corto rojizo y copa pequeña y tupida. 4) ÁRBOL JOVEN: árbol de 3 metros con copa densa e irregular, sin flores. 5) ADULTO: árbol de copa densa verde oscuro con muchos racimos de florecitas blancas, tronco corto marrón rojizo. Estilo 3D low-poly estilizado de videojuego, facetas planas, colores vivos, el mismo estilo en las 5 etapas. Fondo blanco liso, iluminación neutra, sin sombras proyectadas, sin texto ni letras.
+
+
+=====================================================================
+6. TARA (Caesalpinia spinosa)
+=====================================================================
+A) 360°
+Hoja de referencia 360° (turnaround) de un árbol de TARA (Caesalpinia spinosa) para modelar en 3D en Blender. Mostrar el MISMO árbol desde 4 vistas alineadas en una fila: frente (0°), lateral derecho (90°), espalda (180°) y vista desde arriba. Árbol adulto pequeño de copa ancha en forma de sombrilla, tronco corto que se divide en varias ramas con pequeñas espinas, hojas compuestas finas verde medio, racimos de flores amarillas y vainas planas de color rojo anaranjado colgando. Estilo 3D low-poly estilizado de videojuego, facetas planas, colores vivos. Fondo blanco liso, iluminación neutra y suave, sin sombras proyectadas, sin suelo, sin texto ni letras, cámara ortográfica, el árbol completo visible en cada vista.
+
+B) ETAPAS
+Hoja de etapas de crecimiento de un árbol de TARA (Caesalpinia spinosa) para modelar en 3D en Blender. Mostrar 5 etapas en una sola fila de izquierda a derecha, todas vistas de frente, apoyadas sobre la misma línea de suelo y a la misma escala: 1) SEMILLA: pequeño montículo de tierra marrón con una semilla marrón ovalada y un brotecito de 2 hojitas. 2) BROTE: tallito de unos 25 cm con algunas hojas compuestas finas. 3) ARBOLITO: arbolito de 1 metro con tronco delgado y pocas ramas con espinitas. 4) ÁRBOL JOVEN: árbol de 2.5 metros con la copa empezando a abrirse en forma de sombrilla, sin vainas. 5) ADULTO: árbol de copa ancha en forma de sombrilla con racimos de flores amarillas y vainas planas rojo anaranjado colgando. Estilo 3D low-poly estilizado de videojuego, facetas planas, colores vivos, el mismo estilo en las 5 etapas. Fondo blanco liso, iluminación neutra, sin sombras proyectadas, sin texto ni letras.
+
+
+=====================================================================
+7. QUEÑUA (Polylepis)
+=====================================================================
+A) 360°
+Hoja de referencia 360° (turnaround) de un árbol de QUEÑUA (Polylepis), árbol de los Andes altos, para modelar en 3D en Blender. Mostrar el MISMO árbol desde 4 vistas alineadas en una fila: frente (0°), lateral derecho (90°), espalda (180°) y vista desde arriba. Árbol adulto mediano con tronco y ramas muy retorcidos, corteza rojiza que se desprende en láminas finas como papel, hojas pequeñas verde oscuro agrupadas en mechones en las puntas de las ramas. Estilo 3D low-poly estilizado de videojuego, facetas planas, colores vivos. Fondo blanco liso, iluminación neutra y suave, sin sombras proyectadas, sin suelo, sin texto ni letras, cámara ortográfica, el árbol completo visible en cada vista.
+
+B) ETAPAS
+Hoja de etapas de crecimiento de un árbol de QUEÑUA (Polylepis) para modelar en 3D en Blender. Mostrar 5 etapas en una sola fila de izquierda a derecha, todas vistas de frente, apoyadas sobre la misma línea de suelo y a la misma escala: 1) SEMILLA: pequeño montículo de tierra marrón con una semillita y un brotecito de 2 hojitas. 2) BROTE: tallito rojizo de unos 25 cm con mechoncitos de hojas pequeñas verde oscuro. 3) ARBOLITO: arbolito de 1 metro con el tronco que ya se tuerce y corteza rojiza. 4) ÁRBOL JOVEN: árbol de 2.5 metros con tronco retorcido, corteza rojiza que empieza a pelarse y varios mechones de hojas. 5) ADULTO: árbol con tronco y ramas muy retorcidos, corteza rojiza que se desprende en láminas como papel y mechones de hojas verde oscuro en las puntas. Estilo 3D low-poly estilizado de videojuego, facetas planas, colores vivos, el mismo estilo en las 5 etapas. Fondo blanco liso, iluminación neutra, sin sombras proyectadas, sin texto ni letras.
+
+
+=====================================================================
+8. PUYA RAIMONDII - la reina de los Andes
+=====================================================================
+A) 360°
+Hoja de referencia 360° (turnaround) de una PUYA RAIMONDII, la reina de los Andes, para modelar en 3D en Blender. Mostrar la MISMA planta desde 4 vistas alineadas en una fila: frente (0°), lateral derecho (90°), espalda (180°) y vista desde arriba. Planta adulta en floración: en la base una gran roseta esférica de hojas largas, rígidas y puntiagudas con espinas en los bordes, color verde azulado grisáceo; del centro sale una enorme espiga floral cilíndrica muy alta cubierta de miles de flores pequeñas color crema y blanco verdoso. Estilo 3D low-poly estilizado de videojuego, facetas planas, colores vivos. Fondo blanco liso, iluminación neutra y suave, sin sombras proyectadas, sin suelo, sin texto ni letras, cámara ortográfica, la planta completa visible en cada vista.
+
+B) ETAPAS
+Hoja de etapas de crecimiento de una PUYA RAIMONDII, la reina de los Andes, para modelar en 3D en Blender. Mostrar 5 etapas en una sola fila de izquierda a derecha, todas vistas de frente, apoyadas sobre la misma línea de suelo y a la misma escala: 1) SEMILLA: pequeño montículo de tierra marrón con una semillita y un brotecito de 2 hojitas puntiagudas. 2) BROTE: pequeña roseta de 20 cm con hojitas puntiagudas verde azulado. 3) ROSETA JOVEN: roseta mediana de 60 cm con hojas largas y rígidas con espinas. 4) ROSETA GRANDE: gran roseta esférica de 1.5 metros, sin flor. 5) ADULTA EN FLORACIÓN: gran roseta en la base y del centro una enorme espiga cilíndrica muy alta cubierta de flores color crema y blanco verdoso. Estilo 3D low-poly estilizado de videojuego, facetas planas, colores vivos, el mismo estilo en las 5 etapas. Fondo blanco liso, iluminación neutra, sin sombras proyectadas, sin texto ni letras.
