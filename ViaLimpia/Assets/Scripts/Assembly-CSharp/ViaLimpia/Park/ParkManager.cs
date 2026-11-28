@@ -62,6 +62,7 @@ namespace ViaLimpia.Park
             _root.gameObject.SetActive(true);
             _cam.enabled = true;
             SubwaySurfers.UI.MenuStage.Instance?.SetVisible(false);
+            Atmosphere.FogScale = 1.45f;   // niebla más lejana: la Catedral se ve nítida al fondo
             ApplyRealTime();
             RefreshAll(false);
             _focus = _focusT = Origin;
@@ -75,6 +76,7 @@ namespace ViaLimpia.Park
         public void Exit()
         {
             _open = false;
+            Atmosphere.FogScale = 1f;
             if (_cam != null) _cam.enabled = false;
             if (_root != null) _root.gameObject.SetActive(false);
             SubwaySurfers.UI.MenuStage.Instance?.SetVisible(true);

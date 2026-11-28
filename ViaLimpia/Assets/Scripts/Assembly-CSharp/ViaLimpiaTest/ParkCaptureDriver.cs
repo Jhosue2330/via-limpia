@@ -40,13 +40,22 @@ namespace ViaLimpia.Testing
                 Shot("p" + (i + 1).ToString("00") + "_" + t.Species.Id + "_etapa" + t.Stage, cam);
             }
             pm.SelectPlot(-1);
-            pm.CycleTime();
-            pm.CycleTime();
-            yield return new WaitForSecondsRealtime(2f);
-            Shot("p13_atardecer", cam);
-            pm.CycleTime();
-            yield return new WaitForSecondsRealtime(2f);
-            Shot("p14_noche", cam);
+            // La Catedral, al final de la avenida principal: de día, al atardecer y de noche.
+            var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+            typeof(ParkManager).GetField("_yawT", flags).SetValue(pm, 0f);
+            typeof(ParkManager).GetField("_pitchT", flags).SetValue(pm, 10f);
+            typeof(ParkManager).GetField("_distT", flags).SetValue(pm, 30f);
+            string[] names = { "p13_catedral_dia", "p14_catedral_atardecer", "p15_catedral_noche" };
+            foreach (var n in names)
+            {
+                pm.CycleTime();
+                yield return new WaitForSecondsRealtime(2.5f);
+                Shot(n, cam);
+            }
+            typeof(ParkManager).GetField("_pitchT", flags).SetValue(pm, 24f);
+            typeof(ParkManager).GetField("_distT", flags).SetValue(pm, 40f);
+            yield return new WaitForSecondsRealtime(2.5f);
+            Shot("p16_parque_noche", cam);
             SubwaySurfers.UI.UIManager.Instance.ClosePark();
             AutoTestDriver.Done = true;
         }

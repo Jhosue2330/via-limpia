@@ -13,6 +13,9 @@ namespace ViaLimpia
     /// </summary>
     public class Atmosphere : MonoBehaviour
     {
+        /// <summary>Multiplica la distancia de la niebla (Mi Parque Wanka la aleja para que se vea la Catedral).</summary>
+        public static float FogScale = 1f;
+
         public static Atmosphere Instance { get; private set; }
 
         private struct Preset
@@ -254,8 +257,8 @@ namespace ViaLimpia
                 if (_sun != null) _sky.SetVector("_SunDir", -_sun.transform.forward);
             }
             RenderSettings.fogColor = Color.Lerp(p.Fog, p.SkyHorizon, 0.55f);
-            RenderSettings.fogStartDistance = p.FogStart;
-            RenderSettings.fogEndDistance = p.FogEnd;
+            RenderSettings.fogStartDistance = p.FogStart * FogScale;
+            RenderSettings.fogEndDistance = p.FogEnd * FogScale;
             RenderSettings.ambientSkyColor = p.AmbSky;
             RenderSettings.ambientEquatorColor = p.AmbEquator;
             RenderSettings.ambientGroundColor = p.AmbGround;

@@ -14,3 +14,4 @@
 *.swp
 /ViaLimpia/Data/
 *.blend1
+__pycache__/

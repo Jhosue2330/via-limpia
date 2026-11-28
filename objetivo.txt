@@ -677,3 +677,17 @@ Botón "MI PARQUE WANKA" en el menú. Un parque 3D aparte donde se plantan
                - Vistas previas: referencias/arboles/modelos_blender/<especie>.png.
                - Capturas del parque: menú "Vía Limpia > Capturas del parque"
                  (o -executeMethod ViaLimpiaAutoTest.ParqueBatch) -> referencias/parque/.
+2026-11-28 - Claude - CATEDRAL DE HUANCAYO DE BLENDER EN EL PARQUE (modelo hecho por Alejandro con Antigravity):
+               - Proyecto de Blender copiado en blender/catedral_huancayo/ (.blend, scripts,
+                 README, renders y referencias). Original: ~/.gemini/antigravity/scratch/catedral_huancayo.
+               - Conversión: ViaLimpia/Tools/catedral_a_unity.py (no toca el .blend). Quita la
+                 subdivisión y los biseles (de 223 mil a 44 mil triángulos), aplica modificadores,
+                 une todo y hornea los materiales procedurales (sillar, tejas, madera, estuco,
+                 reloj...) con oclusión ambiental en una textura de 4096 px.
+               - En el juego: Assets/Resources/Catedral/catedral.fbx + catedral_color.png.
+                 ParkCity.CathedralModel la pone a escala real (45.8 × 59.5 × 37.6 m) al final de
+                 la avenida principal (fachada a 98 m del centro, mirando al parque). Si falta el
+                 modelo, vuelve la catedral estilizada.
+               - De noche la fachada se ilumina en tono cálido y los vitrales se encienden.
+               - En el parque la niebla se aleja (Atmosphere.FogScale = 1.45) para que se vea nítida.
+               - Capturas: referencias/parque/p13-p15 (día, atardecer y noche).

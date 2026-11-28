@@ -49,7 +49,7 @@ namespace ViaLimpia.Park
             BrickHouses(city, rnd, 52f);
             AndeanHouses(city, rnd, 70f);
             TallBuildings(city, rnd, 98f);
-            Cathedral(city, 104f);
+            Cathedral(city, 98f);
         }
 
         /// <summary>De noche: ventanas encendidas y farolas brillantes.</summary>
@@ -57,6 +57,9 @@ namespace ViaLimpia.Park
         {
             if (WindowsLit != null) WindowsLit.SetColor("_Color", night ? new Color(1.45f, 1.05f, 0.5f) : new Color(0.16f, 0.22f, 0.32f));
             if (StreetBulbs != null) StreetBulbs.SetColor("_Color", night ? new Color(3.2f, 2.6f, 1.6f) : new Color(1f, 0.96f, 0.85f));
+            // Catedral iluminada de noche (fachada cálida y vitrales encendidos).
+            if (s_cathedralBody != null) s_cathedralBody.SetColor("_EmissionColor", night ? new Color(0.42f, 0.33f, 0.2f) : Color.black);
+            if (s_cathedralGlass != null) s_cathedralGlass.SetColor("_EmissionColor", night ? new Color(1.5f, 1.0f, 0.45f) : Color.black);
         }
 
         // ------------------------------------------------------------------
@@ -323,9 +326,54 @@ namespace ViaLimpia.Park
         }
 
         // ------------------------------------------------------------------
+        // Catedral de Huancayo modelada en Blender (Resources/Catedral): escala real,
+        // materiales horneados en una textura. Si no está, se usa la versión estilizada de abajo.
+        private static Material s_cathedralBody, s_cathedralGlass;
+
+        private static bool CathedralModel(Transform city, float radius)
+        {
+            var prefab = Resources.Load<GameObject>("Catedral/catedral");
+            var tex = Resources.Load<Texture2D>("Catedral/catedral_color");
+            if (prefab == null || tex == null || s_lit == null) return false;
+
+            var s = Slot(city, "CatedralHuancayo", 0f, radius);
+            var go = Object.Instantiate(prefab, s, false);
+            go.name = "CatedralBlender";
+            go.transform.localPosition = Vector3.zero;
+            go.transform.localRotation = Quaternion.identity;
+
+            s_cathedralBody = new Material(s_lit) { name = "CatedralHorneada" };
+            s_cathedralBody.SetTexture("_BaseMap", tex);
+            s_cathedralBody.SetColor("_BaseColor", Color.white);
+            s_cathedralBody.SetFloat("_Smoothness", 0.12f);
+            s_cathedralBody.SetFloat("_Metallic", 0f);
+            s_cathedralBody.SetTexture("_EmissionMap", tex);
+            s_cathedralBody.EnableKeyword("_EMISSION");
+            s_cathedralGlass = new Material(s_cathedralBody) { name = "CatedralVitrales" };
+            s_cathedralGlass.SetFloat("_Smoothness", 0.7f);
+            s_cathedralGlass.SetTexture("_EmissionMap", Texture2D.whiteTexture);
+
+            var bounds = new Bounds();
+            bool first = true;
+            foreach (var r in go.GetComponentsInChildren<MeshRenderer>(true))
+            {
+                var mats = r.sharedMaterials;
+                for (int i = 0; i < mats.Length; i++)
+                    mats[i] = mats[i] != null && mats[i].name.StartsWith("Vidrio") ? s_cathedralGlass : s_cathedralBody;
+                r.sharedMaterials = mats;
+                r.shadowCastingMode = ShadowCastingMode.Off; // como el resto de la ciudad de fondo
+                if (first) { bounds = r.bounds; first = false; } else bounds.Encapsulate(r.bounds);
+            }
+            // La fachada está en el origen del modelo: la nave debe quedar detrás, lejos del parque.
+            if (s.InverseTransformPoint(bounds.center).z > 0f)
+                go.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+            return true;
+        }
+
         // Catedral de Huancayo (estilizada): nave, dos torres con cúpula y cruces.
         private static void Cathedral(Transform city, float radius)
         {
+            if (CathedralModel(city, radius)) return;
             var s = Slot(city, "CatedralHuancayo", 0f, radius + 14f);
             var cream = Mat(new Color(0.93f, 0.87f, 0.74f));
             var trim = Mat(new Color(0.98f, 0.96f, 0.9f));
