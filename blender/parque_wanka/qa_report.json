@@ -1,0 +1,835 @@
+{
+  "status": "PASS",
+  "errores_count": 0,
+  "warnings_count": 0,
+  "errores": [],
+  "warnings": [],
+  "escena_activa": {
+    "mundo": "Mundo_Dia",
+    "camara": "Cam_01_Aerea_Dia",
+    "exposicion_ev": -0.25,
+    "unidades": "METRIC (scale=1.0)"
+  },
+  "calidad_topologia": {
+    "ngons_totales": 0,
+    "vertices_sueltos_totales": 0,
+    "caras_duplicadas_totales": 0,
+    "mallas_normales_invertidas": 0,
+    "materiales_locales_count": 99,
+    "materiales_especiales_uso": {
+      "Mat_Vidrio_Ventana": 112,
+      "Mat_Foco": 48,
+      "Mat_Agua": 1,
+      "Mat_Letras_Luz": 2
+    }
+  },
+  "distribucion_anillos": {
+    "anillo_1_ladrillo": 20,
+    "anillo_1_andinas": 4,
+    "anillo_2_andinas": 32,
+    "anillo_3_edificios": 22,
+    "vehiculos_avenida_circular": 8,
+    "vehiculos_avenidas_radiales": 3
+  },
+  "renders_verificados": {
+    "total": 13,
+    "esperados": 13,
+    "archivos": {
+      "01_aerea_dia.png": {
+        "width": 1920,
+        "height": 1080,
+        "bytes": 3309338
+      },
+      "02_plaza_hacia_catedral.png": {
+        "width": 1920,
+        "height": 1080,
+        "bytes": 2983220
+      },
+      "03_letras_huancayo.png": {
+        "width": 1920,
+        "height": 1080,
+        "bytes": 3015335
+      },
+      "04_altura_avenida.png": {
+        "width": 1920,
+        "height": 1080,
+        "bytes": 2813725
+      },
+      "05_atardecer.png": {
+        "width": 1920,
+        "height": 1080,
+        "bytes": 3089293
+      },
+      "06_noche.png": {
+        "width": 1920,
+        "height": 1080,
+        "bytes": 3025644
+      },
+      "07_planta_ortografica.png": {
+        "width": 1920,
+        "height": 1080,
+        "bytes": 2881621
+      },
+      "08_hoja_casas.png": {
+        "width": 1920,
+        "height": 1080,
+        "bytes": 2344609
+      },
+      "09_hoja_edificios.png": {
+        "width": 1920,
+        "height": 1080,
+        "bytes": 2190096
+      },
+      "10_hoja_mobiliario_letras.png": {
+        "width": 1920,
+        "height": 1080,
+        "bytes": 2117521
+      },
+      "11_hoja_arboles.png": {
+        "width": 1920,
+        "height": 1080,
+        "bytes": 2166849
+      },
+      "12_hoja_vegetacion.png": {
+        "width": 1920,
+        "height": 1080,
+        "bytes": 2012091
+      },
+      "13_wireframe.png": {
+        "width": 1920,
+        "height": 1080,
+        "bytes": 3850685
+      }
+    }
+  },
+  "totales": {
+    "mallas_unicas": 97,
+    "triangulos_mallas_unicas": 127072,
+    "triangulos_escena_instanciada": 402172,
+    "triangulos_catedral_enlazada": 450414,
+    "calles_y_suelo_tris": 5000,
+    "por_coleccion": {
+      "00_Referencias": 0,
+      "01_Suelo_y_Plaza": 4302,
+      "02_Mobiliario": 14034,
+      "03_Letras_Huancayo": 2976,
+      "04_Vegetacion": 147608,
+      "05_Biblioteca_Arboles": 36044,
+      "06_Calles": 7976,
+      "07_Casas_Ladrillo": 25812,
+      "08_Casas_Andinas": 88020,
+      "09_Edificios": 93048,
+      "10_Vehiculos": 5140,
+      "11_Catedral_Enlazada": 0,
+      "12_Fondo_Montanas_Cielo": 13256,
+      "13_Iluminacion": 0,
+      "14_Camaras_Render": 0,
+      "99_Biblioteca_Variantes": 61388
+    },
+    "mallas_unicas_por_categoria": {
+      "arbol_etapa_0": 928,
+      "arbol_etapa_1": 872,
+      "arbol_etapa_2": 5528,
+      "arbol_etapa_3": 10260,
+      "arbol_etapa_4": 18456,
+      "arco_entrada": 880,
+      "banca": 468,
+      "calles_y_suelo": 5000,
+      "casa_andina": 19460,
+      "casa_ladrillo": 7680,
+      "edificio": 25644,
+      "farol_parque": 566,
+      "farola_avenida": 124,
+      "fondo_montanas_nubes": 13256,
+      "letras_huancayo": 2976,
+      "mobiliario_extra": 800,
+      "parcela": 142,
+      "pileta": 2426,
+      "piso_parque": 4302,
+      "tachos_reciclaje": 456,
+      "vegetacion_item": 5428,
+      "vehiculo": 1420
+    }
+  },
+  "variantes": {
+    "Arbol_Calle_01": {
+      "mesh": "Arbol_Calle_01",
+      "tris": 448,
+      "quad_pct": 100.0,
+      "categoria": "vegetacion_item",
+      "presupuesto": 1500
+    },
+    "Arbusto_01": {
+      "mesh": "Arbusto_01",
+      "tris": 432,
+      "quad_pct": 100.0,
+      "categoria": "vegetacion_item",
+      "presupuesto": 1500
+    },
+    "Arbusto_02": {
+      "mesh": "Arbusto_02",
+      "tris": 804,
+      "quad_pct": 100.0,
+      "categoria": "vegetacion_item",
+      "presupuesto": 1500
+    },
+    "Arco_Mi_Parque_Wanka": {
+      "mesh": "Arco_Mi_Parque_Wanka",
+      "tris": 880,
+      "quad_pct": 100.0,
+      "categoria": "arco_entrada",
+      "presupuesto": 5000
+    },
+    "Avenida_Circular_Asfalto": {
+      "mesh": "Avenida_Circular_Asfalto",
+      "tris": 1552,
+      "quad_pct": 100.0,
+      "categoria": "calles_y_suelo",
+      "presupuesto": null
+    },
+    "Avenidas_Radiales_y_Veredas": {
+      "mesh": "Avenidas_Radiales_y_Veredas",
+      "tris": 680,
+      "quad_pct": 100.0,
+      "categoria": "calles_y_suelo",
+      "presupuesto": null
+    },
+    "Banca_Parque": {
+      "mesh": "Banca_Parque",
+      "tris": 468,
+      "quad_pct": 100.0,
+      "categoria": "banca",
+      "presupuesto": 1500
+    },
+    "Banderines_Parque": {
+      "mesh": "Banderines_Parque",
+      "tris": 800,
+      "quad_pct": 100.0,
+      "categoria": "mobiliario_extra",
+      "presupuesto": null
+    },
+    "Camino_Circular_Piedra": {
+      "mesh": "Camino_Circular_Piedra",
+      "tris": 1088,
+      "quad_pct": 100.0,
+      "categoria": "piso_parque",
+      "presupuesto": null
+    },
+    "Caminos_Rectos_Piedra": {
+      "mesh": "Caminos_Rectos_Piedra",
+      "tris": 336,
+      "quad_pct": 100.0,
+      "categoria": "piso_parque",
+      "presupuesto": null
+    },
+    "Casa_Andina_01": {
+      "mesh": "Casa_Andina_01",
+      "tris": 1780,
+      "quad_pct": 100.0,
+      "categoria": "casa_andina",
+      "presupuesto": 10000
+    },
+    "Casa_Andina_02": {
+      "mesh": "Casa_Andina_02",
+      "tris": 2056,
+      "quad_pct": 100.0,
+      "categoria": "casa_andina",
+      "presupuesto": 10000
+    },
+    "Casa_Andina_03": {
+      "mesh": "Casa_Andina_03",
+      "tris": 3232,
+      "quad_pct": 100.0,
+      "categoria": "casa_andina",
+      "presupuesto": 10000
+    },
+    "Casa_Andina_04": {
+      "mesh": "Casa_Andina_04",
+      "tris": 2044,
+      "quad_pct": 100.0,
+      "categoria": "casa_andina",
+      "presupuesto": 10000
+    },
+    "Casa_Andina_05": {
+      "mesh": "Casa_Andina_05",
+      "tris": 3256,
+      "quad_pct": 100.0,
+      "categoria": "casa_andina",
+      "presupuesto": 10000
+    },
+    "Casa_Andina_06": {
+      "mesh": "Casa_Andina_06",
+      "tris": 1576,
+      "quad_pct": 100.0,
+      "categoria": "casa_andina",
+      "presupuesto": 10000
+    },
+    "Casa_Andina_07": {
+      "mesh": "Casa_Andina_07",
+      "tris": 3388,
+      "quad_pct": 100.0,
+      "categoria": "casa_andina",
+      "presupuesto": 10000
+    },
+    "Casa_Andina_08": {
+      "mesh": "Casa_Andina_08",
+      "tris": 2128,
+      "quad_pct": 100.0,
+      "categoria": "casa_andina",
+      "presupuesto": 10000
+    },
+    "Casa_Ladrillo_01": {
+      "mesh": "Casa_Ladrillo_01",
+      "tris": 948,
+      "quad_pct": 100.0,
+      "categoria": "casa_ladrillo",
+      "presupuesto": 8000
+    },
+    "Casa_Ladrillo_02": {
+      "mesh": "Casa_Ladrillo_02",
+      "tris": 1536,
+      "quad_pct": 100.0,
+      "categoria": "casa_ladrillo",
+      "presupuesto": 8000
+    },
+    "Casa_Ladrillo_03": {
+      "mesh": "Casa_Ladrillo_03",
+      "tris": 1080,
+      "quad_pct": 100.0,
+      "categoria": "casa_ladrillo",
+      "presupuesto": 8000
+    },
+    "Casa_Ladrillo_04": {
+      "mesh": "Casa_Ladrillo_04",
+      "tris": 1380,
+      "quad_pct": 100.0,
+      "categoria": "casa_ladrillo",
+      "presupuesto": 8000
+    },
+    "Casa_Ladrillo_05": {
+      "mesh": "Casa_Ladrillo_05",
+      "tris": 1800,
+      "quad_pct": 100.0,
+      "categoria": "casa_ladrillo",
+      "presupuesto": 8000
+    },
+    "Casa_Ladrillo_06": {
+      "mesh": "Casa_Ladrillo_06",
+      "tris": 936,
+      "quad_pct": 100.0,
+      "categoria": "casa_ladrillo",
+      "presupuesto": 8000
+    },
+    "Cerros_Andinos": {
+      "mesh": "Cerros_Andinos",
+      "tris": 1920,
+      "quad_pct": 100.0,
+      "categoria": "fondo_montanas_nubes",
+      "presupuesto": null
+    },
+    "Cesped_Cuidado": {
+      "mesh": "Cesped_Cuidado",
+      "tris": 1024,
+      "quad_pct": 100.0,
+      "categoria": "piso_parque",
+      "presupuesto": null
+    },
+    "Cordillera_Huaytapallana": {
+      "mesh": "Cordillera_Huaytapallana",
+      "tris": 3584,
+      "quad_pct": 100.0,
+      "categoria": "fondo_montanas_nubes",
+      "presupuesto": null
+    },
+    "Edificio_Moderno_01": {
+      "mesh": "Edificio_Moderno_01",
+      "tris": 2262,
+      "quad_pct": 100.0,
+      "categoria": "edificio",
+      "presupuesto": 12000
+    },
+    "Edificio_Moderno_02": {
+      "mesh": "Edificio_Moderno_02",
+      "tris": 3222,
+      "quad_pct": 100.0,
+      "categoria": "edificio",
+      "presupuesto": 12000
+    },
+    "Edificio_Moderno_03": {
+      "mesh": "Edificio_Moderno_03",
+      "tris": 4410,
+      "quad_pct": 100.0,
+      "categoria": "edificio",
+      "presupuesto": 12000
+    },
+    "Edificio_Moderno_04": {
+      "mesh": "Edificio_Moderno_04",
+      "tris": 6222,
+      "quad_pct": 100.0,
+      "categoria": "edificio",
+      "presupuesto": 12000
+    },
+    "Edificio_Moderno_05": {
+      "mesh": "Edificio_Moderno_05",
+      "tris": 3510,
+      "quad_pct": 100.0,
+      "categoria": "edificio",
+      "presupuesto": 12000
+    },
+    "Edificio_Moderno_06": {
+      "mesh": "Edificio_Moderno_06",
+      "tris": 6018,
+      "quad_pct": 100.0,
+      "categoria": "edificio",
+      "presupuesto": 12000
+    },
+    "Farol_Parque": {
+      "mesh": "Farol_Parque",
+      "tris": 566,
+      "quad_pct": 100.0,
+      "categoria": "farol_parque",
+      "presupuesto": 2000
+    },
+    "Farola_Avenida": {
+      "mesh": "Farola_Avenida",
+      "tris": 124,
+      "quad_pct": 100.0,
+      "categoria": "farola_avenida",
+      "presupuesto": 1500
+    },
+    "Letras_HUANCAYO": {
+      "mesh": "Letras_HUANCAYO",
+      "tris": 2976,
+      "quad_pct": 100.0,
+      "categoria": "letras_huancayo",
+      "presupuesto": 10000
+    },
+    "Macizo_Flores_01": {
+      "mesh": "Macizo_Flores_01",
+      "tris": 1008,
+      "quad_pct": 100.0,
+      "categoria": "vegetacion_item",
+      "presupuesto": 1500
+    },
+    "Macizo_Flores_02": {
+      "mesh": "Macizo_Flores_02",
+      "tris": 960,
+      "quad_pct": 100.0,
+      "categoria": "vegetacion_item",
+      "presupuesto": 1500
+    },
+    "Macizo_Flores_03": {
+      "mesh": "Macizo_Flores_03",
+      "tris": 658,
+      "quad_pct": 100.0,
+      "categoria": "vegetacion_item",
+      "presupuesto": 1500
+    },
+    "Mata_Ichu_01": {
+      "mesh": "Mata_Ichu_01",
+      "tris": 136,
+      "quad_pct": 100.0,
+      "categoria": "vegetacion_item",
+      "presupuesto": 1500
+    },
+    "Mata_Ichu_02": {
+      "mesh": "Mata_Ichu_02",
+      "tris": 168,
+      "quad_pct": 100.0,
+      "categoria": "vegetacion_item",
+      "presupuesto": 1500
+    },
+    "Nubes_3D_Andinas": {
+      "mesh": "Nubes_3D_Andinas",
+      "tris": 7560,
+      "quad_pct": 100.0,
+      "categoria": "fondo_montanas_nubes",
+      "presupuesto": null
+    },
+    "Parcela": {
+      "mesh": "Parcela",
+      "tris": 142,
+      "quad_pct": 100.0,
+      "categoria": "parcela",
+      "presupuesto": 600
+    },
+    "Pileta_Colonial": {
+      "mesh": "Pileta_Colonial",
+      "tris": 2426,
+      "quad_pct": 100.0,
+      "categoria": "pileta",
+      "presupuesto": 12000
+    },
+    "Plaza_Central_Piedra": {
+      "mesh": "Plaza_Central_Piedra",
+      "tris": 574,
+      "quad_pct": 100.0,
+      "categoria": "piso_parque",
+      "presupuesto": null
+    },
+    "Pradera_Natural": {
+      "mesh": "Pradera_Natural",
+      "tris": 1280,
+      "quad_pct": 100.0,
+      "categoria": "piso_parque",
+      "presupuesto": null
+    },
+    "Roca_Decorativa_01": {
+      "mesh": "Roca_Decorativa_01",
+      "tris": 108,
+      "quad_pct": 100.0,
+      "categoria": "vegetacion_item",
+      "presupuesto": 1500
+    },
+    "Roca_Decorativa_02": {
+      "mesh": "Roca_Decorativa_02",
+      "tris": 180,
+      "quad_pct": 100.0,
+      "categoria": "vegetacion_item",
+      "presupuesto": 1500
+    },
+    "Seto_01": {
+      "mesh": "Seto_01",
+      "tris": 202,
+      "quad_pct": 100.0,
+      "categoria": "vegetacion_item",
+      "presupuesto": 1500
+    },
+    "Seto_02": {
+      "mesh": "Seto_02",
+      "tris": 324,
+      "quad_pct": 100.0,
+      "categoria": "vegetacion_item",
+      "presupuesto": 1500
+    },
+    "Suelo_Urbano_y_Jardineras": {
+      "mesh": "Suelo_Urbano_y_Jardineras",
+      "tris": 896,
+      "quad_pct": 100.0,
+      "categoria": "calles_y_suelo",
+      "presupuesto": null
+    },
+    "Suelo_Valle_Mantaro": {
+      "mesh": "Suelo_Valle_Mantaro",
+      "tris": 192,
+      "quad_pct": 100.0,
+      "categoria": "fondo_montanas_nubes",
+      "presupuesto": null
+    },
+    "Tachos_Reciclaje": {
+      "mesh": "Tachos_Reciclaje",
+      "tris": 456,
+      "quad_pct": 100.0,
+      "categoria": "tachos_reciclaje",
+      "presupuesto": 1500
+    },
+    "Vehiculo_Auto": {
+      "mesh": "Vehiculo_Auto",
+      "tris": 468,
+      "quad_pct": 100.0,
+      "categoria": "vehiculo",
+      "presupuesto": 3000
+    },
+    "Vehiculo_Combi": {
+      "mesh": "Vehiculo_Combi",
+      "tris": 540,
+      "quad_pct": 100.0,
+      "categoria": "vehiculo",
+      "presupuesto": 3000
+    },
+    "Vehiculo_Mototaxi": {
+      "mesh": "Vehiculo_Mototaxi",
+      "tris": 412,
+      "quad_pct": 100.0,
+      "categoria": "vehiculo",
+      "presupuesto": 3000
+    },
+    "Veredas_Circulares_y_Sardineles": {
+      "mesh": "Veredas_Circulares_y_Sardineles",
+      "tris": 1872,
+      "quad_pct": 100.0,
+      "categoria": "calles_y_suelo",
+      "presupuesto": null
+    },
+    "aliso_0": {
+      "mesh": "aliso_0",
+      "tris": 124,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_0",
+      "presupuesto": 1000
+    },
+    "aliso_1": {
+      "mesh": "aliso_1",
+      "tris": 104,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_1",
+      "presupuesto": 1000
+    },
+    "aliso_2": {
+      "mesh": "aliso_2",
+      "tris": 768,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_2",
+      "presupuesto": 4000
+    },
+    "aliso_3": {
+      "mesh": "aliso_3",
+      "tris": 3108,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_3",
+      "presupuesto": 8000
+    },
+    "aliso_4": {
+      "mesh": "aliso_4",
+      "tris": 3756,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_4",
+      "presupuesto": 12000
+    },
+    "cantuta_0": {
+      "mesh": "cantuta_0",
+      "tris": 124,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_0",
+      "presupuesto": 1000
+    },
+    "cantuta_1": {
+      "mesh": "cantuta_1",
+      "tris": 104,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_1",
+      "presupuesto": 1000
+    },
+    "cantuta_2": {
+      "mesh": "cantuta_2",
+      "tris": 624,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_2",
+      "presupuesto": 4000
+    },
+    "cantuta_3": {
+      "mesh": "cantuta_3",
+      "tris": 1168,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_3",
+      "presupuesto": 8000
+    },
+    "cantuta_4": {
+      "mesh": "cantuta_4",
+      "tris": 2100,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_4",
+      "presupuesto": 12000
+    },
+    "chachacomo_0": {
+      "mesh": "chachacomo_0",
+      "tris": 124,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_0",
+      "presupuesto": 1000
+    },
+    "chachacomo_1": {
+      "mesh": "chachacomo_1",
+      "tris": 104,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_1",
+      "presupuesto": 1000
+    },
+    "chachacomo_2": {
+      "mesh": "chachacomo_2",
+      "tris": 728,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_2",
+      "presupuesto": 4000
+    },
+    "chachacomo_3": {
+      "mesh": "chachacomo_3",
+      "tris": 968,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_3",
+      "presupuesto": 8000
+    },
+    "chachacomo_4": {
+      "mesh": "chachacomo_4",
+      "tris": 1628,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_4",
+      "presupuesto": 12000
+    },
+    "molle_0": {
+      "mesh": "molle_0",
+      "tris": 124,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_0",
+      "presupuesto": 1000
+    },
+    "molle_1": {
+      "mesh": "molle_1",
+      "tris": 108,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_1",
+      "presupuesto": 1000
+    },
+    "molle_2": {
+      "mesh": "molle_2",
+      "tris": 952,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_2",
+      "presupuesto": 4000
+    },
+    "molle_3": {
+      "mesh": "molle_3",
+      "tris": 1592,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_3",
+      "presupuesto": 8000
+    },
+    "molle_4": {
+      "mesh": "molle_4",
+      "tris": 3160,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_4",
+      "presupuesto": 12000
+    },
+    "puya_0": {
+      "mesh": "puya_0",
+      "tris": 60,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_0",
+      "presupuesto": 1000
+    },
+    "puya_1": {
+      "mesh": "puya_1",
+      "tris": 136,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_1",
+      "presupuesto": 1000
+    },
+    "puya_2": {
+      "mesh": "puya_2",
+      "tris": 248,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_2",
+      "presupuesto": 4000
+    },
+    "puya_3": {
+      "mesh": "puya_3",
+      "tris": 392,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_3",
+      "presupuesto": 8000
+    },
+    "puya_4": {
+      "mesh": "puya_4",
+      "tris": 2016,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_4",
+      "presupuesto": 12000
+    },
+    "quenua_0": {
+      "mesh": "quenua_0",
+      "tris": 124,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_0",
+      "presupuesto": 1000
+    },
+    "quenua_1": {
+      "mesh": "quenua_1",
+      "tris": 100,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_1",
+      "presupuesto": 1000
+    },
+    "quenua_2": {
+      "mesh": "quenua_2",
+      "tris": 760,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_2",
+      "presupuesto": 4000
+    },
+    "quenua_3": {
+      "mesh": "quenua_3",
+      "tris": 1088,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_3",
+      "presupuesto": 8000
+    },
+    "quenua_4": {
+      "mesh": "quenua_4",
+      "tris": 1344,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_4",
+      "presupuesto": 12000
+    },
+    "quishuar_0": {
+      "mesh": "quishuar_0",
+      "tris": 124,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_0",
+      "presupuesto": 1000
+    },
+    "quishuar_1": {
+      "mesh": "quishuar_1",
+      "tris": 108,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_1",
+      "presupuesto": 1000
+    },
+    "quishuar_2": {
+      "mesh": "quishuar_2",
+      "tris": 708,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_2",
+      "presupuesto": 4000
+    },
+    "quishuar_3": {
+      "mesh": "quishuar_3",
+      "tris": 948,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_3",
+      "presupuesto": 8000
+    },
+    "quishuar_4": {
+      "mesh": "quishuar_4",
+      "tris": 2796,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_4",
+      "presupuesto": 12000
+    },
+    "tara_0": {
+      "mesh": "tara_0",
+      "tris": 124,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_0",
+      "presupuesto": 1000
+    },
+    "tara_1": {
+      "mesh": "tara_1",
+      "tris": 108,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_1",
+      "presupuesto": 1000
+    },
+    "tara_2": {
+      "mesh": "tara_2",
+      "tris": 740,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_2",
+      "presupuesto": 4000
+    },
+    "tara_3": {
+      "mesh": "tara_3",
+      "tris": 996,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_3",
+      "presupuesto": 8000
+    },
+    "tara_4": {
+      "mesh": "tara_4",
+      "tris": 1656,
+      "quad_pct": 100.0,
+      "categoria": "arbol_etapa_4",
+      "presupuesto": 12000
+    }
+  }
+}

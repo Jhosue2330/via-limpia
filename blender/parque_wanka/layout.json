@@ -1,0 +1,7328 @@
+{
+  "proyecto": "Mi Parque Wanka — Huancayo, Perú",
+  "unidades": "metros",
+  "sistema_coordenadas": "Centro (0,0,0), +Y Norte (Catedral), angulos horarios hacia +X",
+  "total_objetos_colocados": 366,
+  "objetos": [
+    {
+      "nombre": "Pileta_Colonial",
+      "variante": "Pileta_Colonial",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arco_Mi_Parque_Wanka",
+      "variante": "Arco_Mi_Parque_Wanka",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        0.0,
+        -35.8,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Banderines_Parque",
+      "variante": "Banderines_Parque",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Letras_HUANCAYO",
+      "variante": "Letras_HUANCAYO",
+      "coleccion": "03_Letras_Huancayo",
+      "posicion": [
+        22.6274,
+        22.6274,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Parcela_01",
+      "variante": "Parcela",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        3.4941,
+        13.04,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -15.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Parcela_01_cantuta_4",
+      "variante": "cantuta_4",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        3.4941,
+        13.04,
+        0.08
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        25.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Parcela_02",
+      "variante": "Parcela",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        9.5459,
+        9.5459,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -45.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Parcela_02_cantuta_3",
+      "variante": "cantuta_3",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        9.5459,
+        9.5459,
+        0.08
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        76.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Parcela_03",
+      "variante": "Parcela",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        13.04,
+        3.4941,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -75.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Parcela_03_quishuar_4",
+      "variante": "quishuar_4",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        13.04,
+        3.4941,
+        0.08
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        127.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Parcela_04",
+      "variante": "Parcela",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        13.04,
+        -3.4941,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -105.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Parcela_04_puya_4",
+      "variante": "puya_4",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        13.04,
+        -3.4941,
+        0.08
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        178.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Parcela_05",
+      "variante": "Parcela",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        9.5459,
+        -9.5459,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -135.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Parcela_05_molle_4",
+      "variante": "molle_4",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        9.5459,
+        -9.5459,
+        0.08
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        229.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Parcela_06",
+      "variante": "Parcela",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        3.4941,
+        -13.04,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -165.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Parcela_06_chachacomo_4",
+      "variante": "chachacomo_4",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        3.4941,
+        -13.04,
+        0.08
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        280.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Parcela_07",
+      "variante": "Parcela",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        -3.4941,
+        -13.04,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -195.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Parcela_07_quenua_4",
+      "variante": "quenua_4",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -3.4941,
+        -13.04,
+        0.08
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        331.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Parcela_08",
+      "variante": "Parcela",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        -9.5459,
+        -9.5459,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -225.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Parcela_08_tara_4",
+      "variante": "tara_4",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -9.5459,
+        -9.5459,
+        0.08
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        382.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Parcela_09",
+      "variante": "Parcela",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        -13.04,
+        -3.4941,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -255.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Parcela_09_aliso_4",
+      "variante": "aliso_4",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -13.04,
+        -3.4941,
+        0.08
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        433.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Parcela_10",
+      "variante": "Parcela",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        -13.04,
+        3.4941,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -285.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Parcela_10_molle_3",
+      "variante": "molle_3",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -13.04,
+        3.4941,
+        0.08
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        484.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Parcela_11",
+      "variante": "Parcela",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        -9.5459,
+        9.5459,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -315.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Parcela_11_tara_3",
+      "variante": "tara_3",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -9.5459,
+        9.5459,
+        0.08
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        535.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Parcela_12",
+      "variante": "Parcela",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        -3.4941,
+        13.04,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -345.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Parcela_12_quishuar_2",
+      "variante": "quishuar_2",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -3.4941,
+        13.04,
+        0.08
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        586.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Banca_Parque_01",
+      "variante": "Banca_Parque",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        4.5962,
+        4.5962,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -45.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Banca_Parque_02",
+      "variante": "Banca_Parque",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        4.5962,
+        -4.5962,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -135.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Banca_Parque_03",
+      "variante": "Banca_Parque",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        -4.5962,
+        -4.5962,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -225.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Banca_Parque_04",
+      "variante": "Banca_Parque",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        -4.5962,
+        4.5962,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -315.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Tachos_Reciclaje_01",
+      "variante": "Tachos_Reciclaje",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        6.9116,
+        4.3188,
+        0.045
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -58.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Tachos_Reciclaje_02",
+      "variante": "Tachos_Reciclaje",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        4.3188,
+        -6.9116,
+        0.045
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -148.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Tachos_Reciclaje_03",
+      "variante": "Tachos_Reciclaje",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        -6.9116,
+        -4.3188,
+        0.045
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -238.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Tachos_Reciclaje_04",
+      "variante": "Tachos_Reciclaje",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        -4.3188,
+        6.9116,
+        0.045
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -328.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farol_Parque_01",
+      "variante": "Farol_Parque",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        7.1562,
+        17.2765,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -22.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farol_Parque_01",
+      "variante": "Empty_Luz",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        7.1562,
+        17.2765,
+        4.6
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farol_Parque_02",
+      "variante": "Farol_Parque",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        17.2765,
+        7.1562,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -67.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farol_Parque_02",
+      "variante": "Empty_Luz",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        17.2765,
+        7.1562,
+        4.6
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farol_Parque_03",
+      "variante": "Farol_Parque",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        17.2765,
+        -7.1562,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -112.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farol_Parque_03",
+      "variante": "Empty_Luz",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        17.2765,
+        -7.1562,
+        4.6
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farol_Parque_04",
+      "variante": "Farol_Parque",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        7.1562,
+        -17.2765,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -157.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farol_Parque_04",
+      "variante": "Empty_Luz",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        7.1562,
+        -17.2765,
+        4.6
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farol_Parque_05",
+      "variante": "Farol_Parque",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        -7.1562,
+        -17.2765,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -202.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farol_Parque_05",
+      "variante": "Empty_Luz",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        -7.1562,
+        -17.2765,
+        4.6
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farol_Parque_06",
+      "variante": "Farol_Parque",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        -17.2765,
+        -7.1562,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -247.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farol_Parque_06",
+      "variante": "Empty_Luz",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        -17.2765,
+        -7.1562,
+        4.6
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farol_Parque_07",
+      "variante": "Farol_Parque",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        -17.2765,
+        7.1562,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -292.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farol_Parque_07",
+      "variante": "Empty_Luz",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        -17.2765,
+        7.1562,
+        4.6
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farol_Parque_08",
+      "variante": "Farol_Parque",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        -7.1562,
+        17.2765,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -337.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farol_Parque_08",
+      "variante": "Empty_Luz",
+      "coleccion": "02_Mobiliario",
+      "posicion": [
+        -7.1562,
+        17.2765,
+        4.6
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farola_Avenida_01",
+      "variante": "Farola_Avenida",
+      "coleccion": "06_Calles",
+      "posicion": [
+        6.2914,
+        47.7876,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -7.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farola_Avenida_01",
+      "variante": "Empty_Luz",
+      "coleccion": "06_Calles",
+      "posicion": [
+        6.0721,
+        46.122,
+        7.49
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farola_Avenida_02",
+      "variante": "Farola_Avenida",
+      "coleccion": "06_Calles",
+      "posicion": [
+        18.4453,
+        44.531,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -22.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farola_Avenida_02",
+      "variante": "Empty_Luz",
+      "coleccion": "06_Calles",
+      "posicion": [
+        17.8024,
+        42.9789,
+        7.49
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farola_Avenida_03",
+      "variante": "Farola_Avenida",
+      "coleccion": "06_Calles",
+      "posicion": [
+        29.3423,
+        38.2396,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -37.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farola_Avenida_03",
+      "variante": "Empty_Luz",
+      "coleccion": "06_Calles",
+      "posicion": [
+        28.3196,
+        36.9068,
+        7.49
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farola_Avenida_04",
+      "variante": "Farola_Avenida",
+      "coleccion": "06_Calles",
+      "posicion": [
+        38.2396,
+        29.3423,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -52.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farola_Avenida_04",
+      "variante": "Empty_Luz",
+      "coleccion": "06_Calles",
+      "posicion": [
+        36.9068,
+        28.3196,
+        7.49
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farola_Avenida_05",
+      "variante": "Farola_Avenida",
+      "coleccion": "06_Calles",
+      "posicion": [
+        44.531,
+        18.4453,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -67.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farola_Avenida_05",
+      "variante": "Empty_Luz",
+      "coleccion": "06_Calles",
+      "posicion": [
+        42.9789,
+        17.8024,
+        7.49
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farola_Avenida_06",
+      "variante": "Farola_Avenida",
+      "coleccion": "06_Calles",
+      "posicion": [
+        47.7876,
+        6.2914,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -82.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farola_Avenida_06",
+      "variante": "Empty_Luz",
+      "coleccion": "06_Calles",
+      "posicion": [
+        46.122,
+        6.0721,
+        7.49
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farola_Avenida_07",
+      "variante": "Farola_Avenida",
+      "coleccion": "06_Calles",
+      "posicion": [
+        47.7876,
+        -6.2914,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -97.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farola_Avenida_07",
+      "variante": "Empty_Luz",
+      "coleccion": "06_Calles",
+      "posicion": [
+        46.122,
+        -6.0721,
+        7.49
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farola_Avenida_08",
+      "variante": "Farola_Avenida",
+      "coleccion": "06_Calles",
+      "posicion": [
+        44.531,
+        -18.4453,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -112.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farola_Avenida_08",
+      "variante": "Empty_Luz",
+      "coleccion": "06_Calles",
+      "posicion": [
+        42.9789,
+        -17.8024,
+        7.49
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farola_Avenida_09",
+      "variante": "Farola_Avenida",
+      "coleccion": "06_Calles",
+      "posicion": [
+        38.2396,
+        -29.3423,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -127.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farola_Avenida_09",
+      "variante": "Empty_Luz",
+      "coleccion": "06_Calles",
+      "posicion": [
+        36.9068,
+        -28.3196,
+        7.49
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farola_Avenida_10",
+      "variante": "Farola_Avenida",
+      "coleccion": "06_Calles",
+      "posicion": [
+        29.3423,
+        -38.2396,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -142.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farola_Avenida_10",
+      "variante": "Empty_Luz",
+      "coleccion": "06_Calles",
+      "posicion": [
+        28.3196,
+        -36.9068,
+        7.49
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farola_Avenida_11",
+      "variante": "Farola_Avenida",
+      "coleccion": "06_Calles",
+      "posicion": [
+        18.4453,
+        -44.531,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -157.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farola_Avenida_11",
+      "variante": "Empty_Luz",
+      "coleccion": "06_Calles",
+      "posicion": [
+        17.8024,
+        -42.9789,
+        7.49
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farola_Avenida_12",
+      "variante": "Farola_Avenida",
+      "coleccion": "06_Calles",
+      "posicion": [
+        6.2914,
+        -47.7876,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -172.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farola_Avenida_12",
+      "variante": "Empty_Luz",
+      "coleccion": "06_Calles",
+      "posicion": [
+        6.0721,
+        -46.122,
+        7.49
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farola_Avenida_13",
+      "variante": "Farola_Avenida",
+      "coleccion": "06_Calles",
+      "posicion": [
+        -6.2914,
+        -47.7876,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -187.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farola_Avenida_13",
+      "variante": "Empty_Luz",
+      "coleccion": "06_Calles",
+      "posicion": [
+        -6.0721,
+        -46.122,
+        7.49
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farola_Avenida_14",
+      "variante": "Farola_Avenida",
+      "coleccion": "06_Calles",
+      "posicion": [
+        -18.4453,
+        -44.531,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -202.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farola_Avenida_14",
+      "variante": "Empty_Luz",
+      "coleccion": "06_Calles",
+      "posicion": [
+        -17.8024,
+        -42.9789,
+        7.49
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farola_Avenida_15",
+      "variante": "Farola_Avenida",
+      "coleccion": "06_Calles",
+      "posicion": [
+        -29.3423,
+        -38.2396,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -217.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farola_Avenida_15",
+      "variante": "Empty_Luz",
+      "coleccion": "06_Calles",
+      "posicion": [
+        -28.3196,
+        -36.9068,
+        7.49
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farola_Avenida_16",
+      "variante": "Farola_Avenida",
+      "coleccion": "06_Calles",
+      "posicion": [
+        -38.2396,
+        -29.3423,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -232.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farola_Avenida_16",
+      "variante": "Empty_Luz",
+      "coleccion": "06_Calles",
+      "posicion": [
+        -36.9068,
+        -28.3196,
+        7.49
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farola_Avenida_17",
+      "variante": "Farola_Avenida",
+      "coleccion": "06_Calles",
+      "posicion": [
+        -44.531,
+        -18.4453,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -247.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farola_Avenida_17",
+      "variante": "Empty_Luz",
+      "coleccion": "06_Calles",
+      "posicion": [
+        -42.9789,
+        -17.8024,
+        7.49
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farola_Avenida_18",
+      "variante": "Farola_Avenida",
+      "coleccion": "06_Calles",
+      "posicion": [
+        -47.7876,
+        -6.2914,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -262.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farola_Avenida_18",
+      "variante": "Empty_Luz",
+      "coleccion": "06_Calles",
+      "posicion": [
+        -46.122,
+        -6.0721,
+        7.49
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farola_Avenida_19",
+      "variante": "Farola_Avenida",
+      "coleccion": "06_Calles",
+      "posicion": [
+        -47.7876,
+        6.2914,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -277.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farola_Avenida_19",
+      "variante": "Empty_Luz",
+      "coleccion": "06_Calles",
+      "posicion": [
+        -46.122,
+        6.0721,
+        7.49
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farola_Avenida_20",
+      "variante": "Farola_Avenida",
+      "coleccion": "06_Calles",
+      "posicion": [
+        -44.531,
+        18.4453,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -292.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farola_Avenida_20",
+      "variante": "Empty_Luz",
+      "coleccion": "06_Calles",
+      "posicion": [
+        -42.9789,
+        17.8024,
+        7.49
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farola_Avenida_21",
+      "variante": "Farola_Avenida",
+      "coleccion": "06_Calles",
+      "posicion": [
+        -38.2396,
+        29.3423,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -307.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farola_Avenida_21",
+      "variante": "Empty_Luz",
+      "coleccion": "06_Calles",
+      "posicion": [
+        -36.9068,
+        28.3196,
+        7.49
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farola_Avenida_22",
+      "variante": "Farola_Avenida",
+      "coleccion": "06_Calles",
+      "posicion": [
+        -29.3423,
+        38.2396,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -322.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farola_Avenida_22",
+      "variante": "Empty_Luz",
+      "coleccion": "06_Calles",
+      "posicion": [
+        -28.3196,
+        36.9068,
+        7.49
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farola_Avenida_23",
+      "variante": "Farola_Avenida",
+      "coleccion": "06_Calles",
+      "posicion": [
+        -18.4453,
+        44.531,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -337.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farola_Avenida_23",
+      "variante": "Empty_Luz",
+      "coleccion": "06_Calles",
+      "posicion": [
+        -17.8024,
+        42.9789,
+        7.49
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Farola_Avenida_24",
+      "variante": "Farola_Avenida",
+      "coleccion": "06_Calles",
+      "posicion": [
+        -6.2914,
+        47.7876,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -352.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Luz_Farola_Avenida_24",
+      "variante": "Empty_Luz",
+      "coleccion": "06_Calles",
+      "posicion": [
+        -6.0721,
+        46.122,
+        7.49
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Jardinera_Plaza_01",
+      "variante": "Macizo_Flores_03",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        3.1908,
+        6.8426,
+        0.045
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        25.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Jardinera_Plaza_02",
+      "variante": "Macizo_Flores_03",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        7.0002,
+        2.8283,
+        0.045
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        68.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Jardinera_Plaza_03",
+      "variante": "Macizo_Flores_03",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        6.8426,
+        -3.1908,
+        0.045
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        115.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Jardinera_Plaza_04",
+      "variante": "Macizo_Flores_03",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        2.8283,
+        -7.0002,
+        0.045
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        158.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Jardinera_Plaza_05",
+      "variante": "Macizo_Flores_03",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -3.1908,
+        -6.8426,
+        0.045
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        205.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Jardinera_Plaza_06",
+      "variante": "Macizo_Flores_03",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -7.0002,
+        -2.8283,
+        0.045
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        248.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Jardinera_Plaza_07",
+      "variante": "Macizo_Flores_03",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -6.8426,
+        3.1908,
+        0.045
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        295.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Jardinera_Plaza_08",
+      "variante": "Macizo_Flores_03",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -2.8283,
+        7.0002,
+        0.045
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        338.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Seto_Plaza_01",
+      "variante": "Seto_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        3.9334,
+        9.7354,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -22.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Seto_Plaza_02",
+      "variante": "Seto_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        9.7354,
+        3.9334,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -68.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Seto_Plaza_03",
+      "variante": "Seto_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        9.7354,
+        -3.9334,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -112.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Seto_Plaza_04",
+      "variante": "Seto_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        3.9334,
+        -9.7354,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -158.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Seto_Plaza_05",
+      "variante": "Seto_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -3.9334,
+        -9.7354,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -202.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Seto_Plaza_06",
+      "variante": "Seto_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -9.7354,
+        -3.9334,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -248.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Seto_Plaza_07",
+      "variante": "Seto_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -9.7354,
+        3.9334,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -292.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Seto_Plaza_08",
+      "variante": "Seto_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -3.9334,
+        9.7354,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -338.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Macizo_Cesped_A_01",
+      "variante": "Macizo_Flores_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        6.8183,
+        9.3846,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -36.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Macizo_Cesped_A_02",
+      "variante": "Macizo_Flores_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        9.3846,
+        6.8183,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -54.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Macizo_Cesped_A_03",
+      "variante": "Macizo_Flores_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        9.3846,
+        -6.8183,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -126.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Macizo_Cesped_A_04",
+      "variante": "Macizo_Flores_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        6.8183,
+        -9.3846,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -144.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Macizo_Cesped_A_05",
+      "variante": "Macizo_Flores_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -6.8183,
+        -9.3846,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -216.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Macizo_Cesped_A_06",
+      "variante": "Macizo_Flores_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -9.3846,
+        -6.8183,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -234.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Macizo_Cesped_A_07",
+      "variante": "Macizo_Flores_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -9.3846,
+        6.8183,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -306.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Macizo_Cesped_A_08",
+      "variante": "Macizo_Flores_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -6.8183,
+        9.3846,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -324.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Macizo_Cesped_B_01",
+      "variante": "Macizo_Flores_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        7.4,
+        12.8172,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -30.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Macizo_Cesped_B_02",
+      "variante": "Macizo_Flores_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        12.8172,
+        7.4,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -60.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Macizo_Cesped_B_03",
+      "variante": "Macizo_Flores_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        12.8172,
+        -7.4,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -120.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Macizo_Cesped_B_04",
+      "variante": "Macizo_Flores_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        7.4,
+        -12.8172,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -150.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Macizo_Cesped_B_05",
+      "variante": "Macizo_Flores_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -7.4,
+        -12.8172,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -210.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Macizo_Cesped_B_06",
+      "variante": "Macizo_Flores_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -12.8172,
+        -7.4,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -240.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Macizo_Cesped_B_07",
+      "variante": "Macizo_Flores_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -12.8172,
+        7.4,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -300.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Macizo_Cesped_B_08",
+      "variante": "Macizo_Flores_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -7.4,
+        12.8172,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -330.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbusto_Anillo_01",
+      "variante": "Arbusto_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        4.9352,
+        19.794,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -14.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbusto_Anillo_02",
+      "variante": "Arbusto_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        11.4075,
+        16.9124,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -34.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbusto_Anillo_03",
+      "variante": "Arbusto_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        16.9124,
+        11.4075,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -56.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbusto_Anillo_04",
+      "variante": "Arbusto_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        19.794,
+        4.9352,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -76.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbusto_Anillo_05",
+      "variante": "Arbusto_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        19.794,
+        -4.9352,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -104.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbusto_Anillo_06",
+      "variante": "Arbusto_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        16.9124,
+        -11.4075,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -124.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbusto_Anillo_07",
+      "variante": "Arbusto_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        11.4075,
+        -16.9124,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -146.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbusto_Anillo_08",
+      "variante": "Arbusto_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        4.9352,
+        -19.794,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -166.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbusto_Anillo_09",
+      "variante": "Arbusto_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -4.9352,
+        -19.794,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -194.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbusto_Anillo_10",
+      "variante": "Arbusto_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -11.4075,
+        -16.9124,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -214.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbusto_Anillo_11",
+      "variante": "Arbusto_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -16.9124,
+        -11.4075,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -236.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbusto_Anillo_12",
+      "variante": "Arbusto_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -19.794,
+        -4.9352,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -256.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbusto_Anillo_13",
+      "variante": "Arbusto_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -19.794,
+        4.9352,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -284.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbusto_Anillo_14",
+      "variante": "Arbusto_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -16.9124,
+        11.4075,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -304.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbusto_Anillo_15",
+      "variante": "Arbusto_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -11.4075,
+        16.9124,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -326.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbusto_Anillo_16",
+      "variante": "Arbusto_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -4.9352,
+        19.794,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -346.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbusto_Florido_01",
+      "variante": "Arbusto_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        9.0296,
+        20.2807,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -24.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbusto_Florido_02",
+      "variante": "Arbusto_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        20.2807,
+        9.0296,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -66.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbusto_Florido_03",
+      "variante": "Arbusto_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        20.2807,
+        -9.0296,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -114.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbusto_Florido_04",
+      "variante": "Arbusto_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        9.0296,
+        -20.2807,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -156.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbusto_Florido_05",
+      "variante": "Arbusto_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -9.0296,
+        -20.2807,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -204.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbusto_Florido_06",
+      "variante": "Arbusto_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -20.2807,
+        -9.0296,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -246.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbusto_Florido_07",
+      "variante": "Arbusto_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -20.2807,
+        9.0296,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -294.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbusto_Florido_08",
+      "variante": "Arbusto_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -9.0296,
+        20.2807,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -336.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Seto_Exterior_01",
+      "variante": "Seto_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        14.9127,
+        17.7722,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -40.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Seto_Exterior_02",
+      "variante": "Seto_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        17.7722,
+        14.9127,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -50.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Seto_Exterior_03",
+      "variante": "Seto_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        17.7722,
+        -14.9127,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -130.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Seto_Exterior_04",
+      "variante": "Seto_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        14.9127,
+        -17.7722,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -140.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Seto_Exterior_05",
+      "variante": "Seto_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -14.9127,
+        -17.7722,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -220.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Seto_Exterior_06",
+      "variante": "Seto_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -17.7722,
+        -14.9127,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -230.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Seto_Exterior_07",
+      "variante": "Seto_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -17.7722,
+        14.9127,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -310.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Seto_Exterior_08",
+      "variante": "Seto_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -14.9127,
+        17.7722,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -320.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Roca_Parque_01",
+      "variante": "Roca_Decorativa_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        8.4069,
+        29.3185,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        36.8
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Roca_Parque_02",
+      "variante": "Roca_Decorativa_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        31.9139,
+        9.1512,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        170.2
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Roca_Parque_03",
+      "variante": "Roca_Decorativa_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        27.6301,
+        -11.1633,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        257.6
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Roca_Parque_04",
+      "variante": "Roca_Decorativa_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        23.085,
+        -25.6385,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        317.4
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Roca_Parque_05",
+      "variante": "Roca_Decorativa_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        9.5795,
+        -29.4828,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        372.6
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Roca_Parque_06",
+      "variante": "Roca_Decorativa_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -11.2382,
+        -27.8155,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        464.6
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Roca_Parque_07",
+      "variante": "Roca_Decorativa_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -26.95,
+        -21.0556,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        533.6
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Roca_Parque_08",
+      "variante": "Roca_Decorativa_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -28.6237,
+        -7.1367,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        588.8
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Roca_Parque_09",
+      "variante": "Roca_Decorativa_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -30.1995,
+        14.7293,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        680.8
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Roca_Parque_10",
+      "variante": "Roca_Decorativa_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -13.6772,
+        28.0424,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        768.2
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_01",
+      "variante": "Mata_Ichu_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -27.9155,
+        14.845,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        110.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_02",
+      "variante": "Macizo_Flores_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        6.771,
+        -32.9469,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        30.13
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_03",
+      "variante": "Arbusto_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        21.0721,
+        -16.6623,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        277.25
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_04",
+      "variante": "Mata_Ichu_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -20.3742,
+        27.5152,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        210.81
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_05",
+      "variante": "Mata_Ichu_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        11.022,
+        30.4562,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        311.69
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_06",
+      "variante": "Macizo_Flores_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        4.3829,
+        -29.0301,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        53.17
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_07",
+      "variante": "Arbusto_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -29.9346,
+        4.3242,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        327.32
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_08",
+      "variante": "Mata_Ichu_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        34.2095,
+        -2.7729,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        5.6
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_09",
+      "variante": "Mata_Ichu_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        19.7683,
+        -25.7143,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        46.43
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_10",
+      "variante": "Arbusto_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        24.5154,
+        -23.2365,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        326.48
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_11",
+      "variante": "Mata_Ichu_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -6.5757,
+        34.7843,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        351.52
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_12",
+      "variante": "Mata_Ichu_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        15.5567,
+        -32.4794,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        45.39
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_13",
+      "variante": "Mata_Ichu_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -5.1572,
+        32.0328,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        324.75
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_14",
+      "variante": "Mata_Ichu_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        32.4475,
+        -14.9501,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        65.19
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_15",
+      "variante": "Arbusto_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -18.005,
+        -24.9183,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        211.93
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_16",
+      "variante": "Mata_Ichu_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -23.8592,
+        -12.5587,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        230.58
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_17",
+      "variante": "Mata_Ichu_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -22.0743,
+        15.7285,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        227.63
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_18",
+      "variante": "Macizo_Flores_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -25.4195,
+        -10.4756,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        259.67
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_19",
+      "variante": "Mata_Ichu_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        29.3475,
+        6.0638,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        46.36
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_20",
+      "variante": "Mata_Ichu_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -32.4011,
+        -5.8734,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        336.88
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_21",
+      "variante": "Macizo_Flores_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        18.2749,
+        -28.1163,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        127.7
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_22",
+      "variante": "Arbusto_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -20.2507,
+        -24.4069,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        282.55
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_23",
+      "variante": "Mata_Ichu_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -25.6917,
+        -17.0954,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        29.21
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_24",
+      "variante": "Mata_Ichu_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -10.1043,
+        -32.1911,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        101.88
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_25",
+      "variante": "Mata_Ichu_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -30.1148,
+        -3.6927,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        293.74
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_26",
+      "variante": "Arbusto_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -16.128,
+        -21.5264,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        74.62
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_27",
+      "variante": "Mata_Ichu_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        29.5436,
+        -13.1634,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        192.87
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_28",
+      "variante": "Mata_Ichu_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -8.2029,
+        27.9178,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        173.68
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_29",
+      "variante": "Arbusto_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        26.4163,
+        7.4167,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        326.11
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_30",
+      "variante": "Mata_Ichu_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -24.3586,
+        24.8456,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        272.34
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_31",
+      "variante": "Macizo_Flores_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -24.3626,
+        -22.3384,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        226.42
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_32",
+      "variante": "Mata_Ichu_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -6.2835,
+        -31.6979,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        343.1
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_33",
+      "variante": "Mata_Ichu_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -32.7951,
+        2.4279,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        203.79
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_34",
+      "variante": "Arbusto_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -10.8692,
+        -34.4349,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        88.55
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_35",
+      "variante": "Mata_Ichu_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        21.1333,
+        -28.3219,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        222.9
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_36",
+      "variante": "Macizo_Flores_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -23.0434,
+        13.1973,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        72.8
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_37",
+      "variante": "Arbusto_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -6.8786,
+        -25.4245,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        247.45
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_38",
+      "variante": "Mata_Ichu_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -17.2951,
+        28.5175,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        136.29
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_39",
+      "variante": "Mata_Ichu_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -31.6381,
+        -13.0396,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        356.44
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_40",
+      "variante": "Arbusto_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -24.9949,
+        11.5109,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        15.18
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_41",
+      "variante": "Mata_Ichu_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -19.5967,
+        -26.8968,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        51.14
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_42",
+      "variante": "Arbusto_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        3.34,
+        25.162,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        224.39
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_43",
+      "variante": "Mata_Ichu_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        28.8296,
+        -15.2767,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        49.28
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Pradera_Flora_44",
+      "variante": "Mata_Ichu_02",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        10.2435,
+        34.3014,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        128.6
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Bosque_Nativo_01_aliso_4",
+      "variante": "aliso_4",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        30.3329,
+        3.1881,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        260.4
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Bosque_Nativo_02_molle_4",
+      "variante": "molle_4",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        32.7679,
+        -6.965,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        316.2
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Bosque_Nativo_03_quishuar_4",
+      "variante": "quishuar_4",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        23.3213,
+        -14.5728,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        378.2
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Bosque_Nativo_04_chachacomo_4",
+      "variante": "chachacomo_4",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        19.0126,
+        -28.1873,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        452.6
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Bosque_Nativo_05_tara_4",
+      "variante": "tara_4",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        7.0157,
+        -28.1386,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        514.6
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Bosque_Nativo_06_quenua_4",
+      "variante": "quenua_4",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        30.9032,
+        -16.4315,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        365.8
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Bosque_Nativo_07_molle_4",
+      "variante": "molle_4",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -8.6525,
+        -26.6296,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        613.8
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Bosque_Nativo_08_aliso_4",
+      "variante": "aliso_4",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -18.9007,
+        -28.0215,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        663.4
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Bosque_Nativo_09_tara_4",
+      "variante": "tara_4",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -23.0472,
+        -15.5456,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        731.6
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Bosque_Nativo_10_puya_4",
+      "variante": "puya_4",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -32.5261,
+        -10.5684,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        781.2
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Bosque_Nativo_11_chachacomo_4",
+      "variante": "chachacomo_4",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -28.3326,
+        7.0641,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        880.4
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Bosque_Nativo_12_aliso_4",
+      "variante": "aliso_4",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -28.8336,
+        18.0173,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        936.2
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Bosque_Nativo_13_molle_4",
+      "variante": "molle_4",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -17.2385,
+        22.0643,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        998.2
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Bosque_Nativo_14_quishuar_4",
+      "variante": "quishuar_4",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -11.4577,
+        31.4797,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        1054.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Bosque_Nativo_15_cantuta_4",
+      "variante": "cantuta_4",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        19.0625,
+        -18.4084,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        415.4
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Bosque_Nativo_16_cantuta_4",
+      "variante": "cantuta_4",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -19.0625,
+        -18.4084,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        700.6
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Bosque_Nativo_17_quenua_4",
+      "variante": "quenua_4",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -14.0279,
+        -28.7614,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        638.6
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Bosque_Nativo_18_tara_3",
+      "variante": "tara_3",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -23.4091,
+        21.0776,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        967.2
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Bosque_Nativo_19_quishuar_3",
+      "variante": "quishuar_3",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        35.2561,
+        6.2166,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        248.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Bosque_Nativo_20_molle_3",
+      "variante": "molle_3",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -35.2561,
+        6.2166,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        868.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Bosque_Nativo_21_cantuta_4",
+      "variante": "cantuta_4",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        10.9701,
+        33.7625,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        55.8
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Bosque_Nativo_22_cantuta_4",
+      "variante": "cantuta_4",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        33.0772,
+        12.0391,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        217.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Calle_01.001",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        15.4818,
+        47.6479,
+        0.22
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        36.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Calle_02",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        29.448,
+        40.5317,
+        0.22
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        72.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Calle_03",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        40.5317,
+        29.448,
+        0.22
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        108.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Calle_04",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        47.6479,
+        15.4818,
+        0.22
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        144.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Calle_05",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        47.6479,
+        -15.4818,
+        0.22
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        216.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Calle_06",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        40.5317,
+        -29.448,
+        0.22
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        252.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Calle_07",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        29.448,
+        -40.5317,
+        0.22
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        288.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Calle_08",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        15.4818,
+        -47.6479,
+        0.22
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        324.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Calle_09",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -15.4818,
+        -47.6479,
+        0.22
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        396.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Calle_10",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -29.448,
+        -40.5317,
+        0.22
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        432.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Calle_11",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -40.5317,
+        -29.448,
+        0.22
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        468.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Calle_12",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -47.6479,
+        -15.4818,
+        0.22
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        504.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Calle_13",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -47.6479,
+        15.4818,
+        0.22
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        576.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Calle_14",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -40.5317,
+        29.448,
+        0.22
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        612.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Calle_15",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -29.448,
+        40.5317,
+        0.22
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        648.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Calle_16",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -15.4818,
+        47.6479,
+        0.22
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        684.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Avenida_17",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -6.2,
+        62.0,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        3552.34
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Avenida_18",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        6.2,
+        62.0,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        3552.34
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Avenida_19",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        62.0,
+        6.2,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        3552.34
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Avenida_20",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        62.0,
+        -6.2,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        3552.34
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Avenida_21",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        84.0,
+        6.2,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        4812.85
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Avenida_22",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        84.0,
+        -6.2,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        4812.85
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Avenida_23",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        112.0,
+        6.2,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        6417.13
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Avenida_24",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        112.0,
+        -6.2,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        6417.13
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Avenida_25",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        6.2,
+        -62.0,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        3552.34
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Avenida_26",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -6.2,
+        -62.0,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        3552.34
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Avenida_27",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        6.2,
+        -84.0,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        4812.85
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Avenida_28",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -6.2,
+        -84.0,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        4812.85
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Avenida_29",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        6.2,
+        -112.0,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        6417.13
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Avenida_30",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -6.2,
+        -112.0,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        6417.13
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Avenida_31",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -62.0,
+        -6.2,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        3552.34
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Avenida_32",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -62.0,
+        6.2,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        3552.34
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Avenida_33",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -84.0,
+        -6.2,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        4812.85
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Avenida_34",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -84.0,
+        6.2,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        4812.85
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Avenida_35",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -112.0,
+        -6.2,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        6417.13
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Arbol_Avenida_36",
+      "variante": "Arbol_Calle_01",
+      "coleccion": "04_Vegetacion",
+      "posicion": [
+        -112.0,
+        6.2,
+        0.14
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        6417.13
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Vehiculo_Auto_01",
+      "variante": "Vehiculo_Auto",
+      "coleccion": "10_Vehiculos",
+      "posicion": [
+        25.3314,
+        37.5554,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -124.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Vehiculo_Combi_02",
+      "variante": "Vehiculo_Combi",
+      "coleccion": "10_Vehiculos",
+      "posicion": [
+        37.5554,
+        25.3314,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -146.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Vehiculo_Mototaxi_03",
+      "variante": "Vehiculo_Mototaxi",
+      "coleccion": "10_Vehiculos",
+      "posicion": [
+        37.5554,
+        -25.3314,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -214.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Vehiculo_Auto_04",
+      "variante": "Vehiculo_Auto",
+      "coleccion": "10_Vehiculos",
+      "posicion": [
+        24.0053,
+        -38.4166,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -238.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Vehiculo_Combi_05",
+      "variante": "Vehiculo_Combi",
+      "coleccion": "10_Vehiculos",
+      "posicion": [
+        -25.3314,
+        -37.5554,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -304.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Vehiculo_Mototaxi_06",
+      "variante": "Vehiculo_Mototaxi",
+      "coleccion": "10_Vehiculos",
+      "posicion": [
+        -39.9975,
+        -21.2671,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -332.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Vehiculo_Auto_07",
+      "variante": "Vehiculo_Auto",
+      "coleccion": "10_Vehiculos",
+      "posicion": [
+        -37.5554,
+        25.3314,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -394.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Vehiculo_Mototaxi_08",
+      "variante": "Vehiculo_Mototaxi",
+      "coleccion": "10_Vehiculos",
+      "posicion": [
+        -22.65,
+        39.2309,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -420.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Vehiculo_Combi_09",
+      "variante": "Vehiculo_Combi",
+      "coleccion": "10_Vehiculos",
+      "posicion": [
+        64.0,
+        -3.1,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Vehiculo_Auto_10",
+      "variante": "Vehiculo_Auto",
+      "coleccion": "10_Vehiculos",
+      "posicion": [
+        -3.1,
+        -68.0,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -180.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Vehiculo_Mototaxi_11",
+      "variante": "Vehiculo_Mototaxi",
+      "coleccion": "10_Vehiculos",
+      "posicion": [
+        -66.0,
+        3.1,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -270.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Ladrillo_A1_01",
+      "variante": "Casa_Ladrillo_01",
+      "coleccion": "07_Casas_Ladrillo",
+      "posicion": [
+        13.4586,
+        50.2281,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -15.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Ladrillo_A1_02",
+      "variante": "Casa_Ladrillo_02",
+      "coleccion": "07_Casas_Ladrillo",
+      "posicion": [
+        23.6075,
+        46.3323,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -27.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A1_01",
+      "variante": "Casa_Andina_03",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        32.7247,
+        40.4116,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -39.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Ladrillo_A1_03",
+      "variante": "Casa_Ladrillo_04",
+      "coleccion": "07_Casas_Ladrillo",
+      "posicion": [
+        40.4116,
+        32.7247,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -51.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Ladrillo_A1_04",
+      "variante": "Casa_Ladrillo_05",
+      "coleccion": "07_Casas_Ladrillo",
+      "posicion": [
+        46.3323,
+        23.6075,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -63.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Ladrillo_A1_05",
+      "variante": "Casa_Ladrillo_06",
+      "coleccion": "07_Casas_Ladrillo",
+      "posicion": [
+        50.2281,
+        13.4586,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -75.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Ladrillo_A1_06",
+      "variante": "Casa_Ladrillo_06",
+      "coleccion": "07_Casas_Ladrillo",
+      "posicion": [
+        50.2281,
+        -13.4586,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -105.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Ladrillo_A1_07",
+      "variante": "Casa_Ladrillo_01",
+      "coleccion": "07_Casas_Ladrillo",
+      "posicion": [
+        46.3323,
+        -23.6075,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -117.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Ladrillo_A1_08",
+      "variante": "Casa_Ladrillo_02",
+      "coleccion": "07_Casas_Ladrillo",
+      "posicion": [
+        40.4116,
+        -32.7247,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -129.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Ladrillo_A1_09",
+      "variante": "Casa_Ladrillo_03",
+      "coleccion": "07_Casas_Ladrillo",
+      "posicion": [
+        32.7247,
+        -40.4116,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -141.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Ladrillo_A1_10",
+      "variante": "Casa_Ladrillo_04",
+      "coleccion": "07_Casas_Ladrillo",
+      "posicion": [
+        23.6075,
+        -46.3323,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -153.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A1_02",
+      "variante": "Casa_Andina_01",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        13.4586,
+        -50.2281,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -165.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Ladrillo_A1_11",
+      "variante": "Casa_Ladrillo_05",
+      "coleccion": "07_Casas_Ladrillo",
+      "posicion": [
+        -13.4586,
+        -50.2281,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -195.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Ladrillo_A1_12",
+      "variante": "Casa_Ladrillo_06",
+      "coleccion": "07_Casas_Ladrillo",
+      "posicion": [
+        -23.6075,
+        -46.3323,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -207.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A1_03",
+      "variante": "Casa_Andina_01",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        -32.7247,
+        -40.4116,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -219.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Ladrillo_A1_13",
+      "variante": "Casa_Ladrillo_02",
+      "coleccion": "07_Casas_Ladrillo",
+      "posicion": [
+        -40.4116,
+        -32.7247,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -231.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Ladrillo_A1_14",
+      "variante": "Casa_Ladrillo_03",
+      "coleccion": "07_Casas_Ladrillo",
+      "posicion": [
+        -46.3323,
+        -23.6075,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -243.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Ladrillo_A1_15",
+      "variante": "Casa_Ladrillo_04",
+      "coleccion": "07_Casas_Ladrillo",
+      "posicion": [
+        -50.2281,
+        -13.4586,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -255.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Ladrillo_A1_16",
+      "variante": "Casa_Ladrillo_04",
+      "coleccion": "07_Casas_Ladrillo",
+      "posicion": [
+        -50.2281,
+        13.4586,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -285.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Ladrillo_A1_17",
+      "variante": "Casa_Ladrillo_05",
+      "coleccion": "07_Casas_Ladrillo",
+      "posicion": [
+        -46.3323,
+        23.6075,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -297.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Ladrillo_A1_18",
+      "variante": "Casa_Ladrillo_06",
+      "coleccion": "07_Casas_Ladrillo",
+      "posicion": [
+        -40.4116,
+        32.7247,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -309.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Ladrillo_A1_19",
+      "variante": "Casa_Ladrillo_01",
+      "coleccion": "07_Casas_Ladrillo",
+      "posicion": [
+        -32.7247,
+        40.4116,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -321.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Ladrillo_A1_20",
+      "variante": "Casa_Ladrillo_02",
+      "coleccion": "07_Casas_Ladrillo",
+      "posicion": [
+        -23.6075,
+        46.3323,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -333.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A1_04",
+      "variante": "Casa_Andina_07",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        -13.4586,
+        50.2281,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -345.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_01",
+      "variante": "Casa_Andina_01",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        14.5538,
+        68.4703,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -12.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_02",
+      "variante": "Casa_Andina_02",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        25.5739,
+        65.1612,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -21.43
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_03",
+      "variante": "Casa_Andina_03",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        35.903,
+        60.0914,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -30.86
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_04",
+      "variante": "Casa_Andina_04",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        45.262,
+        53.3981,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -40.29
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_05",
+      "variante": "Casa_Andina_05",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        53.3981,
+        45.262,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -49.71
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_06",
+      "variante": "Casa_Andina_06",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        60.0914,
+        35.903,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -59.14
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_07",
+      "variante": "Casa_Andina_07",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        65.1612,
+        25.5739,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -68.57
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_08",
+      "variante": "Casa_Andina_08",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        68.4703,
+        14.5538,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -78.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_09",
+      "variante": "Casa_Andina_06",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        68.4703,
+        -14.5538,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -102.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_10",
+      "variante": "Casa_Andina_07",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        65.1612,
+        -25.5739,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -111.43
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_11",
+      "variante": "Casa_Andina_08",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        60.0914,
+        -35.903,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -120.86
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_12",
+      "variante": "Casa_Andina_01",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        53.3981,
+        -45.262,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -130.29
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_13",
+      "variante": "Casa_Andina_02",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        45.262,
+        -53.3981,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -139.71
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_14",
+      "variante": "Casa_Andina_03",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        35.903,
+        -60.0914,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -149.14
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_15",
+      "variante": "Casa_Andina_04",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        25.5739,
+        -65.1612,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -158.57
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_16",
+      "variante": "Casa_Andina_05",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        14.5538,
+        -68.4703,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -168.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_17",
+      "variante": "Casa_Andina_03",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        -14.5538,
+        -68.4703,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -192.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_18",
+      "variante": "Casa_Andina_04",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        -25.5739,
+        -65.1612,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -201.43
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_19",
+      "variante": "Casa_Andina_05",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        -35.903,
+        -60.0914,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -210.86
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_20",
+      "variante": "Casa_Andina_06",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        -45.262,
+        -53.3981,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -220.29
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_21",
+      "variante": "Casa_Andina_07",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        -53.3981,
+        -45.262,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -229.71
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_22",
+      "variante": "Casa_Andina_08",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        -60.0914,
+        -35.903,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -239.14
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_23",
+      "variante": "Casa_Andina_01",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        -65.1612,
+        -25.5739,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -248.57
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_24",
+      "variante": "Casa_Andina_02",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        -68.4703,
+        -14.5538,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -258.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_25",
+      "variante": "Casa_Andina_08",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        -68.4703,
+        14.5538,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -282.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_26",
+      "variante": "Casa_Andina_01",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        -65.1612,
+        25.5739,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -291.43
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_27",
+      "variante": "Casa_Andina_02",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        -60.0914,
+        35.903,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -300.86
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_28",
+      "variante": "Casa_Andina_03",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        -53.3981,
+        45.262,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -310.29
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_29",
+      "variante": "Casa_Andina_04",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        -45.262,
+        53.3981,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -319.71
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_30",
+      "variante": "Casa_Andina_05",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        -35.903,
+        60.0914,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -329.14
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_31",
+      "variante": "Casa_Andina_06",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        -25.5739,
+        65.1612,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -338.57
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Casa_Andina_A2_32",
+      "variante": "Casa_Andina_07",
+      "coleccion": "08_Casas_Andinas",
+      "posicion": [
+        -14.5538,
+        68.4703,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -348.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Edificio_A3_01",
+      "variante": "Edificio_Moderno_01",
+      "coleccion": "09_Edificios",
+      "posicion": [
+        43.7274,
+        87.7036,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -26.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Edificio_A3_02",
+      "variante": "Edificio_Moderno_02",
+      "coleccion": "09_Edificios",
+      "posicion": [
+        62.5005,
+        75.483,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -39.63
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Edificio_A3_03",
+      "variante": "Edificio_Moderno_03",
+      "coleccion": "09_Edificios",
+      "posicion": [
+        78.0082,
+        59.3188,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -52.75
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Edificio_A3_04",
+      "variante": "Edificio_Moderno_04",
+      "coleccion": "09_Edificios",
+      "posicion": [
+        89.4403,
+        40.0554,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -65.88
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Edificio_A3_05",
+      "variante": "Edificio_Moderno_05",
+      "coleccion": "09_Edificios",
+      "posicion": [
+        96.1995,
+        18.6993,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -79.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Edificio_A3_06",
+      "variante": "Edificio_Moderno_06",
+      "coleccion": "09_Edificios",
+      "posicion": [
+        96.1995,
+        -18.6993,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -101.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Edificio_A3_07",
+      "variante": "Edificio_Moderno_01",
+      "coleccion": "09_Edificios",
+      "posicion": [
+        89.1051,
+        -40.7955,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -114.6
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Edificio_A3_08",
+      "variante": "Edificio_Moderno_02",
+      "coleccion": "09_Edificios",
+      "posicion": [
+        77.014,
+        -60.604,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -128.2
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Edificio_A3_09",
+      "variante": "Edificio_Moderno_03",
+      "coleccion": "09_Edificios",
+      "posicion": [
+        60.604,
+        -77.014,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -141.8
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Edificio_A3_10",
+      "variante": "Edificio_Moderno_04",
+      "coleccion": "09_Edificios",
+      "posicion": [
+        40.7955,
+        -89.1051,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -155.4
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Edificio_A3_11",
+      "variante": "Edificio_Moderno_05",
+      "coleccion": "09_Edificios",
+      "posicion": [
+        18.6993,
+        -96.1995,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -169.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Edificio_A3_12",
+      "variante": "Edificio_Moderno_06",
+      "coleccion": "09_Edificios",
+      "posicion": [
+        -18.6993,
+        -96.1995,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -191.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Edificio_A3_13",
+      "variante": "Edificio_Moderno_01",
+      "coleccion": "09_Edificios",
+      "posicion": [
+        -40.7955,
+        -89.1051,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -204.6
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Edificio_A3_14",
+      "variante": "Edificio_Moderno_02",
+      "coleccion": "09_Edificios",
+      "posicion": [
+        -60.604,
+        -77.014,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -218.2
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Edificio_A3_15",
+      "variante": "Edificio_Moderno_03",
+      "coleccion": "09_Edificios",
+      "posicion": [
+        -77.014,
+        -60.604,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -231.8
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Edificio_A3_16",
+      "variante": "Edificio_Moderno_04",
+      "coleccion": "09_Edificios",
+      "posicion": [
+        -89.1051,
+        -40.7955,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -245.4
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Edificio_A3_17",
+      "variante": "Edificio_Moderno_05",
+      "coleccion": "09_Edificios",
+      "posicion": [
+        -96.1995,
+        -18.6993,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -259.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Edificio_A3_18",
+      "variante": "Edificio_Moderno_06",
+      "coleccion": "09_Edificios",
+      "posicion": [
+        -96.1995,
+        18.6993,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -281.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Edificio_A3_19",
+      "variante": "Edificio_Moderno_01",
+      "coleccion": "09_Edificios",
+      "posicion": [
+        -89.4403,
+        40.0554,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -294.12
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Edificio_A3_20",
+      "variante": "Edificio_Moderno_02",
+      "coleccion": "09_Edificios",
+      "posicion": [
+        -78.0082,
+        59.3188,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -307.25
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Edificio_A3_21",
+      "variante": "Edificio_Moderno_03",
+      "coleccion": "09_Edificios",
+      "posicion": [
+        -62.5005,
+        75.483,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -320.37
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Edificio_A3_22",
+      "variante": "Edificio_Moderno_04",
+      "coleccion": "09_Edificios",
+      "posicion": [
+        -43.7274,
+        87.7036,
+        0.04
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        -333.5
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "nombre": "Catedral_de_Huancayo",
+      "variante": "Catedral_Huancayo_01_Estructura",
+      "coleccion": "11_Catedral_Enlazada",
+      "posicion": [
+        0.0,
+        98.0,
+        0.0
+      ],
+      "rotacion_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "escala": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ]
+}

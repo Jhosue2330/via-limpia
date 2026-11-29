@@ -691,3 +691,20 @@ Botón "MI PARQUE WANKA" en el menú. Un parque 3D aparte donde se plantan
                - De noche la fachada se ilumina en tono cálido y los vitrales se encienden.
                - En el parque la niebla se aleja (Atmosphere.FogScale = 1.45) para que se vea nítida.
                - Capturas: referencias/parque/p13-p15 (día, atardecer y noche).
+2026-11-28 - Claude - PARQUE COMPLETO DE BLENDER EN EL JUEGO (modelado por Alejandro con Antigravity):
+               - Proyecto de Blender copiado en blender/parque_wanka/ (.blend, scripts, renders,
+                 referencias y JSON). Original: ~/.gemini/antigravity/scratch/parque_wanka.
+               - Conversión: ViaLimpia/Tools/parque_a_unity.py (no modifica el .blend). Hornea los
+                 materiales procedurales en 9 texturas (suelo, calles, ciudad, fondo, mobiliario,
+                 vegetación, ladrillo, andinas, edificios) y exporta cada malla una sola vez.
+                 Se puede hornear un solo grupo pasando su nombre como último argumento.
+               - En el juego: Assets/Resources/Parque/ (FBX, PNG y parque_layout.json con las
+                 posiciones) cargado por Park/ParkModel.cs. Reemplaza suelo, pileta, caminos,
+                 mobiliario, vegetación, calles, casas, edificios, vehículos y cerros; incluye las
+                 letras HUANCAYO y el arco. Si faltan los archivos vuelve el parque procedural.
+               - Los árboles (8 especies × 5 etapas) en Resources/Arboles ahora son los del
+                 parque nuevo. La Catedral sigue siendo la de Resources/Catedral.
+               - Ventanas, faroles y letras se encienden al atardecer y de noche
+                 (material FX/Emisivo).
+               - Probado en Unity: capturas referencias/parque/p00-p23 (día, atardecer, noche).
+               - Pendiente: volver a compilar la versión WebGL (todavía no incluye el parque).

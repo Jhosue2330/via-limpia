@@ -119,6 +119,7 @@ namespace ViaLimpia.Park
             foreach (var l in _lampLights) if (l != null) l.enabled = lampsOn;
             if (_stars != null) _stars.enabled = night;
             ParkCity.SetNight(lampsOn);
+            ParkModel.SetTime(t);
             if (_butterflies != null) { var e = _butterflies.emission; e.rateOverTime = night ? 0f : 3f; }
             if (_fireflies != null) { var e = _fireflies.emission; e.rateOverTime = night ? 18f : 0f; }
             Color far, near;
@@ -359,26 +360,10 @@ namespace ViaLimpia.Park
             var bulbBase = Resources.Load<Material>("FX/Foco");
             _bulb = bulbBase != null ? new Material(bulbBase) : M(Color.white);
 
-            // Suelo: pradera grande + césped del parque.
-            Disc("Pradera", 160f, 40, -0.05f, meadow, 0f);
-            Disc("Cesped", 24f, 36, 0f, grass, 0f);
-
-            // Plaza central con pileta.
-            Prim(PrimitiveType.Cylinder, "Plaza", new Vector3(0f, 0.03f, 0f), new Vector3(9f, 0.03f, 9f), stone, false);
-            Prim(PrimitiveType.Cylinder, "BordePileta", new Vector3(0f, 0.35f, 0f), new Vector3(4.6f, 0.35f, 4.6f), stoneDark, true);
-            Prim(PrimitiveType.Cylinder, "Agua", new Vector3(0f, 0.62f, 0f), new Vector3(4.1f, 0.05f, 4.1f), water, false);
-            Prim(PrimitiveType.Cylinder, "Columna", new Vector3(0f, 1.3f, 0f), new Vector3(0.6f, 0.8f, 0.6f), stoneDark, true);
-            Prim(PrimitiveType.Cylinder, "Copa", new Vector3(0f, 2.15f, 0f), new Vector3(1.8f, 0.12f, 1.8f), stone, true);
-
-            // Caminos de piedra hacia los 4 lados.
-            for (int i = 0; i < 4; i++)
-            {
-                var rot = Quaternion.Euler(0f, i * 90f, 0f);
-                var path = Prim(PrimitiveType.Cube, "Camino" + i, rot * new Vector3(0f, 0.02f, 21.5f), new Vector3(2.6f, 0.04f, 34f), stone, false);
-                path.transform.localRotation = rot;
-            }
-            // Anillo de camino alrededor de las parcelas.
-            Ring("AnilloCamino", PlotRadius + 3.4f, 1.4f, 0.025f, stone);
+            // Parque y ciudad modelados en Blender (Resources/Parque). Si no están, se arma la versión procedural.
+            bool model = ParkModel.Build(_root);
+            if (!model)
+                BuildProceduralGround(grass, meadow, stone, stoneDark, water);
 
             // Parcelas.
             for (int i = 0; i < ParkSave.PlotCount; i++)
@@ -394,9 +379,12 @@ namespace ViaLimpia.Park
                 col.center = new Vector3(0f, 1.5f, 0f);
                 col.size = new Vector3(3.4f, 3f, 3.4f);
 
-                var mound = Prim(PrimitiveType.Cylinder, "Tierra", Vector3.zero, new Vector3(3f, 0.1f, 3f), soil, false, plot);
-                mound.transform.localPosition = new Vector3(0f, 0.08f, 0f);
-                Ring("Borde", 1.6f, 0.22f, 0.12f, wood, plot);
+                if (!model) // el modelo de Blender ya trae la tierra y el borde de madera de cada parcela
+                {
+                    var mound = Prim(PrimitiveType.Cylinder, "Tierra", Vector3.zero, new Vector3(3f, 0.1f, 3f), soil, false, plot);
+                    mound.transform.localPosition = new Vector3(0f, 0.08f, 0f);
+                    Ring("Borde", 1.6f, 0.22f, 0.12f, wood, plot);
+                }
 
                 // Marcador "+" para parcelas libres.
                 var marker = new GameObject("Marcador");
@@ -421,7 +409,53 @@ namespace ViaLimpia.Park
             _selectRing = Ring("Seleccion", 1.95f, 0.18f, 0.06f, _bulb);
             _selectRing.SetActive(false);
 
-            // Bancas, faroles, flores y rocas.
+            if (model)
+            {
+                // Luces de los faroles del parque, en los focos del modelo.
+                foreach (var p in ParkModel.ParkLamps) LampLight(_root, p);
+                Mountains(false);
+                ParkCity.BuildCathedralOnly(_root);
+            }
+            else
+            {
+                BuildProceduralProps(wood, metal, stoneDark);
+                Mountains(true);
+                ParkCity.Build(_root);
+            }
+            Particles();
+
+            SetLayerRecursive(_root.gameObject, ParkLayer);
+            _root.gameObject.SetActive(false);
+        }
+
+        /// <summary>Suelo, plaza, pileta y caminos hechos con primitivas (si no está el modelo de Blender).</summary>
+        private void BuildProceduralGround(Material grass, Material meadow, Material stone, Material stoneDark, Material water)
+        {
+            // Suelo: pradera grande + césped del parque.
+            Disc("Pradera", 160f, 40, -0.05f, meadow, 0f);
+            Disc("Cesped", 24f, 36, 0f, grass, 0f);
+
+            // Plaza central con pileta.
+            Prim(PrimitiveType.Cylinder, "Plaza", new Vector3(0f, 0.03f, 0f), new Vector3(9f, 0.03f, 9f), stone, false);
+            Prim(PrimitiveType.Cylinder, "BordePileta", new Vector3(0f, 0.35f, 0f), new Vector3(4.6f, 0.35f, 4.6f), stoneDark, true);
+            Prim(PrimitiveType.Cylinder, "Agua", new Vector3(0f, 0.62f, 0f), new Vector3(4.1f, 0.05f, 4.1f), water, false);
+            Prim(PrimitiveType.Cylinder, "Columna", new Vector3(0f, 1.3f, 0f), new Vector3(0.6f, 0.8f, 0.6f), stoneDark, true);
+            Prim(PrimitiveType.Cylinder, "Copa", new Vector3(0f, 2.15f, 0f), new Vector3(1.8f, 0.12f, 1.8f), stone, true);
+
+            // Caminos de piedra hacia los 4 lados.
+            for (int i = 0; i < 4; i++)
+            {
+                var rot = Quaternion.Euler(0f, i * 90f, 0f);
+                var path = Prim(PrimitiveType.Cube, "Camino" + i, rot * new Vector3(0f, 0.02f, 21.5f), new Vector3(2.6f, 0.04f, 34f), stone, false);
+                path.transform.localRotation = rot;
+            }
+            // Anillo de camino alrededor de las parcelas.
+            Ring("AnilloCamino", PlotRadius + 3.4f, 1.4f, 0.025f, stone);
+        }
+
+        /// <summary>Bancas, faroles, banderines, flores, rocas y bosque de fondo hechos con primitivas.</summary>
+        private void BuildProceduralProps(Material wood, Material metal, Material stoneDark)
+        {
             for (int i = 0; i < 4; i++)
             {
                 float a = (45f + i * 90f) * Mathf.Deg2Rad;
@@ -441,12 +475,6 @@ namespace ViaLimpia.Park
             Flowerbeds();
             Rocks(stoneDark);
             DistantTrees();
-            Mountains();
-            ParkCity.Build(_root);
-            Particles();
-
-            SetLayerRecursive(_root.gameObject, ParkLayer);
-            _root.gameObject.SetActive(false);
         }
 
         private static void SetLayerRecursive(GameObject go, int layer)
@@ -557,9 +585,15 @@ namespace ViaLimpia.Park
             Prim(PrimitiveType.Cylinder, "Poste", new Vector3(0f, 2.3f, 0f), new Vector3(0.14f, 2.3f, 0.14f), metal, true, l);
             Prim(PrimitiveType.Sphere, "Foco", new Vector3(0f, 4.75f, 0f), new Vector3(0.55f, 0.55f, 0.55f), _bulb, false, l);
             Prim(PrimitiveType.Cylinder, "Sombrero", new Vector3(0f, 5.05f, 0f), new Vector3(0.7f, 0.05f, 0.7f), metal, false, l);
+            LampLight(l, new Vector3(0f, 4.4f, 0f));
+        }
+
+        /// <summary>Luz puntual cálida de un farol (se enciende al atardecer y de noche).</summary>
+        private void LampLight(Transform parent, Vector3 localPos)
+        {
             var lightGo = new GameObject("Luz");
-            lightGo.transform.SetParent(l, false);
-            lightGo.transform.localPosition = new Vector3(0f, 4.4f, 0f);
+            lightGo.transform.SetParent(parent, false);
+            lightGo.transform.localPosition = localPos;
             var light = lightGo.AddComponent<Light>();
             light.type = LightType.Point;
             light.range = 13f;
@@ -665,12 +699,14 @@ namespace ViaLimpia.Park
             }
         }
 
-        private void Mountains()
+        private void Mountains(bool procedural)
         {
             var baseMat = Resources.Load<Material>("FX/Montana");
-            if (baseMat == null) return;
-            _mountains.Add(RingMountains("Cordillera", 280f, 32f, 100f, 77, new Material(baseMat), true));
-            _mountains.Add(RingMountains("Cerros", 175f, 9f, 28f, 31, new Material(baseMat), false));
+            if (procedural && baseMat != null)
+            {
+                _mountains.Add(RingMountains("Cordillera", 280f, 32f, 100f, 77, new Material(baseMat), true));
+                _mountains.Add(RingMountains("Cerros", 175f, 9f, 28f, 31, new Material(baseMat), false));
+            }
             Stars();
         }
 
@@ -760,7 +796,7 @@ namespace ViaLimpia.Park
             var alpha = Resources.Load<Material>("FX/ParticulaAlpha");
             if (add == null || alpha == null) return;
 
-            _fountain = MakePS("Pileta", alpha, new Vector3(0f, 2.3f, 0f), 1.2f, 4.5f, 0.18f, 1.3f, 60f);
+            _fountain = MakePS("Pileta", alpha, new Vector3(0f, ParkModel.Loaded ? ParkModel.FountainTop : 2.3f, 0f), 1.2f, 4.5f, 0.18f, 1.3f, 60f);
             var fm = _fountain.main; fm.startColor = new Color(0.75f, 0.9f, 1f, 0.75f);
             var fs = _fountain.shape; fs.shapeType = ParticleSystemShapeType.Cone; fs.angle = 22f; fs.radius = 0.15f;
             _fountain.transform.localRotation = Quaternion.Euler(-90f, 0f, 0f);

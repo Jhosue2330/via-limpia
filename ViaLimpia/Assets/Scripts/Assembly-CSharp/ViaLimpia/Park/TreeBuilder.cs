@@ -102,6 +102,13 @@ namespace ViaLimpia.Park
         {
             if (src == null) return Mat(Color.gray);
             if (s_remap.TryGetValue(src, out var m) && m != null) return m;
+            // Árboles del parque de Blender: textura horneada del atlas de vegetación.
+            if (src.name.StartsWith("PQ_"))
+            {
+                m = ParkModel.Mat(src.name);
+                s_remap[src] = m;
+                return m;
+            }
             Color c = src.HasProperty("_BaseColor") ? src.GetColor("_BaseColor") : Color.gray;
             string n = src.name.Replace(" (Instance)", "");
             int u = n.LastIndexOf('_');

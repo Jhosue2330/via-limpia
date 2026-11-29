@@ -52,6 +52,16 @@ namespace ViaLimpia.Park
             Cathedral(city, 98f);
         }
 
+        /// <summary>Solo la Catedral (cuando la ciudad viene del modelo de Blender de Resources/Parque).</summary>
+        public static void BuildCathedralOnly(Transform root)
+        {
+            s_lit = Resources.Load<Material>("FX/Poste");
+            var city = new GameObject("Ciudad").transform;
+            city.SetParent(root, false);
+            Cathedral(city, 98f);
+            SetNight(false);
+        }
+
         /// <summary>De noche: ventanas encendidas y farolas brillantes.</summary>
         public static void SetNight(bool night)
         {
@@ -342,7 +352,9 @@ namespace ViaLimpia.Park
             go.transform.localPosition = Vector3.zero;
             go.transform.localRotation = Quaternion.identity;
 
-            s_cathedralBody = new Material(s_lit) { name = "CatedralHorneada" };
+            // Material Lit con emisión (FX/Emisivo) para que la variante con _EMISSION se incluya en el build.
+            var emisivo = Resources.Load<Material>("FX/Emisivo");
+            s_cathedralBody = new Material(emisivo != null ? emisivo : s_lit) { name = "CatedralHorneada" };
             s_cathedralBody.SetTexture("_BaseMap", tex);
             s_cathedralBody.SetColor("_BaseColor", Color.white);
             s_cathedralBody.SetFloat("_Smoothness", 0.12f);

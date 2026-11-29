@@ -1,0 +1,205 @@
+{
+  "proyecto": "Mi Parque Wanka — Huancayo, Perú",
+  "altitud_ref_m": 3259,
+  "modos": {
+    "dia": {
+      "descripcion": "Mañana andina luminosa de Huancayo (3,259 msnm) con cielo azul profundo y sombras nítidas",
+      "sol": {
+        "color_rgb": [
+          1.0,
+          0.96,
+          0.88
+        ],
+        "intensidad_w_m2": 4.8,
+        "elevacion_deg": 42.0,
+        "azimut_deg": 130.0,
+        "angulo_disco_deg": 0.65
+      },
+      "cielo": {
+        "color_arriba_rgb": [
+          0.055,
+          0.24,
+          0.72
+        ],
+        "color_medio_rgb": [
+          0.24,
+          0.54,
+          0.9
+        ],
+        "color_horizonte_rgb": [
+          0.66,
+          0.82,
+          0.96
+        ],
+        "intensidad_ambiental": 1.15,
+        "estrellas": false
+      },
+      "niebla": {
+        "color_rgb": [
+          0.68,
+          0.8,
+          0.94
+        ],
+        "inicio_m": 150.0,
+        "fin_m": 420.0,
+        "densidad": 0.0012
+      },
+      "emisivos": {
+        "faroles_color_rgb": [
+          1.0,
+          0.85,
+          0.52
+        ],
+        "faroles_emision": 0.4,
+        "faroles_luz_w": 0.0,
+        "ventanas_color_rgb": [
+          1.0,
+          0.78,
+          0.44
+        ],
+        "ventanas_emision": 0.0,
+        "letras_color_rgb": [
+          1.0,
+          0.9,
+          0.62
+        ],
+        "letras_emision": 0.35,
+        "catedral_uplights_w": 0.0
+      },
+      "exposicion_ev": -0.25
+    },
+    "atardecer": {
+      "descripcion": "Atardecer andino cálido naranja/rosado con luces del parque comenzando a encenderse",
+      "sol": {
+        "color_rgb": [
+          1.0,
+          0.56,
+          0.26
+        ],
+        "intensidad_w_m2": 3.4,
+        "elevacion_deg": 11.5,
+        "azimut_deg": 252.0,
+        "angulo_disco_deg": 1.4
+      },
+      "cielo": {
+        "color_arriba_rgb": [
+          0.14,
+          0.16,
+          0.4
+        ],
+        "color_medio_rgb": [
+          0.76,
+          0.34,
+          0.42
+        ],
+        "color_horizonte_rgb": [
+          0.99,
+          0.5,
+          0.2
+        ],
+        "intensidad_ambiental": 0.85,
+        "estrellas": false
+      },
+      "niebla": {
+        "color_rgb": [
+          0.92,
+          0.54,
+          0.36
+        ],
+        "inicio_m": 120.0,
+        "fin_m": 380.0,
+        "densidad": 0.002
+      },
+      "emisivos": {
+        "faroles_color_rgb": [
+          1.0,
+          0.78,
+          0.38
+        ],
+        "faroles_emision": 9.0,
+        "faroles_luz_w": 240.0,
+        "ventanas_color_rgb": [
+          1.0,
+          0.76,
+          0.4
+        ],
+        "ventanas_emision": 2.2,
+        "letras_color_rgb": [
+          1.0,
+          0.86,
+          0.5
+        ],
+        "letras_emision": 5.5,
+        "catedral_uplights_w": 6000.0
+      },
+      "exposicion_ev": -0.15
+    },
+    "noche": {
+      "descripcion": "Noche estrellada andina con faroles, ventanas, letras HUANCAYO y Catedral iluminada",
+      "sol": {
+        "color_rgb": [
+          0.48,
+          0.62,
+          0.95
+        ],
+        "intensidad_w_m2": 0.25,
+        "elevacion_deg": 38.0,
+        "azimut_deg": 215.0,
+        "angulo_disco_deg": 1.2,
+        "nota": "Luz de luna suave azulada"
+      },
+      "cielo": {
+        "color_arriba_rgb": [
+          0.008,
+          0.015,
+          0.052
+        ],
+        "color_medio_rgb": [
+          0.018,
+          0.034,
+          0.095
+        ],
+        "color_horizonte_rgb": [
+          0.045,
+          0.072,
+          0.155
+        ],
+        "intensidad_ambiental": 0.45,
+        "estrellas": true
+      },
+      "niebla": {
+        "color_rgb": [
+          0.03,
+          0.05,
+          0.11
+        ],
+        "inicio_m": 110.0,
+        "fin_m": 360.0,
+        "densidad": 0.0022
+      },
+      "emisivos": {
+        "faroles_color_rgb": [
+          1.0,
+          0.76,
+          0.36
+        ],
+        "faroles_emision": 26.0,
+        "faroles_luz_w": 950.0,
+        "ventanas_color_rgb": [
+          1.0,
+          0.76,
+          0.38
+        ],
+        "ventanas_emision": 5.8,
+        "letras_color_rgb": [
+          1.0,
+          0.88,
+          0.54
+        ],
+        "letras_emision": 14.0,
+        "catedral_uplights_w": 28000.0
+      },
+      "exposicion_ev": 0.45
+    }
+  }
+}

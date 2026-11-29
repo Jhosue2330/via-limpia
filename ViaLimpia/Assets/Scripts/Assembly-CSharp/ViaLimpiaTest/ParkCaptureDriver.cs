@@ -56,6 +56,39 @@ namespace ViaLimpia.Testing
             typeof(ParkManager).GetField("_distT", flags).SetValue(pm, 40f);
             yield return new WaitForSecondsRealtime(2.5f);
             Shot("p16_parque_noche", cam);
+            // De día: las letras HUANCAYO, el arco de entrada (sur) y una vista aérea.
+            typeof(ParkManager).GetMethod("SetTime", flags).Invoke(pm, new object[] { ViaLimpia.TimeOfDay.Dia });
+            float[,] views = { { 45f, 12f, 40f }, { 180f, 16f, 44f }, { 20f, 55f, 46f } };
+            string[] viewNames = { "p17_letras_huancayo", "p18_arco_sur", "p19_aerea" };
+            for (int v = 0; v < viewNames.Length; v++)
+            {
+                typeof(ParkManager).GetField("_yawT", flags).SetValue(pm, views[v, 0]);
+                typeof(ParkManager).GetField("_pitchT", flags).SetValue(pm, views[v, 1]);
+                typeof(ParkManager).GetField("_distT", flags).SetValue(pm, views[v, 2]);
+                yield return new WaitForSecondsRealtime(2.8f);
+                Shot(viewNames[v], cam);
+            }
+            // Acercamientos: letras HUANCAYO y fachadas de las casas (de día), letras de noche.
+            var focus = typeof(ParkManager).GetField("_focusT", flags);
+            var origin = new Vector3(5000f, 0f, 0f);
+            float[][] close =
+            {
+                new[] { 22.6f, 22.6f, 45f, 17f, 15f },
+                new[] { 13.5f, 50.2f, 15f, 10f, 22f },
+                new[] { -50f, -14f, 255f, 10f, 24f },
+                new[] { 22.6f, 22.6f, 45f, 17f, 15f },
+            };
+            string[] closeNames = { "p20_letras_cerca", "p21_casas_norte", "p22_casas_oeste", "p23_letras_noche" };
+            for (int v = 0; v < closeNames.Length; v++)
+            {
+                if (v == 3) typeof(ParkManager).GetMethod("SetTime", flags).Invoke(pm, new object[] { ViaLimpia.TimeOfDay.Noche });
+                focus.SetValue(pm, origin + new Vector3(close[v][0], 0f, close[v][1]));
+                typeof(ParkManager).GetField("_yawT", flags).SetValue(pm, close[v][2]);
+                typeof(ParkManager).GetField("_pitchT", flags).SetValue(pm, close[v][3]);
+                typeof(ParkManager).GetField("_distT", flags).SetValue(pm, close[v][4]);
+                yield return new WaitForSecondsRealtime(3.5f);
+                Shot(closeNames[v], cam);
+            }
             SubwaySurfers.UI.UIManager.Instance.ClosePark();
             AutoTestDriver.Done = true;
         }
