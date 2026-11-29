@@ -31,6 +31,68 @@ namespace ViaLimpia.Testing
             yield return new WaitForSecondsRealtime(2.5f);
             var pm = ParkManager.Instance;
             var cam = pm.GetComponentInChildren<Camera>();
+            // Piru en el parque: entrada, Vivero, compra, carga, plantado y riego.
+            var piru = pm.Player;
+            ParkPlayer.ClearCarried();
+            var freePlot = ParkSave.At(6);
+            Shot("w01_entrada", cam);
+            var stall = ParkStall.Position;
+            piru.DebugPlace(stall + new Vector3(2.3f, 0f, 0.3f), 270f, 300f);
+            yield return new WaitForSecondsRealtime(1.5f);
+            Shot("w02_vivero", cam);
+            var flagsUi = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+            var ui = SubwaySurfers.UI.UIManager.Instance;
+            ParkSave.Remove(freePlot);   // la tienda solo abre si hay una parcela libre
+            pm.RefreshAll(false);
+            ui.OpenViveroFromStall();
+            yield return new WaitForSecondsRealtime(1f);
+            Shot("w03_comprar", cam);
+            // La tienda con pocas monedas, para ver los botones bloqueados.
+            int saldo = gm.TotalCoins;
+            gm.TrySpendCoins(saldo - 200);
+            yield return new WaitForSecondsRealtime(1f);
+            Shot("w10_tienda_pocas_monedas", cam);
+            gm.AddTotalCoins(saldo - 200);
+            yield return new WaitForSecondsRealtime(0.7f);
+            typeof(SubwaySurfers.UI.UIManager).GetMethod("BuyAndPlant", flagsUi).Invoke(ui, new object[] { 1 });
+            yield return new WaitForSecondsRealtime(1f);
+            piru.DebugPlace(new Vector3(0f, 0f, -22f), 0f, 25f);
+            yield return new WaitForSecondsRealtime(1.5f);
+            Shot("w04_cargando", cam);
+            // De día, vista de frente: cargando la maceta y agachado.
+            var setTime = typeof(ParkManager).GetMethod("SetTime", flagsUi);
+            setTime.Invoke(pm, new object[] { ViaLimpia.TimeOfDay.Dia });
+            piru.DebugPlace(new Vector3(0f, 0f, -22f), 180f, 20f);
+            yield return new WaitForSecondsRealtime(2.5f);
+            Shot("w08_frente_cargando", cam);
+            piru.DebugPlace(new Vector3(0f, 0f, -22f), 180f, 55f, 1f);
+            yield return new WaitForSecondsRealtime(1f);
+            Shot("w09_agachado", cam);
+            piru.DebugPlace(new Vector3(0f, 0f, -22f), 0f, 0f);
+            setTime.Invoke(pm, new object[] { ViaLimpia.TimeOfDay.Noche });
+            ParkSave.Remove(freePlot);
+            pm.RefreshAll(false);
+            var plotPos = ParkManager.PlotPosition(6);
+            piru.DebugPlace(plotPos * 1.16f, Mathf.Atan2(-plotPos.x, -plotPos.z) * Mathf.Rad2Deg, Mathf.Atan2(-plotPos.x, -plotPos.z) * Mathf.Rad2Deg + 50f);
+            yield return new WaitForSecondsRealtime(1.5f);
+            Shot("w05_parcela", cam);
+            Debug.Log("[AUTOTEST] accion en parcela: " + piru.Current + " (parcela " + piru.NearPlot + ")");
+            typeof(ParkPlayer).GetMethod("Use", flagsUi).Invoke(piru, null);
+            yield return new WaitForSecondsRealtime(0.6f);
+            Shot("w06_plantando", cam);
+            yield return new WaitForSecondsRealtime(2f);
+            Shot("w07_plantado", cam);
+            Debug.Log("[AUTOTEST] plantado: " + (ParkSave.At(6) != null ? ParkSave.At(6).species : "nada") + " accion: " + piru.Current);
+            piru.DebugPlace(Vector3.zero, 0f, 0f);
+            Debug.Log("[AUTOTEST] choque pileta, distancia al centro: " + new Vector2(piru.transform.localPosition.x, piru.transform.localPosition.z).magnitude);
+            // El resto de capturas usa la vista libre; se repone el árbol de la parcela.
+            ParkSave.Remove(ParkSave.At(6));
+            var back = ParkSave.Plant(6, all[6]);
+            back.bonusSeconds = back.TotalSeconds;
+            ParkSave.Save();
+            pm.SetWalkMode(false);
+            pm.RefreshAll(false);
+            yield return new WaitForSecondsRealtime(1.5f);
             Shot("p00_parque", cam);
             for (int i = 0; i < ParkSave.PlotCount; i++)
             {

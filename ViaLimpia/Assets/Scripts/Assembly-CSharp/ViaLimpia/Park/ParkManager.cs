@@ -50,6 +50,38 @@ namespace ViaLimpia.Park
         private float _checkTimer;
 
         public bool IsOpen => _open;
+
+        /// <summary>true: se controla a Piru; false: vista libre alrededor del parque (tecla Tab).</summary>
+        public bool WalkMode { get; private set; }
+        public ParkPlayer Player { get; private set; }
+
+        /// <summary>Posición de una parcela, local al parque.</summary>
+        public static Vector3 PlotPosition(int index)
+        {
+            float a = (15f + index * 30f) * Mathf.Deg2Rad;
+            return new Vector3(Mathf.Sin(a) * PlotRadius, 0f, Mathf.Cos(a) * PlotRadius);
+        }
+
+        public Vector3 PlotWorld(int index) => _plots[index].position;
+
+        /// <summary>Salpicadura al regar.</summary>
+        public void Splash(int plot)
+        {
+            if (_growBurst == null) return;
+            _growBurst.transform.position = _plots[plot].position + Vector3.up * 0.8f;
+            _growBurst.Emit(25);
+        }
+
+        public void SetWalkMode(bool walk)
+        {
+            WalkMode = walk && Player != null && Player.Ready;
+            if (Player != null) Player.gameObject.SetActive(WalkMode);
+            SelectPlot(-1);
+            if (!WalkMode) { _focus = _focusT = Origin; _yaw = _yawT = 20f; _pitch = _pitchT = 22f; _dist = _distT = 36f; }
+            _idle = 0f;
+            _dragging = false;
+            _cam.fieldOfView = WalkMode ? 58f : 50f;
+        }
         public int SelectedPlot { get; private set; } = -1;
 
         private void Awake() => Instance = this;
@@ -69,6 +101,8 @@ namespace ViaLimpia.Park
             _yaw = _yawT = 20f; _pitch = _pitchT = 22f; _dist = _distT = 36f;
             SelectedPlot = -1;
             if (_selectRing != null) _selectRing.SetActive(false);
+            if (Player != null) { Player.gameObject.SetActive(true); Player.ResetPosition(); }
+            SetWalkMode(true);
             var data = _cam.GetComponent<UniversalAdditionalCameraData>();
             if (data != null) data.renderPostProcessing = GameSettings.HighQuality;
         }
@@ -120,6 +154,7 @@ namespace ViaLimpia.Park
             if (_stars != null) _stars.enabled = night;
             ParkCity.SetNight(lampsOn);
             ParkModel.SetTime(t);
+            if (Player != null) Player.SetNight(lampsOn);
             if (_butterflies != null) { var e = _butterflies.emission; e.rateOverTime = night ? 0f : 3f; }
             if (_fireflies != null) { var e = _fireflies.emission; e.rateOverTime = night ? 18f : 0f; }
             Color far, near;
@@ -143,8 +178,18 @@ namespace ViaLimpia.Park
         {
             if (!_open || _cam == null) return;
             float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
-            HandleInput(dt);
-            UpdateCamera(dt);
+            if (Input.GetKeyDown(KeyCode.Tab)) SetWalkMode(!WalkMode);
+            if (WalkMode)
+            {
+                Player.Tick(dt);
+                // La ficha muestra la parcela que Piru tiene cerca.
+                if (Player.NearPlot != SelectedPlot) SelectPlot(Player.NearPlot);
+            }
+            else
+            {
+                HandleInput(dt);
+                UpdateCamera(dt);
+            }
 
             _checkTimer -= Time.unscaledDeltaTime;
             if (_checkTimer <= 0f)
@@ -244,7 +289,7 @@ namespace ViaLimpia.Park
                 _selectRing.SetActive(true);
                 _selectRing.transform.SetParent(_plots[index], false);
                 _selectRing.transform.localPosition = new Vector3(0f, 0.06f, 0f);
-                AudioManager.Instance?.Play(SfxType.Button, 0.5f);
+                if (!WalkMode) AudioManager.Instance?.Play(SfxType.Button, 0.5f);
             }
             else
             {
@@ -368,10 +413,9 @@ namespace ViaLimpia.Park
             // Parcelas.
             for (int i = 0; i < ParkSave.PlotCount; i++)
             {
-                float a = (15f + i * 30f) * Mathf.Deg2Rad;
                 var plot = new GameObject("Parcela" + (i + 1)).transform;
                 plot.SetParent(_root, false);
-                plot.localPosition = new Vector3(Mathf.Sin(a) * PlotRadius, 0f, Mathf.Cos(a) * PlotRadius);
+                plot.localPosition = PlotPosition(i);
                 plot.gameObject.layer = ParkLayer;
                 var tag = plot.gameObject.AddComponent<PlotTag>();
                 tag.Index = i;
@@ -423,8 +467,10 @@ namespace ViaLimpia.Park
                 ParkCity.Build(_root);
             }
             Particles();
+            ParkStall.Build(_root);
 
             SetLayerRecursive(_root.gameObject, ParkLayer);
+            Player = ParkPlayer.Create(this, _root, _cam);
             _root.gameObject.SetActive(false);
         }
 

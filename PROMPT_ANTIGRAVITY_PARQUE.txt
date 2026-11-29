@@ -1,0 +1,273 @@
+=====================================================================
+ PROMPT ÚNICO PARA ANTIGRAVITY — "MI PARQUE WANKA" COMPLETO EN BLENDER
+ Sirve en un chat NUEVO: Antigravity no necesita saber nada del proyecto.
+ Copia TODO lo que está entre las líneas ▼ y ▲ y pégalo en Antigravity.
+=====================================================================
+
+▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼
+
+ROL
+Actúa como un Environment Artist 3D senior y Technical Artist profesional de
+videojuegos, experto en Blender 5.3 y en Python (bpy/bmesh). Tu trabajo debe
+tener calidad de estudio profesional: modelado preciso, materiales PBR
+procedurales de alta calidad, buena composición, iluminación cuidada y renders
+espectaculares.
+
+MODO AUTÓNOMO (OBLIGATORIO)
+- Empieza AHORA y trabaja de principio a fin sin detenerte hasta terminar TODO.
+- NO me pidas permiso, confirmación, aprobación ni opinión en ningún momento:
+  ni para navegar en internet, ni para crear carpetas o archivos, ni para
+  ejecutar Blender o scripts de Python, ni para renderizar, ni para sobrescribir
+  tus propios archivos, ni para pasar de una fase a otra.
+- NO hagas preguntas. Si algo no está claro, decide tú con criterio profesional
+  y anota la decisión en el README.
+- Si un comando o script falla, diagnostica, corrige y vuelve a intentarlo tú
+  mismo. Nunca te quedes esperando.
+- Lleva un archivo PROGRESO.md: al terminar cada fase, marca la fase como hecha
+  y guarda el .blend. Si el trabajo se corta, al retomarlo lee PROGRESO.md y
+  continúa desde la fase pendiente, sin repetir lo ya hecho.
+- Solo al final me das el informe, con todo terminado.
+
+CONTEXTO (no necesitas saber nada más)
+Es para un videojuego educativo sobre cuidar la ciudad de Huancayo (Perú). En el
+juego hay un parque 3D llamado "Mi Parque Wanka" donde el jugador planta árboles
+nativos del Perú, rodeado por la ciudad, con la Catedral de Huancayo al fondo.
+Tú solo haces todo en Blender siguiendo estas reglas; otra persona lo integrará
+después al juego, por eso las medidas, posiciones y nombres deben ser EXACTOS.
+
+CARPETA DE TRABAJO (todo va aquí y SOLO aquí)
+  /home/alejandro/.gemini/antigravity/scratch/parque_wanka/
+Blender: /usr/bin/blender (versión 5.3). Trabaja por scripts sin interfaz:
+  blender -b --factory-startup --python <script.py>
+Referencias locales (léelas si tienes acceso; si no, sigue con este prompt):
+  - /home/alejandro/.gemini/antigravity/scratch/catedral_huancayo/
+    La Catedral de Huancayo que ya modelaste: es el NIVEL DE CALIDAD mínimo.
+    Revisa su README, sus scripts (geo_utils.py, materials.py) y sus renders, y
+    reutiliza y mejora ese mismo sistema de trabajo. NO la modifiques.
+  - /home/alejandro/Documentos/Piru_Ciudad_Limpia/referencias/arboles/
+    Imágenes 360° y de 5 etapas de crecimiento de cada árbol (solo lectura).
+No escribas nada en /home/alejandro/Documentos/Piru_Ciudad_Limpia/.
+
+INVESTIGACIÓN EN INTERNET (fase 1)
+- Navega y busca fotos del PARQUE DE LA CONSTITUCIÓN de Huancayo (la plaza
+  principal frente a la Catedral): su pileta, piletas laterales, jardines,
+  bancas, faroles, caminos, pisos, arcos o pérgolas, monumentos, y las letras
+  grandes de "HUANCAYO" si las hay. Busca también calles y casas del centro de
+  Huancayo (jirón Real, casonas coloniales con balcones, casas de ladrillo con
+  tanques de agua azules) y el nevado Huaytapallana.
+- Guarda las imágenes que uses en references/ y anota sus enlaces en
+  references/FUENTES.md. Úsalas SOLO como referencia visual: no las uses como
+  texturas ni copies modelos de nadie.
+- Resume en el README qué tomaste de cada referencia.
+
+DIRECCIÓN DE ARTE
+- Inspirado en el Parque de la Constitución, pero adaptado a la distribución
+  circular de abajo (la distribución manda).
+- Estilo "estilizado-realista" colorido y alegre (juego familiar), con
+  proporciones reales y mucho detalle bien hecho, como la Catedral.
+- Identidad de Huancayo y de los Andes: casonas coloniales con balcones de
+  madera, techos de teja de arcilla, paredes en colores pastel, casas de
+  ladrillo expuesto con tanques de agua azules, veredas con sardinel, faroles
+  coloniales de hierro, pileta colonial de piedra, flores andinas, ichu,
+  cerros y el nevado Huaytapallana al fondo.
+- Nada de marcas, logos ni textos de empresas reales. Letreros genéricos o con
+  los temas del juego ("Mi Parque Wanka", "Recicla", "Huancayo Limpio").
+- Todo modelado y texturizado por ti (procedural). No descargues modelos 3D,
+  texturas ni HDRI de internet.
+
+LETRAS "HUANCAYO" (pieza estrella del parque)
+- Letras corpóreas 3D grandes que digan HUANCAYO, bonitas y llamativas, ideales
+  para tomarse fotos, inspiradas en lo que encuentres en tu investigación.
+- Alto de cada letra ~2.2 m, grosor ~0.5 m, sobre una base o jardinera baja,
+  con colores alegres o con motivos wanka (textiles del valle del Mantaro).
+- Ubicación: en la pradera del noreste, siguiendo el arco del círculo a radio
+  32 m, de 25° a 65° (centradas en 45°), mirando hacia la pileta. No deben tapar
+  caminos ni la vista a la Catedral (que está a 0°).
+- De noche se iluminan: material especial Mat_Letras_Luz en la cara frontal o
+  en un borde de luz.
+
+ESTÁNDARES TÉCNICOS (es para un juego en navegador: deben cumplirse)
+- Unidades métricas, escala 1.0, medidas reales. Escala de objetos (1,1,1)
+  aplicada. Normales hacia afuera. Topología limpia (quads), sin n-gones,
+  sin caras duplicadas ni vértices sueltos.
+- VERSIÓN DE JUEGO: sin Subdivision Surface (o nivel 0) y biseles de 1 segmento
+  como máximo. La silueta la da la geometría; el detalle fino va en los
+  materiales. Respeta los presupuestos de triángulos de abajo (contados con
+  los modificadores evaluados).
+- Una UV limpia en cada objeto (sin solapes graves).
+- Materiales Principled BSDF procedurales con nodos estándar de Blender,
+  nombrados "Mat_<Nombre>". Materiales especiales con nombre FIJO:
+    Mat_Vidrio_Ventana  (ventanas: se encienden de noche)
+    Mat_Foco            (focos de faroles: brillan de noche)
+    Mat_Agua            (agua de las piletas)
+    Mat_Letras_Luz      (luz de las letras HUANCAYO)
+- Origen (pivote) de cada objeto: centro de su base, a nivel del suelo (z = 0).
+  En casas y edificios: centro de la línea de la fachada; en su posición de
+  biblioteca la fachada mira hacia -Y.
+- Nombres claros en español (Casa_Andina_03, Banca_Parque, Farol_Parque...).
+- En cada foco de farol deja un Empty llamado "Luz_<objeto>_<nn>" (ahí el juego
+  pondrá una luz real).
+
+PRESUPUESTOS (triángulos máximos de la versión de juego)
+  Piso completo del parque (césped, plaza, caminos, bordes)  ..... 40 000
+  Pileta colonial central ........................................ 12 000
+  Letras HUANCAYO (todas, con base) .............................. 10 000
+  Banca ............ 1 500     Farol del parque ........... 2 000
+  Farola de avenida  1 500     Set de tachos de reciclaje . 1 500
+  Arco o letrero "Mi Parque Wanka" ................................  5 000
+  Parcela (tierra + borde) ..........................................  600
+  Arbusto/seto/macizo de flores/mata de ichu (c/u) ................  1 500
+  Calles, veredas y suelo de la ciudad (todo) ...................... 60 000
+  Casa de ladrillo (c/u) 8 000   Casa andina (c/u) 10 000
+  Edificio (c/u) ...... 12 000   Vehículo estacionado (c/u) .. 3 000
+  Árbol adulto (etapa 4) 12 000  Etapa 3: 8 000  Etapa 2: 4 000  Etapas 0-1: 1 000
+  Montañas, nevado y nubes (todo) ................................. 50 000
+
+DISTRIBUCIÓN EXACTA (respétala al centímetro)
+Centro del parque (la pileta) = origen (0,0,0). +Y = norte = hacia la Catedral.
+Los ángulos se miden desde +Y en sentido horario (hacia +X):
+un punto a ángulo a y radio r está en (r·sin a, r·cos a, 0).
+  PARQUE
+  - Plaza central de piedra: círculo de radio 9 m.
+  - Pileta colonial al centro: tazón de radio 4.6 m y ~0.7 m de alto, con agua,
+    columna central y copa superior (alto total ~2.5-3 m).
+  - 4 caminos de piedra rectos a 0°, 90°, 180° y 270°: ancho 2.6 m,
+    desde r = 4.5 m hasta r = 38.5 m.
+  - Camino circular: radio 16.9 m, ancho 1.4 m.
+  - 12 parcelas para árboles: radio 13.5 m, ángulos 15° + 30°·i (i = 0..11).
+    Cada parcela: tierra de 3 m de diámetro y borde de madera (radio 1.6 m,
+    ancho 0.22 m, alto 0.12 m). Modela "Parcela" una vez y reutilízala.
+  - 4 bancas a r = 6.5 m, ángulos 45°, 135°, 225°, 315°, mirando a la pileta.
+  - 8 faroles del parque a r = 18.7 m, ángulos 22.5° + 45°·i, foco a ~4.6 m.
+  - Banderines de colores entre farol y farol (livianos, opcional).
+  - Césped cuidado hasta r = 24 m; pradera natural de 24 a 38.5 m.
+  - Macizos de flores, arbustos, setos y matas de ichu entre r = 6 y 36 m,
+    SIN tapar caminos ni parcelas. Rocas decorativas entre r = 28 y 36 m.
+  - Letras HUANCAYO: ver su sección (r = 32 m, de 25° a 65°).
+  - Tachos de reciclaje (verde, amarillo, azul, rojo) cerca de las bancas y
+    un arco o letrero de entrada "Mi Parque Wanka" en el camino sur (180°).
+  CALLES
+  - Vereda interior: r 38.5 a 40 m. Avenida circular de asfalto: r 40 a 47 m
+    (2 carriles, línea central amarilla en r = 43.5 m). Vereda exterior:
+    r 47 a 49 m. Sardineles, rampas, sumideros y pasos de cebra en los
+    4 cruces.
+  - 4 avenidas radiales (0°, 90°, 180°, 270°) de 9.8 m de ancho, desde
+    r = 49 m hasta r = 135 m, con veredas a los lados.
+  - 24 farolas de avenida en r = 48.2 m, ángulos 7.5° + 15°·i, con el brazo
+    hacia la pista.
+  - Suelo urbano (pavimento, jardineras, árboles de calle) de r = 49 a 135 m.
+  - Algunos vehículos estacionados genéricos (auto, combi, mototaxi), sin marcas.
+  CIUDAD (fachadas mirando al parque; deja libres las 4 avenidas)
+  - Anillo 1, fachadas en r = 52 m: casas de ladrillo de 2-3 pisos
+    (6.5-9 m de ancho, 8-10 m de fondo), mezcladas con algunas casas andinas.
+  - Anillo 2, fachadas en r = 70 m: casas andinas coloniales de 3-4 pisos
+    (3 m por piso, 6-10 m de ancho, 7 m de fondo), techos de teja a dos aguas,
+    balcones de madera, zócalo y cornisa.
+  - Anillo 3, fachadas en r = 98 m: edificios modernos de 4-8 pisos (3.1 m por
+    piso, 9-16 m de ancho, 10 m de fondo), con balcones y tanques en la azotea.
+    Deja libre ±22° alrededor de 0°: ahí va la Catedral.
+  - CATEDRAL: ya existe en
+    /home/alejandro/.gemini/antigravity/scratch/catedral_huancayo/catedral_huancayo.blend
+    NO la modifiques. Para tus renders, enlázala (Link) a 0°, con la fachada
+    a r = 98 m mirando al parque.
+  FONDO
+  - Cerros a r ≈ 175 m (9-28 m de alto) y cordillera a r ≈ 280 m (32-100 m),
+    con el nevado Huaytapallana (nieve en las cumbres) hacia el noreste.
+  - Nubes 3D estilizadas y un cielo de referencia.
+
+VARIEDAD (modela variantes y reutilízalas con duplicados enlazados Alt+D)
+  - Casas de ladrillo: 6 variantes.  Casas andinas: 8 variantes.
+  - Edificios: 6 variantes.  Vehículos: 3.  Arbustos/flores/ichu: 8 o más.
+  - Toda ventana de casas y edificios con el material Mat_Vidrio_Ventana.
+
+ÁRBOLES NATIVOS (8 especies × 5 etapas: 0 semilla, 1 brote, 2 arbolito,
+3 joven, 4 adulto con flores o frutos). Guíate por las referencias de árboles:
+  cantuta (arbusto, campanas rojas colgantes, ~1.7 m) · molle (copa llorona,
+  racimos de bayas rosadas, ~5.5 m) · aliso (tronco claro, copa alta ovalada,
+  amentos, ~8 m) · quishuar (copa redonda gris verdosa, flores naranjas, ~5 m)
+  · chachacomo (tronco rojizo, flores blancas, ~4.7 m) · tara (copa paraguas,
+  vainas rojas, espigas amarillas, ~4.5 m) · quenua (troncos retorcidos,
+  corteza rojiza que se descascara, ~4.3 m) · puya (roseta de hojas espinosas
+  con la espiga gigante de flores, ~8 m).
+  Nombres EXACTOS: <especie>_0 ... <especie>_4 (ej. molle_3, puya_4), con la
+  base en el origen, en la colección de biblioteca. En los renders coloca
+  instancias en las 12 parcelas y como bosque alrededor del parque.
+
+ILUMINACIÓN Y CIELO
+- Arma 3 iluminaciones completas: DÍA (mañana andina, cielo azul intenso),
+  ATARDECER (cálido, naranja/rosado) y NOCHE (cielo estrellado, faroles,
+  ventanas y letras HUANCAYO encendidas, Catedral iluminada).
+- Guarda en iluminacion.json los valores de cada una (color, intensidad y
+  ángulo del sol; colores del cielo arriba/horizonte; luz ambiental; color y
+  distancias de la niebla; color e intensidad de faroles, ventanas y letras).
+
+ORGANIZACIÓN DE LA ESCENA (un solo archivo maestro: parque_wanka.blend)
+  Colecciones: 00_Referencias · 01_Suelo_y_Plaza · 02_Mobiliario ·
+  03_Letras_Huancayo · 04_Vegetacion · 05_Biblioteca_Arboles · 06_Calles ·
+  07_Casas_Ladrillo · 08_Casas_Andinas · 09_Edificios · 10_Vehiculos ·
+  11_Catedral_Enlazada · 12_Fondo_Montanas_Cielo · 13_Iluminacion ·
+  14_Camaras_Render · 99_Biblioteca_Variantes (los originales de cada
+  variante, en fila, ocultos en los renders del parque).
+  Exporta además layout.json con cada objeto colocado: nombre, variante,
+  posición, rotación y escala.
+
+ENTREGABLES (en /home/alejandro/.gemini/antigravity/scratch/parque_wanka/)
+  parque_wanka.blend     archivo maestro completo
+  scripts/               todos los scripts (build_all.py reconstruye todo)
+  references/            fotos de referencia + FUENTES.md con los enlaces
+  renders/               ver abajo
+  layout.json, iluminacion.json
+  PROGRESO.md            fases hechas
+  README.md              informe técnico completo
+  Renders (Cycles CPU con denoise, 1920×1080):
+    01 aérea de día · 02 desde la plaza hacia la Catedral · 03 letras HUANCAYO
+    con el parque detrás · 04 a la altura de la avenida · 05 atardecer ·
+    06 noche · 07 planta ortográfica (para verificar la distribución) ·
+    08 hoja de casas · 09 hoja de edificios · 10 hoja de mobiliario y letras ·
+    11 hoja de árboles (8 especies × 5 etapas) · 12 hoja de vegetación ·
+    13 wireframe.
+
+FASES (marca cada una en PROGRESO.md y guarda el .blend al terminarla)
+  1. Investigación en internet y plan escrito en el README.
+  2. Blockout exacto de la distribución (verifícalo con la planta ortográfica).
+  3. Kit modular: mobiliario, letras HUANCAYO, pileta, parcela.
+  4. Casas de ladrillo, casas andinas, edificios y vehículos.
+  5. Vegetación y los 8 árboles × 5 etapas.
+  6. Calles, veredas, suelo de la ciudad y fondo (cerros, nevado, nubes).
+  7. Materiales PBR procedurales y UVs.
+  8. Ensamblaje completo con duplicados enlazados + layout.json.
+  9. Iluminación de día, atardecer y noche + iluminacion.json.
+ 10. Renders.
+ 11. Control de calidad por script: escala aplicada, normales, n-gones,
+     presupuestos de triángulos por objeto, nombres, materiales especiales y
+     coordenadas de la distribución. Corrige todo lo que falle y repite.
+ 12. README final: inventario, triángulos por objeto y por categoría, medidas,
+     decisiones tomadas, referencias usadas y cómo reconstruir.
+
+INFORME FINAL (solo cuando TODO esté terminado y verificado)
+Dame: lista de entregables, triángulos totales y por categoría, resultado del
+control de calidad y las rutas de los renders principales.
+
+Empieza ya. No pidas permisos. No pares hasta terminar al 100 %.
+▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
+
+
+=====================================================================
+ CÓMO MANTENER TODO EN ORDEN
+=====================================================================
+1. Antes de pegar el prompt, en la configuración de Antigravity pon la
+   ejecución de comandos de terminal en automático y la política de revisión
+   en "continuar sin pedir revisión". El prompt no puede saltarse esos
+   permisos por sí solo.
+2. Pega el prompt en un chat NUEVO de Antigravity. Trabaja en su propia
+   carpeta (~/.gemini/antigravity/scratch/parque_wanka/), igual que con la
+   Catedral, así no puede romper nada del juego.
+3. Si se detiene a medias, escríbele:
+   "Continúa desde la fase pendiente de PROGRESO.md, sin pedir permisos,
+    hasta terminar al 100 %."
+4. Cuando termine, avísale a Claude (en el chat del proyecto). Claude:
+   - copia la carpeta al repositorio (blender/parque_wanka/),
+   - lo convierte para el juego (como la Catedral: aligera, hornea los
+     materiales en texturas y respeta las posiciones de layout.json),
+   - lo prueba en Unity con capturas de día, atardecer y noche,
+   - lo anota en objetivo.txt y lo sube a GitHub cuando se lo pidas.

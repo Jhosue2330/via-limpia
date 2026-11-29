@@ -31,6 +31,16 @@ public class ViaLimpiaArbolesImport : AssetPostprocessor
     private void OnPreprocessTexture()
     {
         string path = assetPath.Replace('\\', '/');
+        if (path.Contains("/Resources/ui/vivero/"))
+        {
+            // Imágenes de la tienda: nítidas y sin deformar.
+            var ui = (TextureImporter)assetImporter;
+            ui.mipmapEnabled = false;
+            ui.npotScale = TextureImporterNPOTScale.None;
+            ui.wrapMode = UnityEngine.TextureWrapMode.Clamp;
+            ui.textureCompression = TextureImporterCompression.CompressedHQ;
+            return;
+        }
         bool cathedral = path.Contains("/Resources/Catedral/");
         bool park = path.Contains("/Resources/Parque/");
         if (!cathedral && !park) return;

@@ -98,6 +98,18 @@ for sp in SPECIES:
         assert prev == 'vegetacion'
 log("objetos colocados:", len(placed), "mallas únicas:", len(mesh_atlas))
 
+# Suelos y calles superpuestos casi a la misma altura: en el juego se alternaban al girar la
+# cámara y se veían parches negros (la capa de abajo queda a oscuras al hornear). Se separan.
+SUBIR = {'Caminos_Rectos_Piedra': 0.035, 'Avenidas_Radiales_y_Veredas': -0.008}
+for ob, _ in placed:
+    ob.location.z += SUBIR.get(ob.data.name, 0.0)
+pradera = bpy.data.meshes.get('Pradera_Natural')
+if pradera is not None:
+    for v in pradera.vertices:   # lomas más suaves: no deben atravesar los caminos
+        if v.co.z > -0.12:
+            v.co.z *= 0.2
+bpy.context.view_layer.update()
+
 # Nombres libres para los objetos de exportación (= nombre de la malla).
 for ob in list(bpy.data.objects):
     if ob.library is None:
@@ -332,7 +344,8 @@ def bake_atlas(a):
     ao = np.array(ao_img.pixels[:], dtype=np.float32).reshape(ao_size, ao_size, 4)[:, :, 0]
     ao = np.repeat(np.repeat(ao, 2, axis=0), 2, axis=1)[:size, :size]
     empty = (col[:, :, 0] > 0.99) & (col[:, :, 1] < 0.01) & (col[:, :, 2] > 0.99)
-    shade = 0.45 + 0.55 * np.clip(ao, 0.0, 1.0)
+    base = 0.62 if ATLAS[a][1] else 0.45     # en los suelos, sombras de contacto más suaves
+    shade = base + (1.0 - base) * np.clip(ao, 0.0, 1.0)
     col[:, :, 0:3] *= shade[:, :, None]
     if (~empty).any():
         mean = col[~empty][:, 0:3].mean(axis=0)

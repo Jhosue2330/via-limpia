@@ -24,8 +24,15 @@ namespace SubwaySurfers.UI
         private Text _pcWaterText;
         private Text _viveroInfo;
         private readonly Button[] _viveroBuy = new Button[PlantSpecies.All.Length];
+        private readonly Text[] _viveroBuyText = new Text[PlantSpecies.All.Length];
         private float _parkRefresh;
         private bool _parkSubscribed;
+        private Text _parkHelp, _parkPrompt;
+        private RectTransform _parkPromptBox, _viveroButton, _parkModeButton;
+        private Text _parkModeText;
+
+        private const string WalkHelp = "WASD caminar · Shift correr · Espacio saltar · C agacharse · E usar · Mouse girar · Tab vista libre";
+        private const string FreeHelp = "Arrastra para girar · Rueda para acercar · Clic en una parcela · Tab volver con Piru";
 
         private static readonly string[] StageNames = { "Semilla", "Brote", "Arbolito", "Árbol joven", "Árbol adulto" };
 
@@ -67,11 +74,32 @@ namespace SubwaySurfers.UI
 
             // Ayuda.
             var help = CreateRect("Ayuda", _parkPanel, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(20f, 16f), new Vector2(760f, 30f));
-            CreateText("Texto", help, "Arrastra para girar · Rueda para acercar · Clic en una parcela para plantar", 18, Color.white, TextAnchor.MiddleLeft, false);
+            _parkHelp = CreateText("Texto", help, WalkHelp, 18, Color.white, TextAnchor.MiddleLeft, false);
+
+            // Aviso de la tecla E (abajo al centro).
+            _parkPromptBox = CreateRect("Aviso", _parkPanel, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 162f), new Vector2(760f, 58f));
+            var pb = _parkPromptBox.gameObject.AddComponent<Image>();
+            pb.sprite = _roundSprite; pb.type = Image.Type.Sliced; pb.color = new Color(0f, 0f, 0f, 0.65f);
+            pb.raycastTarget = false;
+            _parkPrompt = CreateText("Texto", _parkPromptBox, "", 26, Color.white);
+            _parkPromptBox.gameObject.SetActive(false);
+
+            // Cambiar entre Piru y la vista libre.
+            var mode = CreateButton("Modo", _parkPanel, "VISTA LIBRE", Teal, () =>
+            {
+                var pm = ParkManager.Instance;
+                if (pm != null) pm.SetWalkMode(!pm.WalkMode);
+                UnityEngine.EventSystems.EventSystem.current?.SetSelectedGameObject(null);
+                RefreshParkUI();
+            }, 18);
+            _parkModeButton = (RectTransform)mode.transform;
+            SetAnchor(_parkModeButton, new Vector2(1f, 1f), new Vector2(-20f, -134f), new Vector2(230f, 44f));
+            _parkModeText = mode.GetComponentInChildren<Text>();
 
             // Botón Vivero.
             var vivero = CreateButton("Vivero", _parkPanel, "VIVERO", Green, () => OpenVivero(), 30);
             SetAnchor((RectTransform)vivero.transform, new Vector2(1f, 0f), new Vector2(-20f, 20f), new Vector2(240f, 76f));
+            _viveroButton = (RectTransform)vivero.transform;
 
             BuildParkCard();
             BuildVivero();
@@ -122,9 +150,9 @@ namespace SubwaySurfers.UI
 
         private void BuildVivero()
         {
-            _viveroPanel = CreateWindow("Vivero", "VIVERO DE PLANTAS NATIVAS", new Vector2(1120f, 640f));
+            _viveroPanel = CreateWindow("Vivero", "VIVERO DE PLANTAS NATIVAS", new Vector2(1200f, 704f));
             var card = Card(_viveroPanel);
-            var info = CreateRect("Info", card, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -70f), new Vector2(-40f, 30f));
+            var info = CreateRect("Info", card, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -66f), new Vector2(-40f, 28f));
             _viveroInfo = CreateText("Texto", info, "", 20, Yellow);
 
             for (int i = 0; i < PlantSpecies.All.Length; i++)
@@ -132,31 +160,40 @@ namespace SubwaySurfers.UI
                 var sp = PlantSpecies.All[i];
                 int col = i % 4, row = i / 4;
                 var c = CreateRect("Planta_" + sp.Id, card, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
-                    new Vector2(24f + col * 270f, -110f - row * 258f), new Vector2(256f, 244f));
+                    new Vector2(24f + col * 290f, -102f - row * 296f), new Vector2(282f, 286f));
                 var cbg = c.gameObject.AddComponent<Image>();
-                cbg.sprite = _roundSprite; cbg.type = Image.Type.Sliced; cbg.color = new Color(1f, 1f, 1f, 0.07f);
+                cbg.sprite = _roundSprite; cbg.type = Image.Type.Sliced; cbg.color = new Color(1f, 1f, 1f, 0.1f);
+                var line = c.gameObject.AddComponent<Outline>();
+                line.effectColor = new Color(0.55f, 1f, 0.55f, 0.45f); line.effectDistance = new Vector2(2f, -2f);
 
-                // Ícono: copa de la especie con un punto de su flor.
-                var icon = CreateRect("Icono", c, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -10f), new Vector2(76f, 76f));
-                var leaf = icon.gameObject.AddComponent<Image>();
-                leaf.sprite = _circleSprite; leaf.color = sp.Leaves;
-                var flower = CreateRect("Flor", icon, new Vector2(0.72f, 0.72f), new Vector2(0.72f, 0.72f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(26f, 26f));
-                var fl = flower.gameObject.AddComponent<Image>();
-                fl.sprite = _circleSprite; fl.color = sp.Flower;
-                var trunk = CreateRect("Tronco", icon, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 1f), new Vector2(0f, 6f), new Vector2(10f, 18f));
-                trunk.gameObject.AddComponent<Image>().color = sp.Trunk;
+                // Imagen del árbol adulto (Resources/ui/vivero/<especie>.png).
+                var picture = CreateRect("Imagen", c, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -7f), new Vector2(268f, 167f));
+                var raw = picture.gameObject.AddComponent<RawImage>();
+                raw.texture = Resources.Load<Texture2D>("ui/vivero/" + sp.Id);
+                raw.color = raw.texture != null ? Color.white : sp.Leaves;
+                raw.raycastTarget = false;
 
-                CreateText("Nombre", CreateRect("N", c, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -92f), new Vector2(-10f, 32f)), sp.Name, 24, Color.white);
-                CreateText("Crece", CreateRect("G", c, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -124f), new Vector2(-10f, 24f)),
-                    "Crece en " + PlantSpecies.FormatHours(sp.GrowHours), 17, new Color(0.75f, 0.9f, 1f), TextAnchor.MiddleCenter, false);
-                CreateText("Precio", CreateRect("P", c, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -150f), new Vector2(-10f, 26f)),
-                    sp.Price + " monedas", 20, Yellow);
+                // Precio en una etiqueta sobre la imagen.
+                var tag = CreateRect("Precio", picture, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-6f, -6f), new Vector2(86f, 32f));
+                var tagBg = tag.gameObject.AddComponent<Image>();
+                tagBg.sprite = _roundSprite; tagBg.type = Image.Type.Sliced; tagBg.color = new Color(0f, 0f, 0f, 0.72f);
+                var bag = CreateImage("Icono", tag, Green, _bagSprite, false);
+                SetAnchor(bag.rectTransform, new Vector2(0f, 0.5f), new Vector2(6f, 0f), new Vector2(22f, 22f));
+                bag.rectTransform.pivot = new Vector2(0f, 0.5f);
+                var price = CreateText("Valor", tag, sp.Price.ToString(), 20, Yellow, TextAnchor.MiddleRight);
+                price.rectTransform.offsetMax = new Vector2(-10f, 0f);
+
+                CreateText("Nombre", CreateRect("N", c, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -176f), new Vector2(-8f, 30f)), sp.Name, 24, Color.white);
+                var sci = CreateText("Cientifico", CreateRect("C", c, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -203f), new Vector2(-8f, 20f)),
+                    sp.Scientific + "  ·  crece en " + PlantSpecies.FormatHours(sp.GrowHours), 14, new Color(0.75f, 0.9f, 1f), TextAnchor.MiddleCenter, false);
+                sci.fontStyle = FontStyle.Italic;
 
                 int idx = i;
-                var buy = CreateButton("Comprar", c, "PLANTAR", Green, () => BuyAndPlant(idx), 20);
-                SetAnchor((RectTransform)buy.transform, new Vector2(0.5f, 0f), new Vector2(0f, 12f), new Vector2(200f, 50f));
+                var buy = CreateButton("Comprar", c, "COMPRAR", Green, () => BuyAndPlant(idx), 20);
+                SetAnchor((RectTransform)buy.transform, new Vector2(0.5f, 0f), new Vector2(0f, 8f), new Vector2(250f, 48f));
                 ((RectTransform)buy.transform).pivot = new Vector2(0.5f, 0f);
                 _viveroBuy[i] = buy;
+                _viveroBuyText[i] = buy.GetComponentInChildren<Text>();
             }
         }
 
@@ -201,13 +238,33 @@ namespace SubwaySurfers.UI
         private void OpenVivero()
         {
             var park = ParkManager.Instance;
-            if (park == null) return;
+            if (park == null || park.WalkMode) return; // caminando, se compra en el puesto
             if (park.SelectedPlot < 0 || ParkSave.At(park.SelectedPlot) != null)
             {
                 int free = park.FirstEmptyPlot();
                 if (free < 0) { ShowToast("¡Tu parque está lleno! Ya no hay parcelas libres."); return; }
                 park.SelectPlot(free);
             }
+            ShowVivero();
+        }
+
+        /// <summary>Piru está en el puesto del parque: compra una planta y la lleva en las manos.</summary>
+        public void OpenViveroFromStall()
+        {
+            var park = ParkManager.Instance;
+            if (park == null || park.Player == null) return;
+            if (park.FirstEmptyPlot() < 0) { ShowToast("¡Tu parque está lleno! Ya no hay parcelas libres."); return; }
+            ShowVivero();
+        }
+
+        public void ShowParkMessage(string message)
+        {
+            ShowToast(message);
+            RefreshParkUI();
+        }
+
+        private void ShowVivero()
+        {
             _viveroPanel.gameObject.SetActive(true);
             _viveroPanel.SetAsLastSibling();
             IsModalOpen = true;
@@ -227,6 +284,21 @@ namespace SubwaySurfers.UI
             var gm = GameManager.Instance;
             if (park == null || gm == null) return;
             var sp = PlantSpecies.All[speciesIndex];
+            if (park.WalkMode)
+            {
+                if (park.Player.Carrying != null) { ShowToast("Primero planta el " + park.Player.Carrying.Name + " que llevas."); return; }
+                if (!gm.TrySpendCoins(sp.Price))
+                {
+                    ShowToast("Te faltan " + (sp.Price - gm.TotalCoins) + " monedas. ¡Recoge más basura en las vías!");
+                    return;
+                }
+                park.Player.PickUp(sp);
+                CloseVivero();
+                AudioManager.Instance?.Play(SfxType.PowerUp, 0.6f);
+                ShowToast("¡Compraste un " + sp.Name + "! Llévalo a una parcela libre y presiona E.", 3.5f);
+                RefreshParkUI();
+                return;
+            }
             int plot = park.SelectedPlot >= 0 && ParkSave.At(park.SelectedPlot) == null ? park.SelectedPlot : park.FirstEmptyPlot();
             if (plot < 0) { ShowToast("No hay parcelas libres."); return; }
             if (!gm.TrySpendCoins(sp.Price))
@@ -286,6 +358,13 @@ namespace SubwaySurfers.UI
         private void UpdatePark()
         {
             if (!IsParkOpen) return;
+            var pm = ParkManager.Instance;
+            if (pm != null && _parkPromptBox != null)
+            {
+                string prompt = pm.WalkMode && !IsModalOpen ? pm.Player.Prompt : "";
+                _parkPromptBox.gameObject.SetActive(prompt.Length > 0);
+                _parkPrompt.text = prompt;
+            }
             _parkRefresh -= Time.unscaledDeltaTime;
             if (_parkRefresh <= 0f)
             {
@@ -307,14 +386,21 @@ namespace SubwaySurfers.UI
             _parkTimeBtnText.text = park.ForcedTime ? "VER: " + LevelThemes.TimeLabel(park.ShownTime).ToUpperInvariant() : "VER: HORA REAL";
             if (gm != null) _parkCoins.text = gm.TotalCoins.ToString("N0");
 
+            bool walk = park.WalkMode;
+            _parkHelp.text = walk ? WalkHelp : FreeHelp;
+            _parkModeText.text = walk ? "VISTA LIBRE" : "CONTROLAR A PIRU";
+            _viveroButton.gameObject.SetActive(!walk);
+
+            // Caminando la ficha no tiene botones de plantar/regar y va más abajo.
+            _parkCard.anchoredPosition = new Vector2(-20f, walk ? -60f : 10f);
             int plot = park.SelectedPlot;
             _parkCard.gameObject.SetActive(plot >= 0);
             if (plot >= 0)
             {
                 var t = ParkSave.At(plot);
                 bool empty = t == null || t.Species == null;
-                _pcPlant.gameObject.SetActive(empty);
-                _pcWater.gameObject.SetActive(!empty);
+                _pcPlant.gameObject.SetActive(empty && !walk);
+                _pcWater.gameObject.SetActive(!empty && !walk);
                 _pcRemove.gameObject.SetActive(!empty);
                 if (empty)
                 {
@@ -348,10 +434,16 @@ namespace SubwaySurfers.UI
             var park = ParkManager.Instance;
             int coins = gm != null ? gm.TotalCoins : 0;
             int plot = park != null ? park.SelectedPlot : -1;
-            _viveroInfo.text = "Tienes " + coins.ToString("N0") + " monedas   ·   Se plantará en la parcela " + (plot + 1) +
+            string where = park != null && park.WalkMode ? "Piru la llevará en sus manos" : "Se plantará en la parcela " + (plot + 1);
+            _viveroInfo.text = "Tienes " + coins.ToString("N0") + " monedas   ·   " + where +
                                "   ·   Los árboles crecen con el tiempo real";
             for (int i = 0; i < _viveroBuy.Length; i++)
-                if (_viveroBuy[i] != null) _viveroBuy[i].interactable = coins >= PlantSpecies.All[i].Price;
+            {
+                if (_viveroBuy[i] == null) continue;
+                int missing = PlantSpecies.All[i].Price - coins;
+                _viveroBuy[i].interactable = missing <= 0;
+                _viveroBuyText[i].text = missing <= 0 ? "COMPRAR" : "TE FALTAN " + missing;
+            }
         }
 
         private static string FormatSeconds(float s)
@@ -373,7 +465,7 @@ namespace SubwaySurfers.UI
                 else if (_viveroPanel != null && _viveroPanel.gameObject.activeSelf) CloseVivero();
                 else ClosePark();
             }
-            else if (Input.GetKeyDown(KeyCode.V)) OpenVivero();
+            else if (Input.GetKeyDown(KeyCode.V) && !IsModalOpen) OpenVivero();
             return true;
         }
     }

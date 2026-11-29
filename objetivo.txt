@@ -708,3 +708,19 @@ Botón "MI PARQUE WANKA" en el menú. Un parque 3D aparte donde se plantan
                  (material FX/Emisivo).
                - Probado en Unity: capturas referencias/parque/p00-p23 (día, atardecer, noche).
                - Pendiente: volver a compilar la versión WebGL (todavía no incluye el parque).
+2026-11-28 - Claude - PARQUE SIN PARCHES NEGROS Y PIRU CONTROLABLE:
+               - Parches negros al girar: eran caminos y calles superpuestos casi a la misma altura.
+                 Se separan en Tools/parque_a_unity.py (SUBIR) y se re-hornearon suelo y calles.
+               - Piru en el parque (Park/ParkPlayer.cs): WASD/flechas, Shift, Espacio, C, E, mouse,
+                 rueda; Tab o el botón cambian a la vista libre. Cámara en tercera persona.
+               - Puesto "Vivero" junto al arco (Park/ParkStall.cs): E compra, Piru carga la maceta
+                 (se guarda al salir), la planta en una parcela libre y riega con E.
+               - Choques por círculos en Park/ParkObstacles.cs; límite del parque en radio 38.
+               - Diseño: docs/superpowers/specs/2026-11-28-piru-en-el-parque-design.md.
+               - Capturas: referencias/parque/w01-w09. Falta probar a mano el teclado y el mouse
+                 en el editor. WebGL sigue sin recompilar.
+2026-11-28 - Claude - TIENDA DEL VIVERO CON IMÁGENES:
+               - Cada árbol muestra su imagen (a partir de referencias/arboles/*/*_360.jpg),
+                 precio, nombre científico y tiempo de crecimiento; si no alcanza, dice cuánto falta.
+               - Imágenes en Assets/Resources/ui/vivero/ (se regeneran con
+                 Tools/vivero_imagenes.py). Capturas: referencias/parque/w03 y w10.

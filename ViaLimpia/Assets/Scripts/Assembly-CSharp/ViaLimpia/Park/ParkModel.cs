@@ -35,6 +35,7 @@ namespace ViaLimpia.Park
             var layout = JsonUtility.FromJson<Layout>(txt.text);
             if (layout == null || layout.grupos == null) return false;
 
+            ParkObstacles.Clear();
             var container = new GameObject("ParqueBlender").transform;
             container.SetParent(root, false);
             int count = 0;
@@ -78,6 +79,8 @@ namespace ViaLimpia.Park
                         var b = go.GetComponentInChildren<MeshRenderer>().bounds;
                         FountainTop = b.max.y - root.position.y - 0.15f;
                     }
+                    if (g.atlas == "mobiliario" || g.atlas == "vegetacion")
+                        ParkObstacles.Register(i.m, holder.localPosition, holder.localRotation, holder.localScale);
                     count++;
                 }
             }
