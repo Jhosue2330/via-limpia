@@ -1,0 +1,575 @@
+{
+  "version": 1,
+  "historyId": "be4e3b1d-bb2a-4909-9942-e0dc9694d4a3",
+  "currentRevision": "8c30971c-5727-4dea-bd04-565290149e7e",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "1a68041fc901ff835682a2a8d6f63c96dbb0b9eef8fb0971e97a79eaf69303d3",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/1a/1a68041fc901ff835682a2a8d6f63c96dbb0b9eef8fb0971e97a79eaf69303d3"
+    },
+    "CLAUDE.md": {
+      "hash": "1a68041fc901ff835682a2a8d6f63c96dbb0b9eef8fb0971e97a79eaf69303d3",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/1a/1a68041fc901ff835682a2a8d6f63c96dbb0b9eef8fb0971e97a79eaf69303d3"
+    },
+    "assets/fonts/Montserrat-Black.ttf": {
+      "hash": "39e8b36dc612267e4971f5e950b74d02145ecf923782e44f6f177c8e3a99ffff",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/39/39e8b36dc612267e4971f5e950b74d02145ecf923782e44f6f177c8e3a99ffff"
+    },
+    "assets/fonts/Titulo.ttf": {
+      "hash": "9ec84c7892dbebffea1f57daa0ff619d8cdaf39888290470a0522341dfb012d8",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/9e/9ec84c7892dbebffea1f57daa0ff619d8cdaf39888290470a0522341dfb012d8"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/35/35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "bc150d1bd77f160b165f84a1f1a3db76d67e4a5cedb6da82d3a952e7ede0ecee",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/bc/bc150d1bd77f160b165f84a1f1a3db76d67e4a5cedb6da82d3a952e7ede0ecee"
+    },
+    "meta.json": {
+      "hash": "e7109bc59c61287f7fa737c9a5159c365f8ad13d43621b10dfccd8094944e4aa",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/e7/e7109bc59c61287f7fa737c9a5159c365f8ad13d43621b10dfccd8094944e4aa"
+    },
+    "package.json": {
+      "hash": "078bb7363340d72cb41e338b0de2e4aa7270563e1429a785f4d134a93c8e953c",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/07/078bb7363340d72cb41e338b0de2e4aa7270563e1429a785f4d134a93c8e953c"
+    },
+    "shots.json": {
+      "hash": "3ed4da49ab117015aeb5e2ee97ce2439f53aa5d0e0916f4684ed5be95cb4889e",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/3e/3ed4da49ab117015aeb5e2ee97ce2439f53aa5d0e0916f4684ed5be95cb4889e"
+    },
+    "assets/audio/mezcla.wav": {
+      "hash": "5a57ce3c1044ce0ba6608985a326c7fbc5391a3d88a2b450ab938323a6a64762",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/5a/5a57ce3c1044ce0ba6608985a326c7fbc5391a3d88a2b450ab938323a6a64762"
+    },
+    "assets/video/amanecer.mp4": {
+      "hash": "30a927f1627d610c1b6054b804973b7dca7ac759338d0241d546ac8939e3567b",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/30/30a927f1627d610c1b6054b804973b7dca7ac759338d0241d546ac8939e3567b"
+    },
+    "assets/video/basura.mp4": {
+      "hash": "a20cd168692105e7dd8be2dc82f5a44d2a023a14ea7894fe7b356c9505e7c390",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/a2/a20cd168692105e7dd8be2dc82f5a44d2a023a14ea7894fe7b356c9505e7c390"
+    },
+    "assets/video/camina.mp4": {
+      "hash": "37139ffc94c571a6252281bd3d05ba6b8c13c1f8e181a5d7ed1f6f28e70b4d06",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/37/37139ffc94c571a6252281bd3d05ba6b8c13c1f8e181a5d7ed1f6f28e70b4d06"
+    },
+    "assets/video/carga.mp4": {
+      "hash": "c6b8daedc104b5db6cda8cc0cb90fb373016f02824723885d8d06fdd5286e69d",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/c6/c6b8daedc104b5db6cda8cc0cb90fb373016f02824723885d8d06fdd5286e69d"
+    },
+    "assets/video/combo.mp4": {
+      "hash": "fe42742f1a7bbd022e431ecd7ce878d8a08b28efab8354ab2718bebcd14a040c",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/fe/fe42742f1a7bbd022e431ecd7ce878d8a08b28efab8354ab2718bebcd14a040c"
+    },
+    "assets/video/corre.mp4": {
+      "hash": "518c37dbf7dead2551b17b6d373dae395983f292319c59c7b9999ad02674bc53",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/51/518c37dbf7dead2551b17b6d373dae395983f292319c59c7b9999ad02674bc53"
+    },
+    "assets/video/crece.mp4": {
+      "hash": "cac2bf11dd04d35c024c7140cc59935c270203c52fa7b9ae2db618c20488a5b1",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/ca/cac2bf11dd04d35c024c7140cc59935c270203c52fa7b9ae2db618c20488a5b1"
+    },
+    "assets/video/dia_catedral.mp4": {
+      "hash": "13bc8cb4cd233d81cf5f2ea11300bcc3f0c50e61048f6349008368e3855e2273",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/13/13bc8cb4cd233d81cf5f2ea11300bcc3f0c50e61048f6349008368e3855e2273"
+    },
+    "assets/video/florece.mp4": {
+      "hash": "7c76d25971491b4f4b150d98953e6c5d23016e24b07d08a2ed37e933d35f5317",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/7c/7c76d25971491b4f4b150d98953e6c5d23016e24b07d08a2ed37e933d35f5317"
+    },
+    "assets/video/jetpack.mp4": {
+      "hash": "335521b4b190474319aec3432e65e4f216b0857919599c35095ca600aba5d9b6",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/33/335521b4b190474319aec3432e65e4f216b0857919599c35095ca600aba5d9b6"
+    },
+    "assets/video/letras.mp4": {
+      "hash": "f2286b0cc1bd7b01700b2b8a3785c6dcfb28e3f15078516749f240bf7b826511",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/f2/f2286b0cc1bd7b01700b2b8a3785c6dcfb28e3f15078516749f240bf7b826511"
+    },
+    "assets/video/meta.mp4": {
+      "hash": "0f36dfdf7c88b236dae234d1307de8a19ba549668d9ed366c77675459e6abf72",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/0f/0f36dfdf7c88b236dae234d1307de8a19ba549668d9ed366c77675459e6abf72"
+    },
+    "assets/video/noche.mp4": {
+      "hash": "9f23c5450a7f4ca7aebc63921d3db3abb69abefc60a0ceed64ef88814efb743f",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/9f/9f23c5450a7f4ca7aebc63921d3db3abb69abefc60a0ceed64ef88814efb743f"
+    },
+    "assets/video/noche_final.mp4": {
+      "hash": "19742c05526615abb3e73d309e15437c84bf5c66282159eade185307ffab2fd6",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/19/19742c05526615abb3e73d309e15437c84bf5c66282159eade185307ffab2fd6"
+    },
+    "assets/video/parque_aereo.mp4": {
+      "hash": "76d509a0235f119dcd0b9c0172bb1f96eeddde581e2632ed3778cd0121921bfd",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/76/76d509a0235f119dcd0b9c0172bb1f96eeddde581e2632ed3778cd0121921bfd"
+    },
+    "assets/video/piru.mp4": {
+      "hash": "bed1abbec87d22ba7c58f3c79d49b0a4bdb07848afb2e349f1ff1a249ee240d8",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/be/bed1abbec87d22ba7c58f3c79d49b0a4bdb07848afb2e349f1ff1a249ee240d8"
+    },
+    "assets/video/planta.mp4": {
+      "hash": "f751d0f576d7a4b9d0479df039550b4fb6e728348611ad7f953031c0071e5be5",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/f7/f751d0f576d7a4b9d0479df039550b4fb6e728348611ad7f953031c0071e5be5"
+    },
+    "assets/video/riega.mp4": {
+      "hash": "d1aeaa5baf84a93ce57cca5bd72947c8a35a1fd9d7be049eba22f8c35b126351",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/d1/d1aeaa5baf84a93ce57cca5bd72947c8a35a1fd9d7be049eba22f8c35b126351"
+    },
+    "assets/video/tarde.mp4": {
+      "hash": "5fa6c7186785a13035ac8cd5a19981125dc7640f2bfe29b6276e6f4360041940",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/5f/5fa6c7186785a13035ac8cd5a19981125dc7640f2bfe29b6276e6f4360041940"
+    },
+    "assets/video/tienda.mp4": {
+      "hash": "5b012bd75fad66c53c55138f4c2cc373d0c8f5f74beda734db9050b1fbab3cfc",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/5b/5b012bd75fad66c53c55138f4c2cc373d0c8f5f74beda734db9050b1fbab3cfc"
+    },
+    "assets/video/vivero.mp4": {
+      "hash": "8188e7d0967cc6141991b34a2b4f019a284126c7fafbe0094bd7ebb3046f28fd",
+      "content": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/81/8188e7d0967cc6141991b34a2b4f019a284126c7fafbe0094bd7ebb3046f28fd"
+    }
+  },
+  "revisions": {
+    "8c30971c-5727-4dea-bd04-565290149e7e": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796105891998,
+      "endedAt": 1796105892132,
+      "files": {
+        "assets/audio/mezcla.wav": {
+          "before": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/82/82ec26a4205ddbea02716a61533a12f6cde350bae8cfd5775e5c790d7c3694a2",
+          "after": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/5a/5a57ce3c1044ce0ba6608985a326c7fbc5391a3d88a2b450ab938323a6a64762"
+        },
+        "index.html": {
+          "before": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/7e/7e17062ea5850611c80ac47f35e67f85c671b50f85f97a8a523429284bc2e43a",
+          "after": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/bc/bc150d1bd77f160b165f84a1f1a3db76d67e4a5cedb6da82d3a952e7ede0ecee"
+        },
+        "shots.json": {
+          "before": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/10/105ac19906094bd4487d754a7127e714ffae8579654faf3451eff608c7c9c294",
+          "after": "/home/alejandro/.cache/hyperframes/history/be4e3b1d-bb2a-4909-9942-e0dc9694d4a3/blobs/3e/3ed4da49ab117015aeb5e2ee97ce2439f53aa5d0e0916f4684ed5be95cb4889e"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "8c30971c-5727-4dea-bd04-565290149e7e",
+      "id": "eeafb449-dc43-4e87-9852-a313a63145a2"
+    },
+    "revisions": {
+      "8c30971c-5727-4dea-bd04-565290149e7e": [
+        {
+          "id": "eeafb449-dc43-4e87-9852-a313a63145a2",
+          "scope": "project",
+          "report": "/home/alejandro/Documentos/Piru_Ciudad_Limpia/trailer/video/.hyperframes/artifacts/checks/eeafb449-dc43-4e87-9852-a313a63145a2.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "contrast": true,
+              "strict": false,
+              "snapshots": false,
+              "browserGpuMode": "auto"
+            }
+          },
+          "createdAt": 1796106020532,
+          "contentHash": "7910aa17fa8fbfaec0d76d937142584498e038acb14edb46b798eed314cab644",
+          "revision": "8c30971c-5727-4dea-bd04-565290149e7e",
+          "inputFingerprint": "5f438f19b82c90170220f7b3baee0e91fe6db1bf14e9a0a617ea7235511ba126",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "f3e5e2dd-d841-45a6-b71b-c988cc48cafb",
+        "scope": "project",
+        "report": "/home/alejandro/Documentos/Piru_Ciudad_Limpia/trailer/video/.hyperframes/artifacts/checks/f3e5e2dd-d841-45a6-b71b-c988cc48cafb.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "contrast": true,
+            "strict": false,
+            "snapshots": false,
+            "browserGpuMode": "auto"
+          }
+        },
+        "createdAt": 1796105651821,
+        "contentHash": "3cb43a12e5a72acd23d7599830fb59e0e8e1a683617dc4d673db59b85764952d",
+        "revision": null,
+        "inputFingerprint": "e31b2773136e1a884bcbaf09a9ec72c229995583a568d875334d34e7edd96576",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "id": "30bb2f1c-9256-438f-b91d-c68c7404416e",
+        "scope": "project",
+        "report": "/home/alejandro/Documentos/Piru_Ciudad_Limpia/trailer/video/.hyperframes/artifacts/checks/30bb2f1c-9256-438f-b91d-c68c7404416e.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "contrast": true,
+            "strict": false,
+            "snapshots": false,
+            "browserGpuMode": "auto"
+          }
+        },
+        "createdAt": 1796105828535,
+        "contentHash": "3cb43a12e5a72acd23d7599830fb59e0e8e1a683617dc4d673db59b85764952d",
+        "revision": null,
+        "inputFingerprint": "e31b2773136e1a884bcbaf09a9ec72c229995583a568d875334d34e7edd96576",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": "8c30971c-5727-4dea-bd04-565290149e7e",
+      "id": "8a171b02-6581-4703-82ae-f15853e6b682-2"
+    },
+    "revisions": {
+      "8c30971c-5727-4dea-bd04-565290149e7e": [
+        {
+          "scope": "full",
+          "id": "8a171b02-6581-4703-82ae-f15853e6b682-0",
+          "image": "/home/alejandro/Documentos/Piru_Ciudad_Limpia/trailer/video/.hyperframes/artifacts/snapshots/34dab838-44c7-4f83-8ea5-0859afd50fc1/frame-00-at-10.5s.png",
+          "time": 10.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796105910968,
+          "contentHash": "7dcfa416dc1a42dc71a65a063bb64d9985454503d1c13f020c77e71465e92b7d",
+          "revision": "8c30971c-5727-4dea-bd04-565290149e7e",
+          "inputFingerprint": "5f438f19b82c90170220f7b3baee0e91fe6db1bf14e9a0a617ea7235511ba126",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "8a171b02-6581-4703-82ae-f15853e6b682-1",
+          "image": "/home/alejandro/Documentos/Piru_Ciudad_Limpia/trailer/video/.hyperframes/artifacts/snapshots/34dab838-44c7-4f83-8ea5-0859afd50fc1/frame-01-at-40.8s.png",
+          "time": 40.8,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796105910969,
+          "contentHash": "805acb2a1b81b8d1a1c9f3e44a8f4bad11fa31eea7ef16e7aabec8057e702c81",
+          "revision": "8c30971c-5727-4dea-bd04-565290149e7e",
+          "inputFingerprint": "5f438f19b82c90170220f7b3baee0e91fe6db1bf14e9a0a617ea7235511ba126",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "8a171b02-6581-4703-82ae-f15853e6b682-2",
+          "image": "/home/alejandro/Documentos/Piru_Ciudad_Limpia/trailer/video/.hyperframes/artifacts/snapshots/34dab838-44c7-4f83-8ea5-0859afd50fc1/frame-02-at-70.25s.png",
+          "time": 70.25,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796105910969,
+          "contentHash": "b1733e32267786c4cacd8480416871708e2b8ebee9d672fc3f0c263c5b0f5b04",
+          "revision": "8c30971c-5727-4dea-bd04-565290149e7e",
+          "inputFingerprint": "5f438f19b82c90170220f7b3baee0e91fe6db1bf14e9a0a617ea7235511ba126",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "d3f38b7d-867d-4d16-a714-d12265142dd0-0",
+        "image": "/home/alejandro/Documentos/Piru_Ciudad_Limpia/trailer/video/.hyperframes/artifacts/snapshots/5f877521-5d78-4ab0-a4b9-e9312475c112/frame-00-at-2s.png",
+        "time": 2,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796105711987,
+        "contentHash": "b54c015477e8dbd7e2f9fbc2e972afbdce49b9e5606032325399b09bd30621c8",
+        "revision": null,
+        "inputFingerprint": "e31b2773136e1a884bcbaf09a9ec72c229995583a568d875334d34e7edd96576",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "d3f38b7d-867d-4d16-a714-d12265142dd0-1",
+        "image": "/home/alejandro/Documentos/Piru_Ciudad_Limpia/trailer/video/.hyperframes/artifacts/snapshots/5f877521-5d78-4ab0-a4b9-e9312475c112/frame-01-at-6.5s.png",
+        "time": 6.5,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796105711987,
+        "contentHash": "08c49fc4e54711b036e36407a1f0681263748e0f6e6b4bddac55505ace43a903",
+        "revision": null,
+        "inputFingerprint": "e31b2773136e1a884bcbaf09a9ec72c229995583a568d875334d34e7edd96576",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "d3f38b7d-867d-4d16-a714-d12265142dd0-2",
+        "image": "/home/alejandro/Documentos/Piru_Ciudad_Limpia/trailer/video/.hyperframes/artifacts/snapshots/5f877521-5d78-4ab0-a4b9-e9312475c112/frame-02-at-13s.png",
+        "time": 13,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796105711987,
+        "contentHash": "313e216780fac1b923794927bd6c3f769699a0ddd81a7db78b6394d59a3322e3",
+        "revision": null,
+        "inputFingerprint": "e31b2773136e1a884bcbaf09a9ec72c229995583a568d875334d34e7edd96576",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "d3f38b7d-867d-4d16-a714-d12265142dd0-3",
+        "image": "/home/alejandro/Documentos/Piru_Ciudad_Limpia/trailer/video/.hyperframes/artifacts/snapshots/5f877521-5d78-4ab0-a4b9-e9312475c112/frame-03-at-19.5s.png",
+        "time": 19.5,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796105711987,
+        "contentHash": "f1c4616bb5a3ec90c4cc5c9fbfd717b003a20db23a96b64e5c1691de08c0ddb6",
+        "revision": null,
+        "inputFingerprint": "e31b2773136e1a884bcbaf09a9ec72c229995583a568d875334d34e7edd96576",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "d3f38b7d-867d-4d16-a714-d12265142dd0-4",
+        "image": "/home/alejandro/Documentos/Piru_Ciudad_Limpia/trailer/video/.hyperframes/artifacts/snapshots/5f877521-5d78-4ab0-a4b9-e9312475c112/frame-04-at-26.2s.png",
+        "time": 26.2,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796105711987,
+        "contentHash": "a2f3e3cdc5c378258f329efd4c889581f93bff8afa755d7b7564a5a17842a44c",
+        "revision": null,
+        "inputFingerprint": "e31b2773136e1a884bcbaf09a9ec72c229995583a568d875334d34e7edd96576",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "d3f38b7d-867d-4d16-a714-d12265142dd0-5",
+        "image": "/home/alejandro/Documentos/Piru_Ciudad_Limpia/trailer/video/.hyperframes/artifacts/snapshots/5f877521-5d78-4ab0-a4b9-e9312475c112/frame-05-at-33s.png",
+        "time": 33,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796105711987,
+        "contentHash": "bf685cfcedca0fa46b88cb6392c434a318708b1e01dc909c310864c994c15472",
+        "revision": null,
+        "inputFingerprint": "e31b2773136e1a884bcbaf09a9ec72c229995583a568d875334d34e7edd96576",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "d3f38b7d-867d-4d16-a714-d12265142dd0-6",
+        "image": "/home/alejandro/Documentos/Piru_Ciudad_Limpia/trailer/video/.hyperframes/artifacts/snapshots/5f877521-5d78-4ab0-a4b9-e9312475c112/frame-06-at-40.5s.png",
+        "time": 40.5,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796105711988,
+        "contentHash": "10f4ea8b3a6727a2f86b187393687d05fcbffb6df5d59feee41e5dc91ce43b53",
+        "revision": null,
+        "inputFingerprint": "e31b2773136e1a884bcbaf09a9ec72c229995583a568d875334d34e7edd96576",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "d3f38b7d-867d-4d16-a714-d12265142dd0-7",
+        "image": "/home/alejandro/Documentos/Piru_Ciudad_Limpia/trailer/video/.hyperframes/artifacts/snapshots/5f877521-5d78-4ab0-a4b9-e9312475c112/frame-07-at-48.5s.png",
+        "time": 48.5,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796105711988,
+        "contentHash": "2039ddb7d202e15d58ded52df13cf5055cb1c95812f030651525039e312a436f",
+        "revision": null,
+        "inputFingerprint": "e31b2773136e1a884bcbaf09a9ec72c229995583a568d875334d34e7edd96576",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "d3f38b7d-867d-4d16-a714-d12265142dd0-8",
+        "image": "/home/alejandro/Documentos/Piru_Ciudad_Limpia/trailer/video/.hyperframes/artifacts/snapshots/5f877521-5d78-4ab0-a4b9-e9312475c112/frame-08-at-59s.png",
+        "time": 59,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796105711988,
+        "contentHash": "143a5268450af26c621988cf37ae4a38035bedd9ac67d4949b82e2d9bfa6c10a",
+        "revision": null,
+        "inputFingerprint": "e31b2773136e1a884bcbaf09a9ec72c229995583a568d875334d34e7edd96576",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "d3f38b7d-867d-4d16-a714-d12265142dd0-9",
+        "image": "/home/alejandro/Documentos/Piru_Ciudad_Limpia/trailer/video/.hyperframes/artifacts/snapshots/5f877521-5d78-4ab0-a4b9-e9312475c112/frame-09-at-62s.png",
+        "time": 62,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796105711988,
+        "contentHash": "d84e287d8542826e1eed05a67764e1ef3f6636ab1aef697d066a10663096a400",
+        "revision": null,
+        "inputFingerprint": "e31b2773136e1a884bcbaf09a9ec72c229995583a568d875334d34e7edd96576",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "d3f38b7d-867d-4d16-a714-d12265142dd0-10",
+        "image": "/home/alejandro/Documentos/Piru_Ciudad_Limpia/trailer/video/.hyperframes/artifacts/snapshots/5f877521-5d78-4ab0-a4b9-e9312475c112/frame-10-at-67s.png",
+        "time": 67,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796105711988,
+        "contentHash": "3698dfa62ad87c2103b945835d5bacda19cacadefa1807d13cfcca7c52174cc5",
+        "revision": null,
+        "inputFingerprint": "e31b2773136e1a884bcbaf09a9ec72c229995583a568d875334d34e7edd96576",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "d3f38b7d-867d-4d16-a714-d12265142dd0-11",
+        "image": "/home/alejandro/Documentos/Piru_Ciudad_Limpia/trailer/video/.hyperframes/artifacts/snapshots/5f877521-5d78-4ab0-a4b9-e9312475c112/frame-11-at-70.25s.png",
+        "time": 70.25,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796105711988,
+        "contentHash": "b1733e32267786c4cacd8480416871708e2b8ebee9d672fc3f0c263c5b0f5b04",
+        "revision": null,
+        "inputFingerprint": "e31b2773136e1a884bcbaf09a9ec72c229995583a568d875334d34e7edd96576",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "renders": {
+    "latest": {
+      "id": "071e1405-dc05-475e-a1fe-8f0ff343e95f",
+      "completedAt": 1796106483413,
+      "output": "/home/alejandro/Documentos/Piru_Ciudad_Limpia/trailer/final/via-limpia-trailer.mp4",
+      "status": "completed",
+      "revision": "8c30971c-5727-4dea-bd04-565290149e7e"
+    },
+    "retainedRevisions": [
+      "8c30971c-5727-4dea-bd04-565290149e7e"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}
