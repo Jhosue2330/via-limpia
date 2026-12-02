@@ -10,7 +10,9 @@ using UnityEngine;
 /// </summary>
 public static class ViaLimpiaBuild
 {
-    private const string OutputPath = "Build/WebGL";
+    // VL_PAGES=1: build para alojar en sitios que no envían Content-Encoding (GitHub Pages): descomprime en JS.
+    private static bool Pages => System.Environment.GetEnvironmentVariable("VL_PAGES") == "1";
+    private static string OutputPath => Pages ? "Build/WebGL_Pages" : "Build/WebGL";
 
     [MenuItem("Vía Limpia/Build WebGL")]
     public static void BuildWebGL()
@@ -30,7 +32,7 @@ public static class ViaLimpiaBuild
         PlayerSettings.defaultWebScreenHeight = 600;
         PlayerSettings.runInBackground = true;
         PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Brotli;
-        PlayerSettings.WebGL.decompressionFallback = false;
+        PlayerSettings.WebGL.decompressionFallback = Pages;
         PlayerSettings.WebGL.dataCaching = true;
         PlayerSettings.WebGL.exceptionSupport = WebGLExceptionSupport.ExplicitlyThrownExceptionsOnly;
 
