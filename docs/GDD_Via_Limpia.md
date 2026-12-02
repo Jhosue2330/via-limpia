@@ -3,19 +3,19 @@
 
 **Curso:** Desarrollo de Videojuegos – Universidad Continental, 2026
 **Motor:** Unity 6 (6000.6) con URP, C#
-**Plataformas:** PC (Linux/Windows) y WebGL (Unity Play)
+**Plataformas:** PC (Linux/Windows) y WebGL
 **Repositorio:** https://github.com/Jhosue2330/via-limpia
 **Tráiler:** https://youtu.be/Ik_2D9muHng
 
 **Equipo**
 
-| Integrante | Rol principal |
+| Integrante | Rol |
 |---|---|
-| Meza Miranda Jhosue Alejandro | Programación, modelado 3D e integración |
-| Castro Inga Angeli Eliana | Diseño y documentación |
-| Limache Cunyas Cielo Noemí | Diseño y documentación |
+| Meza Miranda Jhosue Alejandro | **Líder del proyecto.** Diseño y desarrollo del juego: programación en C#, modelado 3D, integración, pruebas y publicación en GitHub |
+| Castro Inga Angeli Eliana | Armado de la presentación y redacción del GDD |
+| Limache Cunyas Cielo Noemí | Armado de la presentación y redacción del GDD |
 
-> Completar en la tabla el rol exacto de cada integrante antes de la entrega.
+**Apoyo de herramientas de IA:** Claude Code (programación, pruebas y documentación), Antigravity (modelado del parque y la Catedral en Blender) y Gemini (imágenes de los árboles).
 
 ---
 

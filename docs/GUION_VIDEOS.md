@@ -1,6 +1,6 @@
 # Guiones de los videos – Evaluación final
 
-Regla del profesor: **el integrante que no aparezca en el video técnico, o que no explique su propia parte, obtiene 0 en ese criterio.** Cada quien debe explicar lo que realmente desarrolló. Si el reparto de abajo no coincide con lo que hizo cada una, se cambia, pero cada integrante debe poder explicar su código con sus propias palabras.
+Regla del profesor: **el integrante que no aparezca en el video técnico, o que no explique su propia parte, obtiene 0 en ese criterio.** Cada quien debe explicar lo que realmente desarrolló: Alejandro, el código y el modelado; Angeli y Cielo, la presentación y el GDD.
 
 ---
 
@@ -32,24 +32,26 @@ Estructura para cada integrante: **1) quién soy y qué parte hice, 2) mostrar e
 ## Intro (cualquiera, 15 s)
 "Somos el equipo de Vía Limpia. En este video cada uno explica la parte que desarrolló, mostrando su código."
 
-## Parte A – Alejandro: núcleo del juego, parque y NPC (3 min)
+## Parte A – Alejandro: todo el código del juego (4 a 5 min)
 - **GameManager.cs** (`SubwaySurfers/Core/`): patrón **Singleton** (`Instance`) y patrón **Observer** con eventos (`OnGameStateChanged`, `OnScoreUpdated`, `OnCoinsUpdated`, `OnLevelArrived`). Explicar que la interfaz y el audio se suscriben sin que el GameManager los conozca. Mostrar el enum `GameState` (máquina de estados del juego).
 - **ParkBirds.cs** (`ViaLimpia/Park/`): **IA de NPC con máquina de estados**. Mostrar el enum `State` (Picotear, Caminar, Huir, Volar, Aterrizar), el `switch` de `Tick` y la condición de huida (distancia a Piru y si corre). Demostrar corriendo hacia las palomas.
 - **ParkPlayer.cs**: control de Piru en tercera persona (movimiento relativo a la cámara, correr, saltar, agacharse) y **ParkObstacles.cs**: colisiones por círculos.
 - Decir: "Aprendí a separar el código por responsabilidades y a usar eventos en lugar de referencias directas."
 
-## Parte B – Angeli: interfaz y experiencia de usuario (2–3 min)
-> Ajustar según lo que ella haya hecho de verdad.
-- **UIManager.cs** y **UIManager.Wow.cs** (`SubwaySurfers/UI/`): cómo se construyen el menú, el HUD, la pausa y las pantallas de victoria y derrota; cómo la interfaz se **suscribe a los eventos** del GameManager (puntos, monedas).
-- **UIManager.Park.cs**: la tienda del Vivero (imagen del árbol, precio, "te faltan N monedas").
-- Mostrar un botón con su animación (`ButtonFX.cs`) y la pantalla de victoria con estrellas.
+## Parte B – Angeli: presentación y diseño del juego (1 a 2 min)
+Angeli no programó, así que explica **la parte que sí desarrolló**: la presentación y el GDD. Con la cámara encendida:
+- Mostrar la **presentación** y explicar cómo se organizó (idea, cómo se juega, parque, herramientas, problemas y soluciones).
+- Mostrar el **GDD** (PDF) y explicar las secciones de **concepto, pilares y mecánicas**.
+- Mostrar en el código **dónde viven los datos de diseño que ella documentó**: `ViaLimpia/LevelThemes.cs` (los lugares de Huancayo de cada nivel y la hora del día) y decir que el GDD describe esos niveles.
+- Decir: "Mi parte fue documentar el diseño del juego y preparar la presentación; el código lo desarrolló Alejandro."
 
-## Parte C – Cielo: pista, obstáculos, poderes y rendimiento (2–3 min)
-> Ajustar según lo que ella haya hecho de verdad.
-- **ObjectPooler.cs** (`SubwaySurfers/Core/`): patrón **Object Pool**. Mostrar `SpawnFromPool` y `ReturnToPool`, y explicar por qué se reutilizan objetos en vez de crear y destruir (rendimiento).
-- **PowerUpManager.cs**: los poderes (`CoinMagnet`, `Jetpack`, `SuperSneakers`, `ScoreMultiplier`, `Hoverboard`) y cómo funciona el temporizador de cada uno.
-- **LevelSpawner.cs** / **Obstacle.cs**: cómo se generan los trozos de pista y los obstáculos, y qué pasa al chocar.
-- Mostrar el **Profiler** de Unity durante una partida y comentar los FPS.
+## Parte C – Cielo: GDD, árboles nativos y rendimiento (1 a 2 min)
+Con la cámara encendida:
+- Mostrar el **GDD** y explicar la sección **Mi Parque Wanka** y la del **Anexo de rendimiento** (tabla de FPS y memoria, y qué significa que casi no haya recolecciones de basura).
+- Mostrar en el código **los datos de las 8 especies** en `ViaLimpia/Park/PlantSpecies.cs` (nombre, nombre científico, precio, horas de crecimiento) y explicar que esa información está en el GDD.
+- Decir: "Mi parte fue redactar el GDD y apoyar la presentación; el código lo desarrolló Alejandro."
+
+> Importante: el profesor pide que cada integrante explique **su propia parte**. Digan la verdad sobre lo que hicieron. Si prefieren explicar más código, lean antes el archivo con Alejandro.
 
 ## Cierre (cualquiera, 15 s)
 "Todo el proyecto está en GitHub, versión v1.0, con commits de cada etapa. Gracias."
