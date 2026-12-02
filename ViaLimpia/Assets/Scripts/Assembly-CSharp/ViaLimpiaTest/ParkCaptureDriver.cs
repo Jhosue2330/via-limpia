@@ -31,6 +31,13 @@ namespace ViaLimpia.Testing
             yield return new WaitForSecondsRealtime(2.5f);
             var pm = ParkManager.Instance;
             var cam = pm.GetComponentInChildren<Camera>();
+            if (System.Environment.GetEnvironmentVariable("PARK_SOLO") == "aves")
+            {
+                yield return BirdTest(pm, cam);
+                SubwaySurfers.UI.UIManager.Instance.ClosePark();
+                AutoTestDriver.Done = true;
+                yield break;
+            }
             // Piru en el parque: entrada, Vivero, compra, carga, plantado y riego.
             var piru = pm.Player;
             ParkPlayer.ClearCarried();
@@ -153,6 +160,33 @@ namespace ViaLimpia.Testing
             }
             SubwaySurfers.UI.UIManager.Instance.ClosePark();
             AutoTestDriver.Done = true;
+        }
+
+        // Prueba de la máquina de estados de las palomas: Piru corre hacia ellas y se anotan los estados.
+        private IEnumerator BirdTest(ParkManager pm, Camera cam)
+        {
+            var setTime = typeof(ParkManager).GetMethod("SetTime", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            setTime.Invoke(pm, new object[] { ViaLimpia.TimeOfDay.Dia });
+            var piru = pm.Player;
+            var b = ParkBirds.All[0];
+            var seen = new System.Collections.Generic.List<string>();
+            piru.DebugPlace(new Vector3(6f, 0f, 8f) + new Vector3(-9f, 0f, -3f), 70f, 70f);
+            yield return new WaitForSecondsRealtime(1.2f);
+            Shot("a01_paloma_picoteando", cam);
+            Debug.Log("[AUTOTEST] paloma estado inicial: " + b.Current);
+            ParkPlayer.AutoMove = new Vector2(0f, 1f);
+            ParkPlayer.AutoRun = true;
+            for (int i = 0; i < 90; i++)
+            {
+                if (seen.Count == 0 || seen[seen.Count - 1] != b.Current.ToString()) seen.Add(b.Current.ToString());
+                if (i == 40) Shot("a02_paloma_huyendo", cam);
+                if (i == 60) Shot("a03_paloma_volando", cam);
+                yield return new WaitForSecondsRealtime(0.1f);
+            }
+            ParkPlayer.AutoMove = Vector2.zero; ParkPlayer.AutoRun = false;
+            yield return new WaitForSecondsRealtime(6f);
+            if (seen[seen.Count - 1] != b.Current.ToString()) seen.Add(b.Current.ToString());
+            Debug.Log("[AUTOTEST] paloma estados vistos: " + string.Join(" > ", seen));
         }
 
         private static void Shot(string name, Camera cam)

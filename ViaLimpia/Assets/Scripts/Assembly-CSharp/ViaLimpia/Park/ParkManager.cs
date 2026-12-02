@@ -179,6 +179,7 @@ namespace ViaLimpia.Park
             if (!_open || _cam == null) return;
             float dt = Time.captureFramerate > 0 ? Time.deltaTime : Mathf.Min(Time.unscaledDeltaTime, 0.05f);
             if (Input.GetKeyDown(KeyCode.Tab)) SetWalkMode(!WalkMode);
+            ParkBirds.Tick(dt, WalkMode ? Player.transform.localPosition : (Vector3?)null, WalkMode && Player.IsRunning);
             if (WalkMode)
             {
                 Player.Tick(dt);
@@ -468,6 +469,7 @@ namespace ViaLimpia.Park
             }
             Particles();
             ParkStall.Build(_root);
+            ParkBirds.Build(_root);
 
             SetLayerRecursive(_root.gameObject, ParkLayer);
             Player = ParkPlayer.Create(this, _root, _cam);

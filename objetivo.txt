@@ -724,3 +724,11 @@ Botón "MI PARQUE WANKA" en el menú. Un parque 3D aparte donde se plantan
                  precio, nombre científico y tiempo de crecimiento; si no alcanza, dice cuánto falta.
                - Imágenes en Assets/Resources/ui/vivero/ (se regeneran con
                  Tools/vivero_imagenes.py). Capturas: referencias/parque/w03 y w10.
+2026-12-01 - Claude - TRÁILER (70 s) CON NARRACIÓN:
+               - Video: trailer/final/Via_Limpia_Trailer_Facebook.mp4 (1920x1080, 30 fps).
+               - Voz libre Kokoro (trailer/narracion.py), música y efectos del juego
+                 (trailer/audio.py), montaje en HyperFrames (trailer/montaje.py).
+               - Tomas grabadas con ViaLimpiaTest/TrailerDriver.cs
+                 (-executeMethod ViaLimpiaAutoTest.TrailerBatch).
+
+[2026-12-01] Evaluación final: GDD en docs/GDD_Via_Limpia.md; palomas del parque (ParkBirds.cs) con máquina de estados Picotear/Caminar/Huir/Volar/Aterrizar, probadas en batch (PARK_SOLO=aves). Pendiente: Unity Play, video demo 3-5 min, video técnico, Profiler.

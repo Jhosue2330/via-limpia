@@ -43,6 +43,7 @@ namespace ViaLimpia.Park
         private Vector3 _camFocus;
 
         public bool Ready => _model != null;
+        public bool IsRunning { get; private set; }
 
         // Para grabar videos: movimiento automático y reloj de captura.
         public static Vector2 AutoMove;
@@ -239,6 +240,7 @@ namespace ViaLimpia.Park
 
             var input = Vector3.ClampMagnitude(new Vector3(h, 0f, v), 1f);
             var dir = Quaternion.Euler(0f, _camYaw, 0f) * input;
+            IsRunning = run;
             float speed = crouching ? CrouchSpeed : run ? RunSpeed : WalkSpeed;
             bool moving = dir.sqrMagnitude > 0.01f;
             if (moving)
