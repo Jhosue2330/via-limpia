@@ -39,6 +39,16 @@ public static class ViaLimpiaAutoTest
         Parque();
     }
 
+    private static bool s_trailer;
+
+    public static void TrailerBatch()
+    {
+        s_batch = true;
+        s_trailer = true;
+        CaptureDriver.OutputFolder = System.IO.Path.GetFullPath("../trailer/frames");
+        Run();
+    }
+
     [MenuItem("Vía Limpia/Capturas")]
     public static void Capture()
     {
@@ -77,7 +87,8 @@ public static class ViaLimpiaAutoTest
     private static void OnPlayModeChanged(PlayModeStateChange state)
     {
         if (state != PlayModeStateChange.EnteredPlayMode) return;
-        if (s_park) new GameObject("CapturasParque").AddComponent<ParkCaptureDriver>();
+        if (s_trailer) new GameObject("Trailer").AddComponent<TrailerDriver>();
+        else if (s_park) new GameObject("CapturasParque").AddComponent<ParkCaptureDriver>();
         else if (s_quick) new GameObject("Diagnostico").AddComponent<QuickCaptureDriver>();
         else if (s_capture) new GameObject("Capturas").AddComponent<CaptureDriver>();
         else new GameObject("AutoTest").AddComponent<AutoTestDriver>();
@@ -85,7 +96,7 @@ public static class ViaLimpiaAutoTest
 
     private static void Poll()
     {
-        bool timeout = EditorApplication.timeSinceStartup - s_start > 600;
+        bool timeout = EditorApplication.timeSinceStartup - s_start > (s_trailer ? 3000 : 600);
         if (!AutoTestDriver.Done && !timeout) return;
         EditorApplication.update -= Poll;
         EditorApplication.playModeStateChanged -= OnPlayModeChanged;
