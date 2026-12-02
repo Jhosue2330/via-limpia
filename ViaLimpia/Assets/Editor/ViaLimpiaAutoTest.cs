@@ -40,6 +40,14 @@ public static class ViaLimpiaAutoTest
     }
 
     private static bool s_trailer;
+    private static bool s_perf;
+
+    public static void PerfBatch()
+    {
+        s_batch = true;
+        s_perf = true;
+        Run();
+    }
 
     public static void TrailerBatch()
     {
@@ -87,7 +95,8 @@ public static class ViaLimpiaAutoTest
     private static void OnPlayModeChanged(PlayModeStateChange state)
     {
         if (state != PlayModeStateChange.EnteredPlayMode) return;
-        if (s_trailer) new GameObject("Trailer").AddComponent<TrailerDriver>();
+        if (s_perf) new GameObject("Perf").AddComponent<PerfDriver>();
+        else if (s_trailer) new GameObject("Trailer").AddComponent<TrailerDriver>();
         else if (s_park) new GameObject("CapturasParque").AddComponent<ParkCaptureDriver>();
         else if (s_quick) new GameObject("Diagnostico").AddComponent<QuickCaptureDriver>();
         else if (s_capture) new GameObject("Capturas").AddComponent<CaptureDriver>();

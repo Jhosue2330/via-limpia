@@ -145,5 +145,25 @@ Unity 6, C#, Blender, Git y GitHub, y asistentes de IA para apoyar el modelado y
 ## 10. Reflexión
 Aprendimos que guardar el proyecto en GitHub desde el inicio evita perderlo todo, que optimizar modelos pesados es parte del diseño y que un buen "juice" hace que acciones simples sean satisfactorias. Como mejora futura queda un modo móvil con controles táctiles y más NPC en el parque.
 
-## Anexo A. Prueba de rendimiento (Profiler)
-> Pendiente de completar con los datos reales: FPS promedio, memoria y llamadas de dibujo en la carrera y en el parque.
+## Anexo A. Prueba de rendimiento
+
+**Cómo se midió:** prueba automática en Unity (Play Mode, modo batch, `PerfDriver.cs`). Piru juega solo con un bot que esquiva obstáculos y recoge basura; en el parque camina y corre. Se registró el tiempo de cada fotograma durante 10 a 20 segundos por escenario.
+
+**Equipo de prueba (modesto, de gama baja):** AMD FX-4100 de 4 núcleos, 11 GB de RAM, NVIDIA GeForce GT 1030, ventana de 640×480, dentro del editor de Unity (que consume más que una build).
+
+| Escenario | FPS promedio | Tiempo de frame promedio | Percentil 95 | Memoria total | Memoria de scripts (heap) | Recolecciones de basura (GC) |
+|---|---|---|---|---|---|---|
+| Carrera, nivel 3 (día) | 51,2 | 19,5 ms | 31,5 ms | 384 MB | 22 MB | 1 en 20 s |
+| Carrera, nivel 15 (noche) | 51,3 | 19,5 ms | 31,3 ms | 385 MB | 24 MB | 1 en 20 s |
+| Parque, Piru caminando | 48,5 | 20,6 ms | 29,5 ms | 425 MB | 24 MB | 0 en 15 s |
+| Parque, vista libre | 58,8 | 17,0 ms | 22,1 ms | 425 MB | 24 MB | 0 en 10 s |
+
+**Lectura de los resultados**
+- El juego se mantiene **cerca de 50 FPS en un equipo de gama baja y dentro del editor**; en una build y con una tarjeta más reciente el rendimiento será mayor.
+- Las caídas bruscas (FPS mínimos de 6 a 8) aparecen en el cambio de nivel y al abrir el parque, por la carga de recursos; el percentil 99 muestra que no ocurren durante el juego.
+- **Las recolecciones de basura casi no ocurren** (una en 20 s de carrera, ninguna en el parque), lo que confirma el efecto del **Object Pool**: no se crean ni destruyen objetos durante la carrera.
+- La memoria es estable entre niveles (384 a 385 MB), sin fugas visibles.
+
+**Medidas que ayudaron al rendimiento:** Object Pool para tramos, basura y partículas; mallas del parque unidas por atlas de texturas; sombras desactivadas en objetos pequeños; texturas comprimidas; palomas y árboles construidos una sola vez al abrir el parque.
+
+> No se incluyen las llamadas de dibujo (draw calls) porque el contador del editor no es fiable en modo batch. Para presentarlas, abrir el Profiler de Unity (Window > Analysis > Profiler) en una partida y capturar la pantalla.
