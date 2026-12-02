@@ -1,6 +1,6 @@
-# Guion de la exposición – Vía Limpia
+# Guion para exponer las diapositivas "Vía Limpia Huancayo"
 
-**Presentación (11 diapositivas):** https://claude.ai/artifact/XYg4zhaZZSiGi2mHzSRTSU
+**Diapositivas (archivo `Vía Limpia Huancayo.pdf`, 11 diapositivas):** https://claude.ai/artifact/XYg4zhaZZSiGi2mHzSRTSU
 **Tráiler:** https://youtu.be/Ik_2D9muHng
 **GitHub:** https://github.com/Jhosue2330/via-limpia
 
