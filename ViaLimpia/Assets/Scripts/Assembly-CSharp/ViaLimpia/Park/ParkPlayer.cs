@@ -43,6 +43,11 @@ namespace ViaLimpia.Park
         private Vector3 _camFocus;
 
         public bool Ready => _model != null;
+
+        // Para grabar videos: movimiento automático y reloj de captura.
+        public static Vector2 AutoMove;
+        public static bool AutoRun, AutoJump;
+        private static float Dt => Time.captureFramerate > 0 ? Time.deltaTime : Time.unscaledDeltaTime;
         /// <summary>Qué hará la tecla E ahora mismo y el aviso que se muestra en pantalla.</summary>
         public Action Current { get; private set; }
         public string Prompt { get; private set; } = "";
@@ -227,9 +232,10 @@ namespace ViaLimpia.Park
                 if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow)) v += 1f;
                 if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow)) v -= 1f;
             }
+            if (AutoMove != Vector2.zero && !locked) { h = AutoMove.x; v = AutoMove.y; }
             bool crouching = !locked && _grounded && (Input.GetKey(KeyCode.C) || Input.GetKey(KeyCode.LeftControl));
             if (!_busy) _crouch = Mathf.MoveTowards(_crouch, crouching ? 1f : 0f, dt * 5f);
-            bool run = !crouching && Carrying == null && (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift));
+            bool run = !crouching && Carrying == null && (AutoRun || Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift));
 
             var input = Vector3.ClampMagnitude(new Vector3(h, 0f, v), 1f);
             var dir = Quaternion.Euler(0f, _camYaw, 0f) * input;
@@ -243,7 +249,9 @@ namespace ViaLimpia.Park
                 if (v > 0.1f && _sinceDrag > 1.2f) _camYaw = Mathf.MoveTowardsAngle(_camYaw, target, 55f * dt);
             }
 
-            if (!locked && _grounded && !crouching && Input.GetKeyDown(KeyCode.Space))
+            bool jump = Input.GetKeyDown(KeyCode.Space) || AutoJump;
+            AutoJump = false;
+            if (!locked && _grounded && !crouching && jump)
             {
                 _vy = Mathf.Sqrt(2f * Gravity * JumpHeight);
                 _grounded = false;
@@ -339,7 +347,7 @@ namespace ViaLimpia.Park
         private IEnumerator Crouch(float to, float seconds)
         {
             float from = _crouch;
-            for (float t = 0f; t < seconds; t += Time.unscaledDeltaTime)
+            for (float t = 0f; t < seconds; t += Dt)
             {
                 _crouch = Mathf.Lerp(from, to, t / seconds);
                 yield return null;
@@ -359,7 +367,7 @@ namespace ViaLimpia.Park
             {
                 var from = _carried.position;
                 var to = _park.PlotWorld(plot) + Vector3.up * 0.1f;
-                for (float t = 0f; t < 0.5f && _carried != null; t += Time.unscaledDeltaTime)
+                for (float t = 0f; t < 0.5f && _carried != null; t += Dt)
                 {
                     _carried.position = Vector3.Lerp(from, to, Mathf.SmoothStep(0f, 1f, t / 0.5f));
                     yield return null;
@@ -373,7 +381,7 @@ namespace ViaLimpia.Park
                 _park.RefreshAll(true);
                 UIManager.Instance?.ShowParkMessage("¡Plantaste un " + sp.Name + "! Crecerá en " + PlantSpecies.FormatHours(sp.GrowHours) + ".");
             }
-            yield return new WaitForSecondsRealtime(0.35f);
+            yield return new WaitForSeconds(0.35f);
             yield return Crouch(0f, 0.3f);
             _busy = false;
         }
@@ -389,7 +397,7 @@ namespace ViaLimpia.Park
             {
                 _park.Splash(plot);
                 AudioManager.Instance?.Play(SfxType.Trash, 0.7f, 0.8f);
-                yield return new WaitForSecondsRealtime(0.8f);
+                yield return new WaitForSeconds(0.8f);
                 _park.RefreshAll(true);
                 UIManager.Instance?.ShowParkMessage("¡Regaste tu " + t.Species.Name + "! Crece más rápido.");
             }

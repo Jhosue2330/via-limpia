@@ -177,7 +177,7 @@ namespace ViaLimpia.Park
         private void Update()
         {
             if (!_open || _cam == null) return;
-            float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+            float dt = Time.captureFramerate > 0 ? Time.deltaTime : Mathf.Min(Time.unscaledDeltaTime, 0.05f);
             if (Input.GetKeyDown(KeyCode.Tab)) SetWalkMode(!WalkMode);
             if (WalkMode)
             {
@@ -352,7 +352,7 @@ namespace ViaLimpia.Park
             float t = 0f;
             while (t < 0.6f && tr != null)
             {
-                t += Time.unscaledDeltaTime;
+                t += Time.captureFramerate > 0 ? Time.deltaTime : Time.unscaledDeltaTime;
                 float k = t / 0.6f;
                 float s = Mathf.Lerp(0.2f, 1f, Mathf.SmoothStep(0f, 1f, k)) * (1f + Mathf.Sin(k * Mathf.PI) * 0.12f);
                 tr.localScale = Vector3.one * s;
